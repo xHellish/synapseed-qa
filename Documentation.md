@@ -84,6 +84,12 @@ Así se prueba todo el código del pipeline (búsqueda, reglas regulatorias, per
 
 ## Decision Log
 
+### [2026-11-28] Josué Calderón pasa a Persona B y Kevin Alanis a Persona C
+
+**Contexto:** El plan asignaba la Persona B (zonas, catálogos y mantenibilidad) a Kevin Alanis y la Persona C (recomendación, fiabilidad, UAT y usabilidad) a Josué Calderón. El equipo acordó intercambiarlas, y Josué ya entregó el avance de zonas y catálogos.
+**Decisión:** Las áreas y los frentes siguen a la letra: Josué Calderón es la Persona B (`tests/zonas-catalogos`, RF-03, RF-04, RNF-02, revisión de requerimientos, inspección, análisis estático, deuda técnica, WCAG, GQM y edición del informe) y Kevin Alanis es la Persona C (`tests/recomendacion`, RF-05, RF-06, RNF-03, RNF-05, Playwright, UAT, usabilidad y consolidación de defectos y matriz). Los IDs `DEF-B` y `DEF-C` no cambian.
+**Consecuencias:** El README, el plan de calidad y el encabezado de `defectos.md` nombran el reparto nuevo. La columna Responsable de casos, defectos y matriz lleva el nombre de quien hizo el trabajo.
+
 ### [2026-11-27] Cinco características de ISO/IEC 25010 y RNF-05 dentro de Adecuación funcional
 
 **Contexto:** El enunciado exige al menos 5 de las 9 características, con Adecuación funcional, Seguridad y Mantenibilidad como obligatorias, y una ficha GQM por cada característica seleccionada. Había evidencia encaminada para 8, pero cada característica extra suma una ficha de métricas y una sección de análisis en un plazo de 7 días.
