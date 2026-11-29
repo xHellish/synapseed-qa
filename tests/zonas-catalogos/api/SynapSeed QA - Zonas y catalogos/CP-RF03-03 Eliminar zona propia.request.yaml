@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base_url}}/zones/{{zone_id}}"
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("La zona se elimina", function () {
+        pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 6000

@@ -1,0 +1,182 @@
+﻿tests/agents/test_analyzer_agent.py::test_analyzer_returns_structured_context
+tests/agents/test_legal_validator_agent.py::test_legal_validator_discards_prohibited_substance
+tests/agents/test_legal_validator_agent.py::test_legal_validator_without_regulations_marks_insufficient
+tests/agents/test_legal_validator_agent.py::test_legal_validator_empty_llm_valid_ids_does_not_auto_validate
+tests/agents/test_llm_client.py::test_extract_json_invalid_raises_llm_error
+tests/agents/test_llm_client.py::test_extract_json_non_object_raises_llm_error
+tests/agents/test_llm_client.py::test_openrouter_complete_json_invalid_response_raises
+tests/agents/test_orchestrator.py::test_orchestrator_full_pipeline_with_mocks
+tests/agents/test_researcher_agent.py::test_researcher_returns_candidates_from_fake_repo
+tests/agents/test_researcher_agent.py::test_researcher_empty_when_no_products
+tests/agents/test_synthesizer_agent.py::test_synthesizer_returns_exactly_three_when_enough_valid
+tests/agents/test_synthesizer_agent.py::test_synthesizer_does_not_invent_third_when_only_two_valid
+tests/agents/test_synthesizer_agent.py::test_synthesizer_populates_ventajas_riesgos_recomendacion
+tests/agents/test_synthesizer_agent.py::test_synthesizer_empty_ventajas_riesgos_when_llm_omits
+tests/agents/test_synthesizer_agent.py::test_synthesizer_does_not_invent_missing_factual_fields
+
+=================================== ERRORS ====================================
+____________ ERROR collecting tests/api/v1/test_recommendations.py ____________
+tests\api\v1\test_recommendations.py:14: in <module>
+    from fastapi.testclient import TestClient
+        AsyncMock  = <class 'unittest.mock.AsyncMock'>
+        MagicMock  = <class 'unittest.mock.MagicMock'>
+        __builtins__ = <builtins>
+        __cached__ = 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\tests\\api\\v1\\__pycache__\\test_recommendations.cpython-312.pyc'
+        __doc__    = 'Tests del endpoint /api/v1/recommendations.\n\nVerifica:\n- Esquema de respuesta del endpoint detail (incluye nuevos ...frontend puede consumir la respuesta del backend sin errores\n- Casos de borde: sin productos, estado pending/failed\n'
+        __file__   = 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\tests\\api\\v1\\test_recommendations.py'
+        __loader__ = <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x000001D8C2746E70>
+        __name__   = 'tests.api.v1.test_recommendations'
+        __package__ = 'tests.api.v1'
+        __spec__   = ModuleSpec(name='tests.api.v1.test_recommendations', loader=<_pytest.assertion.rewrite.AssertionRewritingHook object a..., origin='C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\tests\\api\\v1\\test_recommendations.py')
+        annotations = _Feature((3, 7, 0, 'beta', 1), None, 16777216)
+        json       = <module 'json' from 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib\\json\\__init__.py'>
+        patch      = <function patch at 0x000001D8D73323E0>
+        pytest     = <module 'pytest' from 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\pytest\\__init__.py'>
+.venv\Lib\site-packages\fastapi\testclient.py:1: in <module>
+    from starlette.testclient import TestClient as TestClient  # noqa
+        __builtins__ = <builtins>
+        __cached__ = 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\fastapi\\__pycache__\\testclient.cpython-312.pyc'
+        __doc__    = None
+        __file__   = 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\fastapi\\testclient.py'
+        __loader__ = <_frozen_importlib_external.SourceFileLoader object at 0x000001D8D733AE70>
+        __name__   = 'fastapi.testclient'
+        __package__ = 'fastapi'
+        __spec__   = ModuleSpec(name='fastapi.testclient', loader=<_frozen_importlib_external.SourceFileLoader object at 0x000001D8D733AE70...C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\fastapi\\testclient.py')
+.venv\Lib\site-packages\starlette\testclient.py:40: in <module>
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+        ASGIApp    = typing.Callable[[typing.MutableMapping[str, typing.Any], typing.Callable[[], typing.Awaitable[typing.MutableMapping[st...]], typing.Callable[[typing.MutableMapping[str, typing.Any]], typing.Awaitable[NoneType]]], typing.Awaitable[NoneType]]
+        Future     = <class 'concurrent.futures._base.Future'>
+        GeneratorType = <class 'generator'>
+        Message    = typing.MutableMapping[str, typing.Any]
+        ObjectReceiveStream = <class 'anyio.abc.ObjectReceiveStream'>
+        ObjectSendStream = <class 'anyio.abc.ObjectSendStream'>
+        Receive    = typing.Callable[[], typing.Awaitable[typing.MutableMapping[str, typing.Any]]]
+        Scope      = typing.MutableMapping[str, typing.Any]
+        Send       = typing.Callable[[typing.MutableMapping[str, typing.Any]], typing.Awaitable[NoneType]]
+        StapledObjectStream = <class 'anyio.streams.stapled.StapledObjectStream'>
+        TypeGuard  = typing.TypeGuard
+        WebSocketDisconnect = <class 'starlette.websockets.WebSocketDisconnect'>
+        __builtins__ = <builtins>
+        __cached__ = 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\starlette\\__pycache__\\testclient.cpython-312.pyc'
+        __doc__    = None
+        __file__   = 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\starlette\\testclient.py'
+        __loader__ = <_frozen_importlib_external.SourceFileLoader object at 0x000001D8D733B1A0>
+        __name__   = 'starlette.testclient'
+        __package__ = 'starlette'
+        __spec__   = ModuleSpec(name='starlette.testclient', loader=<_frozen_importlib_external.SourceFileLoader object at 0x000001D8D733B1...\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\starlette\\testclient.py')
+        __warningregistry__ = {'version': 32}
+        annotations = _Feature((3, 7, 0, 'beta', 1), None, 16777216)
+        anyio      = <module 'anyio' from 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\anyio\\__init__.py'>
+        cached_property = <class 'functools.cached_property'>
+        contextlib = <module 'contextlib' from 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib\\contextlib.py'>
+        httpx      = <module 'httpx' from 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\httpx\\__init__.py'>
+        inspect    = <module 'inspect' from 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib\\inspect.py'>
+        io         = <module 'io' (frozen)>
+        is_async_callable = <function is_async_callable at 0x000001D8D57FA160>
+        json       = <module 'json' from 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib\\json\\__init__.py'>
+        math       = <module 'math' (built-in)>
+        queue      = <module 'queue' from 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib\\queue.py'>
+        sys        = <module 'sys' (built-in)>
+        typing     = <module 'typing' from 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib\\typing.py'>
+        unquote    = <function unquote at 0x000001D8C18CC040>
+        urljoin    = <function urljoin at 0x000001D8C18C3BA0>
+        warnings   = <module 'warnings' from 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib\\warnings.py'>
+.venv\Lib\site-packages\anyio\_lazyimport.py:35: in __getattr__
+    emit_deprecation_warning(module_name, name, new_name)
+        deprecated_aliases = {'BlockingPortal': 'anyio.from_thread.BlockingPortal', 'CancelScope': 'anyio.CancelScope', 'CapacityLimiter': 'anyio.CapacityLimiter', 'Condition': 'anyio.Condition', ...}
+        lazy_map   = {'AnyByteReceiveStream': ('._streams', 'AnyByteReceiveStream'), 'AnyByteSendStream': ('._streams', 'AnyByteSendStream'...yteStream': ('._streams', 'AnyByteStream'), 'AnyByteStreamConnectable': ('._streams', 'AnyByteStreamConnectable'), ...}
+        module_globals = {'@py_builtins': <module 'builtins' (built-in)>, '@pytest_ar': <module '_pytest.assertion.rewrite' from 'C:\\Users\\js...eamConnectable': typing.Union[anyio.abc._streams.ObjectStreamConnectable[bytes], anyio.abc.ByteStreamConnectable], ...}
+        module_name = 'anyio.abc'
+        module_prefix = 'anyio.abc.'
+        name       = 'BlockingPortal'
+        new_name   = 'anyio.from_thread.BlockingPortal'
+        submodule_names = []
+.venv\Lib\site-packages\anyio\_lazyimport.py:84: in emit_deprecation_warning
+    warnings.warn(
+E   DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+        module_name = 'anyio.abc'
+        name       = 'BlockingPortal'
+        target     = 'anyio.from_thread.BlockingPortal'
+________________ ERROR collecting tests/test_api_endpoints.py _________________
+tests\test_api_endpoints.py:1: in <module>
+    from fastapi.testclient import TestClient
+        __builtins__ = <builtins>
+        __cached__ = 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\tests\\__pycache__\\test_api_endpoints.cpython-312.pyc'
+        __doc__    = None
+        __file__   = 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\tests\\test_api_endpoints.py'
+        __loader__ = <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x000001D8C2746E70>
+        __name__   = 'tests.test_api_endpoints'
+        __package__ = 'tests'
+        __spec__   = ModuleSpec(name='tests.test_api_endpoints', loader=<_pytest.assertion.rewrite.AssertionRewritingHook object at 0x000001D8C2746E70>, origin='C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\tests\\test_api_endpoints.py')
+.venv\Lib\site-packages\fastapi\testclient.py:1: in <module>
+    from starlette.testclient import TestClient as TestClient  # noqa
+        __builtins__ = <builtins>
+        __cached__ = 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\fastapi\\__pycache__\\testclient.cpython-312.pyc'
+        __doc__    = None
+        __file__   = 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\fastapi\\testclient.py'
+        __loader__ = <_frozen_importlib_external.SourceFileLoader object at 0x000001D8D737CF20>
+        __name__   = 'fastapi.testclient'
+        __package__ = 'fastapi'
+        __spec__   = ModuleSpec(name='fastapi.testclient', loader=<_frozen_importlib_external.SourceFileLoader object at 0x000001D8D737CF20...C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\fastapi\\testclient.py')
+.venv\Lib\site-packages\starlette\testclient.py:40: in <module>
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+        ASGIApp    = typing.Callable[[typing.MutableMapping[str, typing.Any], typing.Callable[[], typing.Awaitable[typing.MutableMapping[st...]], typing.Callable[[typing.MutableMapping[str, typing.Any]], typing.Awaitable[NoneType]]], typing.Awaitable[NoneType]]
+        Future     = <class 'concurrent.futures._base.Future'>
+        GeneratorType = <class 'generator'>
+        Message    = typing.MutableMapping[str, typing.Any]
+        ObjectReceiveStream = <class 'anyio.abc.ObjectReceiveStream'>
+        ObjectSendStream = <class 'anyio.abc.ObjectSendStream'>
+        Receive    = typing.Callable[[], typing.Awaitable[typing.MutableMapping[str, typing.Any]]]
+        Scope      = typing.MutableMapping[str, typing.Any]
+        Send       = typing.Callable[[typing.MutableMapping[str, typing.Any]], typing.Awaitable[NoneType]]
+        StapledObjectStream = <class 'anyio.streams.stapled.StapledObjectStream'>
+        TypeGuard  = typing.TypeGuard
+        WebSocketDisconnect = <class 'starlette.websockets.WebSocketDisconnect'>
+        __builtins__ = <builtins>
+        __cached__ = 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\starlette\\__pycache__\\testclient.cpython-312.pyc'
+        __doc__    = None
+        __file__   = 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\starlette\\testclient.py'
+        __loader__ = <_frozen_importlib_external.SourceFileLoader object at 0x000001D8D737D250>
+        __name__   = 'starlette.testclient'
+        __package__ = 'starlette'
+        __spec__   = ModuleSpec(name='starlette.testclient', loader=<_frozen_importlib_external.SourceFileLoader object at 0x000001D8D737D2...\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\starlette\\testclient.py')
+        __warningregistry__ = {'version': 44}
+        annotations = _Feature((3, 7, 0, 'beta', 1), None, 16777216)
+        anyio      = <module 'anyio' from 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\anyio\\__init__.py'>
+        cached_property = <class 'functools.cached_property'>
+        contextlib = <module 'contextlib' from 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib\\contextlib.py'>
+        httpx      = <module 'httpx' from 'C:\\Users\\<user>\\Documents\\synapseed-qa\\synapseed\\src\\backend\\.venv\\Lib\\site-packages\\httpx\\__init__.py'>
+        inspect    = <module 'inspect' from 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib\\inspect.py'>
+        io         = <module 'io' (frozen)>
+        is_async_callable = <function is_async_callable at 0x000001D8D57FA160>
+        json       = <module 'json' from 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib\\json\\__init__.py'>
+        math       = <module 'math' (built-in)>
+        queue      = <module 'queue' from 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib\\queue.py'>
+        sys        = <module 'sys' (built-in)>
+        typing     = <module 'typing' from 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib\\typing.py'>
+        unquote    = <function unquote at 0x000001D8C18CC040>
+        urljoin    = <function urljoin at 0x000001D8C18C3BA0>
+        warnings   = <module 'warnings' from 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib\\warnings.py'>
+.venv\Lib\site-packages\anyio\_lazyimport.py:35: in __getattr__
+    emit_deprecation_warning(module_name, name, new_name)
+        deprecated_aliases = {'BlockingPortal': 'anyio.from_thread.BlockingPortal', 'CancelScope': 'anyio.CancelScope', 'CapacityLimiter': 'anyio.CapacityLimiter', 'Condition': 'anyio.Condition', ...}
+        lazy_map   = {'AnyByteReceiveStream': ('._streams', 'AnyByteReceiveStream'), 'AnyByteSendStream': ('._streams', 'AnyByteSendStream'...yteStream': ('._streams', 'AnyByteStream'), 'AnyByteStreamConnectable': ('._streams', 'AnyByteStreamConnectable'), ...}
+        module_globals = {'@py_builtins': <module 'builtins' (built-in)>, '@pytest_ar': <module '_pytest.assertion.rewrite' from 'C:\\Users\\js...eamConnectable': typing.Union[anyio.abc._streams.ObjectStreamConnectable[bytes], anyio.abc.ByteStreamConnectable], ...}
+        module_name = 'anyio.abc'
+        module_prefix = 'anyio.abc.'
+        name       = 'BlockingPortal'
+        new_name   = 'anyio.from_thread.BlockingPortal'
+        submodule_names = []
+.venv\Lib\site-packages\anyio\_lazyimport.py:84: in emit_deprecation_warning
+    warnings.warn(
+E   DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+        module_name = 'anyio.abc'
+        name       = 'BlockingPortal'
+        target     = 'anyio.from_thread.BlockingPortal'
+=========================== short test summary info ===========================
+ERROR tests/api/v1/test_recommendations.py - DeprecationWarning: The anyio.ab...
+ERROR tests/test_api_endpoints.py - DeprecationWarning: The anyio.abc.Blockin...
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!
+15 tests collected, 2 errors in 1.97s
+
+

@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{base_url}}/catalogs/problems"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Los problemas tienen categoria", function () {
+        pm.response.to.have.status(200);
+        pm.response.json().forEach(function (problem) {
+          pm.expect(problem).to.have.property("category");
+        });
+      });
+    language: text/javascript
+order: 8000

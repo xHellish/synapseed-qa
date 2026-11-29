@@ -1,0 +1,52 @@
+﻿
+> synapseed-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /app
+
+ ❯ src/features/wizard/recommendationMapper.test.ts (4 tests | 1 failed) 199ms
+   × recommendationMapper > derives comparison values from recommendation facts 56ms
+     → expected { rank: 1, productId: '10', …(21) } to match object { compatibility: 'Excelente', …(4) }
+(18 matching properties omitted from actual)
+
+docker.exe : ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+En línea: 2 Carácter: 90
++ ... ; $output = & $docker compose -f env\docker-compose.qa.yml exec -T fr ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ FAIL  src/features/wizard/recommendationMapper.test.ts > recommendationMapper > derives comparison values from 
+recommendation facts
+AssertionError: expected { rank: 1, productId: '10', …(21) } to match object { compatibility: 'Excelente', …(4) }
+(18 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  Object {
+-   "compatibility": "Excelente",
++   "compatibility": "Sí",
+    "finalRecommendation": "Altamente recomendado",
+    "price": "₡ 9 000",
+    "risk": "Bajo",
+    "treatsProblem": "Sí",
+  }
+
+ ❯ src/features/wizard/recommendationMapper.test.ts:73:25
+     71|     const rows = buildComparisonRows(products)
+     72| 
+     73|     expect(products[0]).toMatchObject({
+       |                         ^
+     74|       compatibility: 'Excelente',
+     75|       price: '₡ 9 000',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  00:16:46
+   Duration  4.20s (transform 290ms, setup 594ms, collect 168ms, tests 199ms, environment 2.19s, prepare 299ms)
+
