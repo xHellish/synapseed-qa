@@ -356,7 +356,7 @@ Las pruebas que confirman un defecto conocido se marcan con `@pytest.mark.xfail(
 | Característica 25010 que evidencia | Seguridad (autenticidad, integridad, resistencia) |
 | Precondiciones | Ambiente QA local en modo de autenticación local (sin Supabase); víctima registrada |
 | Datos de prueba | Cédula y correo de la víctima; contraseña nueva elegida por el atacante; para el caso negativo, correo que no coincide y cédula inexistente |
-| Pasos, o nombre de la prueba automatizada | `test_cp_rnf01_01_reset_sin_verificacion_no_toma_la_cuenta` (xfail), `test_cp_rnf01_01_reset_con_datos_erroneos_no_revela_la_cuenta` (`security/test_security.py`) |
+| Pasos, o nombre de la prueba automatizada | `test_cp_rnf01_01_reset_sin_verificacion_no_toma_la_cuenta` (xfail), `test_cp_rnf01_01_reset_con_datos_erroneos_no_revela_la_cuenta` (`security/test_security.py`); `test_cp_rnf01_01_env_example_activa_autenticacion_local` (unitaria, `unit/test_security_helpers.py`, verifica la precondición del ataque) |
 | Resultado esperado | El reset sin prueba de control de la cuenta se rechaza y la contraseña nueva no sirve para iniciar sesión. Con datos que no coinciden, el mismo error genérico para cédula inexistente y correo incorrecto |
 | Resultado obtenido | 204: la contraseña cambia y el atacante inicia sesión; la original deja de funcionar. Con datos erróneos, 400 con el mismo mensaje en ambos casos |
 | Estado | Falla; confirma el hallazgo 27 (DEF-A01) |
@@ -376,7 +376,7 @@ Las pruebas que confirman un defecto conocido se marcan con `@pytest.mark.xfail(
 | Característica 25010 que evidencia | Seguridad (autenticidad, confidencialidad) |
 | Precondiciones | Usuario con un token legítimo |
 | Datos de prueba | 5 tokens: `alg: none`, payload con otro `sub` y la firma original, firmado con secreto ajeno, vencido con secreto ajeno, y `abc.def.ghi` |
-| Pasos, o nombre de la prueba automatizada | `test_cp_rnf01_02_token_manipulado_no_da_acceso` (5 valores), `test_cp_rnf01_02_token_manipulado_responde_401` (5 valores, xfail) |
+| Pasos, o nombre de la prueba automatizada | `test_cp_rnf01_02_token_manipulado_no_da_acceso` (5 valores), `test_cp_rnf01_02_token_manipulado_responde_401` (5 valores, xfail); `test_cp_rnf01_02_token_con_secreto_ajeno_se_rechaza` (unitaria, `unit/test_security_helpers.py`) |
 | Resultado esperado | `GET /users/me` con cada token: 401, sin datos del perfil ni detalles de configuración |
 | Resultado obtenido | Ningún token da acceso, pero los 5 responden 503 "SUPABASE_URL y SUPABASE_ANON_KEY deben estar configurados" |
 | Estado | Pasa en el acceso; falla en la respuesta (DEF-A11, hallazgo 29) |
