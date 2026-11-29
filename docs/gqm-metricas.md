@@ -32,7 +32,9 @@ Responsable: Josué Calderón (Persona B), con datos de las tres áreas.
 | Umbral de rechazo | X menor que 0.8, o algún requerimiento funcional sin caso aprobado (coincide con el criterio de No liberar del plan) |
 | Decisión que cambia según el resultado | Total: Adecuación funcional no impide liberar. Parcial: liberar con condiciones, con los requerimientos sin caso aprobado documentados en defectos con plan de corrección. Rechazo: no liberar |
 
-**Resultado medido (2026-11-29), parcial:** 6 de 7 requerimientos de Ben Farz y Josué Calderón tienen al menos un caso aprobado (RF-01, RF-02, RF-03, RF-04, RNF-01 y RNF-04); RNF-02 no tiene ninguno (DEF-B03, B16, B17 y B18). X = 0.86, **parcial**, porque los 4 requerimientos funcionales evaluados tienen caso aprobado. Falta sumar RF-05, RF-06, RNF-03 y RNF-05 (Kevin Alanis). Los umbrales se fijaron el 2026-11-29 al completar la ficha; el de rechazo coincide con el criterio de No liberar declarado antes en el plan.
+**Resultado medido (2026-11-29), parcial, solo A y B:** 6 de 7 requerimientos de Ben Farz y Josué Calderón tienen al menos un caso aprobado (RF-01, RF-02, RF-03, RF-04, RNF-01 y RNF-04); RNF-02 no tiene ninguno (DEF-B03, B16, B17 y B18). X = 0.86. Ese cálculo se conserva.
+
+**Aporte de Kevin Alanis, misma fórmula, 2026-11-29:** RF-05, RF-06, RNF-03 y RNF-05 tienen al menos un caso aprobado. Sumados a los anteriores, A = 10 y B = 11. X = 10 / 11 = 0.91, **parcial**: sigue sin caso aprobado RNF-02, así que no es aceptación total. Los cuatro requerimientos de C sí tienen caso aprobado. DEF-C01, DEF-C02 y DEF-C03 no sacan a su requerimiento del numerador, porque cada uno conserva otro caso aprobado. UAT-03 queda en Fallido sobre el mismo DEF-C03 y no cambia A ni B. X no es la proporción de funcionalidad correcta: es la proporción de requerimientos con al menos un caso aprobado.
 
 ## Mantenibilidad
 
@@ -115,29 +117,35 @@ Nota: los umbrales de M-SE-02 son los criterios de liberación del plan. Los de 
 
 ## Fiabilidad
 
-**Objetivo:**
+Responsable de la medición: Kevin Alanis (Persona C). Los umbrales de esta ficha quedan fijados para la corrida y no se mueven al ver el número.
+
+**Objetivo:** Analizar las solicitudes de recomendación de SynapSeed con el propósito de evaluar si terminan y si un fallo inducido queda registrado, con respecto a la fiabilidad, desde el punto de vista de la persona agricultora que espera una respuesta, en el ambiente QA local con LLM falso y datos sintéticos.
 
 **Preguntas:**
 
-1.
-2.
+1. De las solicitudes de la muestra, ¿qué proporción llega a `completed` o `failed` en 60 segundos? (M-FI-01)
+2. Cuando el fallo lo provoca el LLM falso, ¿la fila queda en `failed` con un mensaje persistido, distinto del marcador que provocó el error? (M-FI-01)
+
+La idempotencia de un ticket ya completado se registra aparte, en CP-RNF03-06, porque no es la misma pregunta.
 
 **Ficha M-FI-01**
 
 | Campo | Valor |
 |-------|-------|
-| Característica de ISO/IEC 25010:2023 que mide | Fiabilidad |
-| Objetivo de la métrica (pregunta GQM que responde) | |
-| Fórmula | |
-| Unidad de medida y escala | |
-| Herramienta de medición | |
-| Método de recolección | |
-| Frecuencia de medición | |
-| Justificación de por qué esta métrica y no otra | |
-| Umbral de aceptación total | |
-| Umbral de aceptación parcial | |
-| Umbral de rechazo | |
-| Decisión que cambia según el resultado | |
+| Característica de ISO/IEC 25010:2023 que mide | Fiabilidad (ausencia de fallos, tolerancia a fallos, recuperabilidad) |
+| Objetivo de la métrica (pregunta GQM que responde) | Preguntas 1 y 2 |
+| Fórmula | X = A / B. A = solicitudes de la muestra que llegan a `completed` o `failed` en 60 s. B = solicitudes nuevas de la muestra. Una solicitud cuyo pipeline falla y no guarda `error_message` cuenta en B y no en A |
+| Unidad de medida y escala | Proporción de 0 a 1, escala de razón. Población: solicitudes sintéticas de esta corrida, con cuentas de prefijo 3, en el QA local |
+| Herramienta de medición | pytest contra `http://127.0.0.1:8000/api/v1` y lectura de Postgres en `127.0.0.1:5433` |
+| Método de recolección | CP-RF05-01, CP-RNF03-03, CP-RNF03-04, CP-RNF03-05 y CP-RNF03-02. El marcador `QA_FORCE_LLM_ERROR` o `QA_FORCE_INVALID_JSON` es el fallo provocado. Que la fila no llegue a un estado terminal, o que un `failed` no tenga mensaje, es falla del sistema al manejarlo |
+| Frecuencia de medición | En cada corrida de fiabilidad y antes de la decisión de liberación |
+| Justificación de por qué esta métrica y no otra | El plan ya pide el porcentaje que termina en un estado final y el tiempo hasta `failed`. Sesenta segundos cubren el LLM falso, que responde en segundos, y dejan margen sin esperar una corrida infinita. Un corte de 15 s solo acredita ese tiempo |
+| Umbral de aceptación total | X = 1, y todo `failed` inducido tiene `error_message` |
+| Umbral de aceptación parcial | X de 0.8 o más, con el faltante explicado y sin una solicitud nueva todavía en `pending` o `processing` a los 60 s |
+| Umbral de rechazo | X menor que 0.8, o alguna solicitud nueva sigue sin estado terminal a los 60 s |
+| Decisión que cambia según el resultado | Total: la fiabilidad de terminación no impide liberar. Parcial: liberar con condiciones y el caso documentado. Rechazo: no liberar hasta corregir el cierre del pipeline. DEF-C01 se decide por el criterio de idempotencia, no por esta proporción |
+
+**Resultado medido (2026-11-29):** las solicitudes nuevas de la muestra terminaron dentro de 60 s. Los dos fallos inducidos del LLM quedaron en `failed` con mensaje persistido. En el corte de Redis, a los 15 s la fila seguía `pending` y sin mensaje; al reanudar Redis pasó a `completed`. X = 1. **Aceptación total de esta ficha.** Eso no absuelve DEF-C01: reenviar un ticket ya `completed` lo volvió a poner en `processing`.
 
 ## Eficiencia de desempeño
 

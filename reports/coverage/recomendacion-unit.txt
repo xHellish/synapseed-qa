@@ -1,0 +1,42 @@
+Cobertura de las unitarias de Persona C. Corrida completa: 5 aprobadas y 1 XFAIL.
+
+Intérprete: Python 3.12.16 en el contenedor synapseed-qa-backend-1, el mismo de reports/pytest/recomendacion-unit.txt.
+Directorio de trabajo dentro del contenedor: /tmp
+Pruebas: /tmp/recomendacion/unit/test_recommendation_rules.py (copia de tests/recomendacion/unit/test_recommendation_rules.py)
+
+Comando, desde la raíz del repo. Respecto de la corrida válida se agregó solo --cov=/app/app --cov-report=term-missing:
+
+docker compose -f env/docker-compose.qa.yml exec -T -w /tmp backend python -m pytest recomendacion/unit/test_recommendation_rules.py -o asyncio_mode=auto -o addopts= --cov=/app/app --cov-report=term-missing
+
+Código de salida: 0
+Resultados: 5 passed, 1 xfailed, 4 warnings, 3.25s
+XFAIL estricto: test_cp_rf05_04_humedad_desconocida_se_rechaza_en_el_modelo, razón DEF-C02.
+
+El árbol /app/app, en la misma corrida, da 1063/2587 sentencias (41%). Ese total arrastra API, seed, workers y autenticación que estas seis pruebas no ejercitan. No es el porcentaje de las unitarias de C y no reemplaza la cobertura de backend de A/B.
+
+Porcentaje de esta medición: 458/574 sentencias, 80%.
+Filtro, aplicado después con python -m coverage report -m --include:
+
+*/agents/*.py, */repositories/product_repository.py, */repositories/regulation_repository.py, */schemas/common.py, */schemas/agent_*.py, */schemas/farmer_input.py
+
+Name                                             Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------------
+/app/app/agents/__init__.py                          2      0   100%
+/app/app/agents/analyzer_agent.py                    8      0   100%
+/app/app/agents/legal_validator_agent.py            84     13    85%   55, 81, 111, 160-169, 191, 205-206, 210-211, 219
+/app/app/agents/orchestrator.py                     46      0   100%
+/app/app/agents/researcher_agent.py                 12      1    92%   22
+/app/app/agents/state.py                            17      0   100%
+/app/app/agents/synthesizer_agent.py                65      7    89%   39, 46, 71, 124, 128, 132, 136
+/app/app/repositories/product_repository.py        156     78    50%   25, 31-34, 46-61, 70-80, 86-99, 103-110, 116-124, 130-138, 142-147, 153, 157, 163, 218-219, 228-229, 232-233, 257, 281, 289-333
+/app/app/repositories/regulation_repository.py      31      4    87%   36, 51, 54-55
+/app/app/schemas/agent_context.py                   19      0   100%
+/app/app/schemas/agent_legal.py                     18      0   100%
+/app/app/schemas/agent_products.py                  21      0   100%
+/app/app/schemas/agent_recommendations.py           31      0   100%
+/app/app/schemas/common.py                          50     13    74%   68-81
+/app/app/schemas/farmer_input.py                    14      0   100%
+------------------------------------------------------------------------------
+TOTAL                                              574    116    80%
+
+No se modificaron reports/coverage/auth-seguridad-unit.txt ni auth-seguridad-unit.xml.
