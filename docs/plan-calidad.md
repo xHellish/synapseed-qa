@@ -211,8 +211,8 @@ La ejecución de pruebas dinámicas de un área empieza cuando se cumplen todos:
 | 2026-11-27 | Defectos de A y plan de calidad | Ben Farz | Hecho |
 | 2026-11-27 | OWASP ZAP, Postman y E2E de autenticación | Ben Farz | Hecho |
 | 2026-11-27 a 29 | Revisión de requerimientos, inspección formal, Ruff, SonarQube, GQM y casos de RF-03 y RF-04 | Josué Calderón | Hecho |
-| 2026-11-27 a 28 | Casos de RF-05 y RF-06, fiabilidad, Playwright y defectos de C | Kevin Alanis | Planificado |
-| 2026-11-28 a 29 | UAT, prueba de usabilidad y revisión WCAG | Kevin Alanis y Josué Calderón | Planificado |
+| 2026-11-27 a 29 | Casos de RF-05 y RF-06, fiabilidad, E2E y defectos de C | Kevin Alanis | Hecho. Quedan DEF-C01, DEF-C02 y DEF-C03 |
+| 2026-11-28 a 29 | UAT, usabilidad, Postman y cobertura de las unitarias de C. La revisión WCAG ya la cerró Josué Calderón | Kevin Alanis | Hecho. Sesiones del 27 de noviembre de 2026. Quedan DEF-C01, DEF-C02 y DEF-C03, y recortar la barra de marcadores de las capturas |
 | 2026-11-29 | Matriz de trazabilidad, consolidación de defectos e informe final | Equipo | Planificado |
 | 2026-11-30 | Entrega | Equipo | Planificado |
 

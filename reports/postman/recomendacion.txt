@@ -1,0 +1,63 @@
+Comando: postman collection run tests/recomendacion/api/recomendacion.postman_collection.json --no-report-events
+CLI: Postman CLI 1.95.0, instalado para el usuario actual.
+Destino de la coleccion: http://127.0.0.1:8000/api/v1
+Codigo de salida: 0
+Solicitudes: 6 ejecutadas, 0 fallidas.
+Aserciones: 6 pasaron, 0 fallaron.
+La cuenta es sintetica de prefijo 3 y no es 311000001, 311000002 ni 311000003.
+La salida del CLI no incluye cuerpos, tokens ni contrasenas.
+
+Running your collection...
+postman
+
+SynapSeed QA - Recomendacion
+
+Root CP-RF05-01 Preparar cuenta
+
+  POST http://127.0.0.1:8000/api/v1/auth/register [201 Created, 387 B, 389 ms]
+  Pass  CP-RF05-01 el registro sintetico responde 201
+
+Root CP-RF05-01 Iniciar sesion
+
+  POST http://127.0.0.1:8000/api/v1/auth/login [200 OK, 612 B, 201 ms]
+  Pass  CP-RF05-01 el login responde 200
+
+Root CP-RF05-03 Registro de solicitud invalida
+
+  POST http://127.0.0.1:8000/api/v1/recommendations/request [422 Unprocessable Entity, 290 B, 140 ms]
+  Pass  CP-RF05-03 un cultivo de un caracter responde 422
+
+Root CP-RF05-01 Solicitud aceptada
+
+  POST http://127.0.0.1:8000/api/v1/recommendations/request [202 Accepted, 276 B, 153 ms]
+  Pass  CP-RF05-01 la solicitud responde 202 con ticket
+
+Root CP-RF06-02 Historial propio
+
+  GET http://127.0.0.1:8000/api/v1/recommendations/history [200 OK, 310 B, 45 ms]
+  Pass  CP-RF06-02 el historial incluye la solicitud propia
+
+Root CP-RF05-05 Sin token no consulta el detalle
+
+  GET http://127.0.0.1:8000/api/v1/recommendations/38 [401 Unauthorized, 172 B, 4 ms]
+  Pass  CP-RF05-05 sin token el detalle no responde 200
+
+------------------------------------------------------------------------
+|                         |             executed |              failed |
+--------------------------+----------------------+----------------------
+|              iterations |                    1 |                   0 |
+--------------------------+----------------------+----------------------
+|                requests |                    6 |                   0 |
+--------------------------+----------------------+----------------------
+|            test-scripts |                    6 |                   0 |
+--------------------------+----------------------+----------------------
+|      prerequest-scripts |                    1 |                   0 |
+--------------------------+----------------------+----------------------
+|              assertions |                    6 |                   0 |
+------------------------------------------------------------------------
+| total run duration: 1435 ms                                          |
+------------------------------------------------------------------------
+| total data received: 1.22 KB (approx)                                |
+------------------------------------------------------------------------
+| average response time: 155 ms [min: 4 ms, max: 389 ms, s.d.: 123 ms] |
+------------------------------------------------------------------------

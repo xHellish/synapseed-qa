@@ -58,6 +58,9 @@ Todos los defectos se observaron en el commit `ec14b12` de SynapSeed. Los del am
 | DEF-B16 | La cobertura del backend es 52.73%, bajo el 80% que fija el proyecto | Media | Media | Abierto | CP-RNF02-01 | Josué Calderón |
 | DEF-B17 | El backend no cumple las reglas de Ruff que configura el propio proyecto | Baja | Baja | Abierto | CP-RNF02-02 | Josué Calderón |
 | DEF-B18 | Zonas, catálogos y recomendaciones no tienen capa de servicios: los routers contienen la lógica de negocio | Media | Media | Abierto | CP-RNF02-03 (inspección formal) | Josué Calderón |
+| DEF-C01 | Reenviar un ticket ya completado vuelve a procesarlo | Alta | Media | Abierto | CP-RNF03-06 | Kevin Alanis |
+| DEF-C02 | Una humedad no reconocida se guarda como 60 y la solicitud se acepta | Media | Media | Abierto | CP-RF05-04 | Kevin Alanis |
+| DEF-C03 | La interfaz no ofrece un historial para reabrir una recomendación | Alta | Alta | Abierto | CP-RF06-04 | Kevin Alanis |
 
 ## Defectos de Ben Farz (Persona A)
 
@@ -657,3 +660,56 @@ Todos los defectos se observaron en el commit `ec14b12` de SynapSeed. Los del am
 | Estado | Abierto |
 | Responsable | Josué Calderón |
 | Caso de prueba que lo encontró | CP-RNF02-03 (inspección formal) |
+
+## Defectos de Kevin Alanis (Persona C)
+
+### DEF-C01
+
+| Campo | Valor |
+|-------|-------|
+| Título | Reenviar un ticket ya completado vuelve a procesarlo |
+| Descripción | `generate_recommendation` no mira si la recomendación ya está en `completed`. Al invocar otra vez la misma tarea, la fila sale de ese estado y pasa a `processing`. El requisito pide que una recomendación completada no se vuelva a procesar |
+| Característica 25010 | Fiabilidad (madurez) |
+| Severidad | Alta |
+| Prioridad | Media |
+| Pasos para reproducir | 1. Con el QA local, crear una recomendación de Tomate/Plagas y esperar `completed`. 2. En el worker, ejecutar `celery -A app.workers.celery_app call app.workers.tasks.generate_recommendation` con ese `ticket_id`. 3. Leer el estado en Postgres |
+| Resultado esperado | El estado sigue `completed` y no cambian `completed_at` ni los productos (RNF-03, criterio 3) |
+| Resultado actual | La fila pasó a `processing` |
+| Evidencia | `reports/pytest/recomendacion.txt`, XFAIL de `test_cp_rnf03_06_un_ticket_completado_no_cambia_al_reenviarlo` |
+| Estado | Abierto |
+| Responsable | Kevin Alanis |
+| Caso de prueba que lo encontró | CP-RNF03-06 |
+
+### DEF-C02
+
+| Campo | Valor |
+|-------|-------|
+| Título | Una humedad no reconocida se guarda como 60 y la solicitud se acepta |
+| Descripción | `RecommendationRequest.coerce_humidity` convierte un texto que no está en el catálogo ni es numérico en 60. La API responde 202 y crea la fila con esa humedad. Es el hallazgo 16, confirmado en el QA local. No es DEF-A09 |
+| Característica 25010 | Adecuación funcional (corrección funcional) |
+| Severidad | Media |
+| Prioridad | Media |
+| Pasos para reproducir | 1. Con una cuenta sintética, enviar `POST /api/v1/recommendations/request` con el caso de Tomate/Plagas y `humidity` igual a `llovizna no catalogada`. 2. Leer la columna `humidity` de la fila creada. 3. Validar el mismo valor con `RecommendationRequest` |
+| Resultado esperado | HTTP 422 y ninguna fila nueva (RF-05, criterio 5) |
+| Resultado actual | El modelo produce 60, la API responde 202 y la fila guarda 60 |
+| Evidencia | `reports/pytest/recomendacion-unit.txt` y `reports/pytest/recomendacion.txt`, XFAIL de las dos pruebas `test_cp_rf05_04_humedad_desconocida_*` |
+| Estado | Abierto |
+| Responsable | Kevin Alanis |
+| Caso de prueba que lo encontró | CP-RF05-04 |
+
+### DEF-C03
+
+| Campo | Valor |
+|-------|-------|
+| Título | La interfaz no ofrece un historial para reabrir una recomendación |
+| Descripción | El menú solo tiene Mi cuenta, Gestión de zona y Gestión de caso. No hay una pantalla ni un enlace para volver a una recomendación ya hecha. La API sí lista el historial propio y abre el detalle (CP-RF06-02). El hueco está en la interfaz. En UAT-03, P1, P2 y P3 recorrieron la interfaz y no abrieron el historial; esa evidencia es de navegación humana y no duplica este defecto |
+| Característica 25010 | Adecuación funcional (completitud funcional) |
+| Severidad | Alta |
+| Prioridad | Alta |
+| Pasos para reproducir | 1. Entrar a http://127.0.0.1:5173/login con una cuenta sintética. 2. Revisar el menú lateral. 3. Buscar un enlace de historial, recomendaciones anteriores o mis casos |
+| Resultado esperado | Desde el menú se puede abrir el detalle de una recomendación anterior (RF-06, criterio 4) |
+| Resultado actual | Ese enlace no existe. La prueba E2E no lo encuentra |
+| Evidencia | `reports/e2e/recomendacion.txt` (CP-RF06-04). Sesiones: `docs/registro-sesion-c.md`, filas UAT-03, y `reports/manual/persona-c/p1-uat-03.png`, `p1-uat-03-2.png`, `p1-uat-03-3.png`, `p2-uat-03.png`, `p3-uat-03.png` |
+| Estado | Abierto |
+| Responsable | Kevin Alanis |
+| Caso de prueba que lo encontró | CP-RF06-04 |

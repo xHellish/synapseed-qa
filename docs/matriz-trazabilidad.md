@@ -83,3 +83,27 @@ Consolida: Persona C. Cada quien llena las filas de sus requerimientos. Persona 
 | RF-03 (1); RF-04 (3) | Adecuación funcional (accesibilidad) | WCAG-B01 | Accesibilidad, sistema (revisión manual) | Revisión manual del árbol de accesibilidad: nombre de los combobox | Fallido | DEF-B13 | Josué Calderón |
 | RF-03 (1); RF-04 (3) | Adecuación funcional (accesibilidad) | WCAG-B02 | Accesibilidad, sistema (revisión manual) | Cálculo de contraste de los botones principales | Fallido | DEF-B14 | Josué Calderón |
 | RF-04 (3) | Adecuación funcional (accesibilidad) | WCAG-B03 | Accesibilidad, sistema (revisión manual) | Revisión manual del indicador de pasos del asistente | Fallido | DEF-B15 | Josué Calderón |
+| RF-05 (1, 3, 4) | Adecuación funcional | CP-RF05-01 | Funcional, integración (API y base) | `test_cp_rf05_01_solicitud_devuelve_ticket_y_tres_productos` | Aprobado |  | Kevin Alanis |
+| RF-05 (2) | Adecuación funcional | CP-RF05-02 | Funcional, unitaria | `test_cp_rf05_02_el_orquestador_emite_cuatro_etapas` | Aprobado |  | Kevin Alanis |
+| RF-05 (2) | Adecuación funcional | CP-RF05-02 | Funcional, integración (sondeo) | `test_cp_rf05_02_el_sondeo_observa_etapas_del_pipeline` | Aprobado |  | Kevin Alanis |
+| RF-05 (5) | Adecuación funcional | CP-RF05-03 | Funcional negativa, integración | `test_cp_rf05_03_cultivo_corto_se_rechaza_sin_crear_fila` | Aprobado |  | Kevin Alanis |
+| RF-05 (5) | Adecuación funcional | CP-RF05-04 | Funcional negativa, unitaria | `test_cp_rf05_04_humedad_desconocida_se_rechaza_en_el_modelo` (xfail) | Fallido | DEF-C02 | Kevin Alanis |
+| RF-05 (5) | Adecuación funcional | CP-RF05-04 | Funcional negativa, integración | `test_cp_rf05_04_humedad_desconocida_se_rechaza_sin_crear_fila` (xfail) | Fallido | DEF-C02 | Kevin Alanis |
+| RF-05 (6) | Adecuación funcional | CP-RF05-05 | Funcional negativa, integración | `test_cp_rf05_05_otra_cuenta_no_lee_la_recomendacion` | Aprobado |  | Kevin Alanis |
+| RF-05 (3, 4) | Adecuación funcional | CP-RF05-06 | Funcional, sistema (E2E) | Playwright: `CP-RF05-06 solicitar recomendacion y ver tres productos` | Aprobado |  | Kevin Alanis |
+| RF-06 (2) | Adecuación funcional | CP-RF06-03 | Funcional, sistema (E2E) | Playwright: `CP-RF06-03 el contacto abre mailto sin enviar correo` | Aprobado |  | Kevin Alanis |
+| RF-06 (4) | Adecuación funcional | CP-RF06-04 | Funcional, sistema (E2E) | Playwright: `CP-RF06-04 desde la interfaz se reabre una recomendacion del historial` | Fallido | DEF-C03 | Kevin Alanis |
+| RF-06 (1) | Adecuación funcional | CP-RF06-01 | Funcional, integración | `test_cp_rf06_01_proveedores_traen_contacto` | Aprobado |  | Kevin Alanis |
+| RF-06 (3, 4) | Adecuación funcional | CP-RF06-02 | Funcional, integración | `test_cp_rf06_02_historial_propio_abre_el_detalle` | Aprobado |  | Kevin Alanis |
+| RNF-03 (1, 4) | Fiabilidad | CP-RNF03-01 | Fiabilidad, integración | `test_cp_rf05_01_solicitud_devuelve_ticket_y_tres_productos` | Aprobado |  | Kevin Alanis |
+| RNF-03 (1) | Fiabilidad | CP-RNF03-02 | Fiabilidad, integración (broker pausado 15 s) | `test_cp_rnf03_02_fallo_al_encolar_deja_estado_terminal` | Aprobado |  | Kevin Alanis |
+| RNF-03 (2) | Fiabilidad | CP-RNF03-03 | Fiabilidad, integración | `test_cp_rnf03_03_error_inducido_del_llm_termina_en_failed` | Aprobado |  | Kevin Alanis |
+| RNF-03 (2) | Fiabilidad | CP-RNF03-04 | Fiabilidad, integración | `test_cp_rnf03_04_json_invalido_inducido_termina_en_failed` | Aprobado |  | Kevin Alanis |
+| RNF-03 (1) | Fiabilidad | CP-RNF03-05 | Fiabilidad, integración | `test_cp_rnf03_05_despues_de_un_fallo_una_solicitud_nueva_completa` | Aprobado |  | Kevin Alanis |
+| RNF-03 (3) | Fiabilidad | CP-RNF03-06 | Fiabilidad, integración | `test_cp_rnf03_06_un_ticket_completado_no_cambia_al_reenviarlo` (xfail) | Fallido | DEF-C01 | Kevin Alanis |
+| RNF-05 (2) | Adecuación funcional | CP-RNF05-01 | Funcional, unitaria | `test_cp_rnf05_01_regla_descarta_prohibido_y_deja_pasar_permitido` | Aprobado |  | Kevin Alanis |
+| RNF-05 (1, 2) | Adecuación funcional | CP-RNF05-02 | Funcional, integración | `test_cp_rnf05_02_excluye_prohibido_y_cancelado_y_conserva_datos` | Aprobado |  | Kevin Alanis |
+| RNF-05 (3) | Adecuación funcional | CP-RNF05-03 | Funcional, unitaria | `test_cp_rnf05_03_pertinencia_prioriza_el_fixture_del_cultivo_y_problema` | Aprobado |  | Kevin Alanis |
+| RF-05 | Adecuación funcional | UAT-01 | Aceptación, manual | Sesión humana en `docs/registro-sesion-c.md` | Aprobado |  | Kevin Alanis |
+| RF-06 (1, 2) | Adecuación funcional | UAT-02 | Aceptación, manual | Sesión humana en `docs/registro-sesion-c.md`. La captura de P2 llega al botón de proveedores; P1 y P3 llegan a la vista de contacto. Ninguna muestra el correo abierto | Aprobado |  | Kevin Alanis |
+| RF-06 (3, 4) | Adecuación funcional | UAT-03 | Aceptación, manual | Sesión humana en `docs/registro-sesion-c.md`. 0 de 3 abrieron el historial desde el menú | Fallido | DEF-C03 | Kevin Alanis |

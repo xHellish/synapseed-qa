@@ -1,10 +1,187 @@
 {
   "info": {
     "name": "SynapSeed QA - Recomendacion",
+    "description": "Contratos de RF-05 y RF-06 contra el ambiente QA local. Responsable: Kevin Alanis. Cedulas sinteticas con prefijo 3, generadas en cada corrida. No incluye el pipeline completo: ese efecto queda en pytest.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "base_url", "value": "http://localhost:8000/api/v1" }
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api/v1" },
+    { "key": "identification", "value": "" },
+    { "key": "email", "value": "" },
+    { "key": "password", "value": "" },
+    { "key": "token", "value": "" },
+    { "key": "recommendation_id", "value": "" }
   ],
-  "item": []
+  "item": [
+    {
+      "name": "CP-RF05-01 Preparar cuenta",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const identification = '3' + String(Math.floor(Math.random() * 100000000)).padStart(8, '0');",
+              "pm.collectionVariables.set('identification', identification);",
+              "pm.collectionVariables.set('email', 'qa.c.postman.' + identification + '@example.com');",
+              "pm.collectionVariables.set('password', 'QaC-' + identification);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('CP-RF05-01 el registro sintetico responde 201', function () {",
+              "  pm.response.to.have.status(201);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identification\": \"{{identification}}\",\n  \"full_name\": \"Persona Postman C\",\n  \"email\": \"{{email}}\",\n  \"phone\": \"88880000\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "url": "{{base_url}}/auth/register"
+      }
+    },
+    {
+      "name": "CP-RF05-01 Iniciar sesion",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('CP-RF05-01 el login responde 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.access_token).to.be.a('string');",
+              "  pm.collectionVariables.set('token', body.access_token);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identification\": \"{{identification}}\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "url": "{{base_url}}/auth/login"
+      }
+    },
+    {
+      "name": "CP-RF05-03 Registro de solicitud invalida",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('CP-RF05-03 un cultivo de un caracter responde 422', function () {",
+              "  pm.response.to.have.status(422);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"crop\": \"x\",\n  \"crop_stage\": \"Floración\",\n  \"problem_to_solve\": \"Plagas\",\n  \"soil_type\": \"Franco\",\n  \"humidity\": 60,\n  \"temperature\": 24,\n  \"water_quality\": \"Buena\",\n  \"max_budget_per_liter\": 15000\n}"
+        },
+        "url": "{{base_url}}/recommendations/request"
+      }
+    },
+    {
+      "name": "CP-RF05-01 Solicitud aceptada",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('CP-RF05-01 la solicitud responde 202 con ticket', function () {",
+              "  pm.response.to.have.status(202);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.ticket_id).to.be.a('string').and.not.empty;",
+              "  pm.expect(body.status).to.eql('pending');",
+              "  pm.collectionVariables.set('recommendation_id', String(body.recommendation_id));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"crop\": \"Tomate\",\n  \"crop_stage\": \"Floración\",\n  \"problem_to_solve\": \"Plagas\",\n  \"soil_type\": \"Franco\",\n  \"humidity\": 60,\n  \"temperature\": 24,\n  \"water_quality\": \"Buena\",\n  \"max_budget_per_liter\": 15000\n}"
+        },
+        "url": "{{base_url}}/recommendations/request"
+      }
+    },
+    {
+      "name": "CP-RF06-02 Historial propio",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('CP-RF06-02 el historial incluye la solicitud propia', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  const id = Number(pm.collectionVariables.get('recommendation_id'));",
+              "  pm.expect(body.some(function (item) { return item.id === id; })).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{base_url}}/recommendations/history"
+      }
+    },
+    {
+      "name": "CP-RF05-05 Sin token no consulta el detalle",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('CP-RF05-05 sin token el detalle no responde 200', function () {",
+              "  pm.expect(pm.response.code).to.not.eql(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/recommendations/{{recommendation_id}}"
+      }
+    }
+  ]
 }

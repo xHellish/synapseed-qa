@@ -1,0 +1,6 @@
+CP-RNF03-02. Corrida aparte con Redis pausado 15 s y luego reanudado.
+Observado durante el corte: status pending, error_message null, el cliente agoto el tiempo.
+Estado posterior, con Redis otra vez arriba: completed.
+El corte acredita esos 15 s en PENDING. No acredita que la fila permanezca asi para siempre.
+Prueba: tests/recomendacion/integration/test_enqueue_failure.py
+Resultado de pytest: PASSED
