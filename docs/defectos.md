@@ -1,6 +1,6 @@
 # Registro de defectos
 
-Consolida: Josué Calderón (Persona C). Cada quien registra los defectos que encuentra en su propia sección, con IDs `DEF-A01`, `DEF-B01` o `DEF-C01` según la persona, para que los números no choquen. La severidad la decide quien prueba; la prioridad es una propuesta para quien decide sobre el producto.
+Consolida: Kevin Alanis (Persona C). Cada quien registra los defectos que encuentra en su propia sección, con IDs `DEF-A01`, `DEF-B01` o `DEF-C01` según la persona, para que los números no choquen. La severidad la decide quien prueba; la prioridad es una propuesta para quien decide sobre el producto.
 
 Todos los defectos se observaron en el commit `ec14b12` de SynapSeed. Los del ambiente QA local se reproducen con `env/docker-compose.qa.yml` y datos sintéticos.
 

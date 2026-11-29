@@ -63,11 +63,11 @@ Cada objetivo se mide con las métricas de `gqm-metricas.md`. Los umbrales de ca
 
 | ID | Característica | Objetivo | Requerimientos | Responsable |
 |----|----------------|----------|----------------|-------------|
-| OC-1 | Adecuación funcional | Verificar que cada requerimiento funcional se cumple en su camino feliz, sus errores y sus fronteras, y que lo recomendado es correcto y pertinente | RF-01 a RF-06, RNF-05 | Ben Farz, Kevin Alanis, Josué Calderón |
+| OC-1 | Adecuación funcional | Verificar que cada requerimiento funcional se cumple en su camino feliz, sus errores y sus fronteras, y que lo recomendado es correcto y pertinente | RF-01 a RF-06, RNF-05 | Ben Farz, Josué Calderón, Kevin Alanis |
 | OC-2 | Seguridad | Verificar que solo la dueña de una cuenta accede a ella y a sus datos, que las entradas se validan y que los errores no exponen detalles internos | RNF-01 | Ben Farz |
-| OC-3 | Mantenibilidad | Medir qué tan fácil es analizar, probar y modificar el código, y estimar la deuda técnica | RNF-02 | Kevin Alanis |
+| OC-3 | Mantenibilidad | Medir qué tan fácil es analizar, probar y modificar el código, y estimar la deuda técnica | RNF-02 | Josué Calderón |
 | OC-4 | Eficiencia de desempeño | Verificar que el sistema responde dentro de los tiempos documentados con varias personas a la vez | RNF-04 | Ben Farz |
-| OC-5 | Fiabilidad | Verificar que toda recomendación termina, que las fallas del LLM se manejan y que el sistema se recupera | RNF-03 | Josué Calderón |
+| OC-5 | Fiabilidad | Verificar que toda recomendación termina, que las fallas del LLM se manejan y que el sistema se recupera | RNF-03 | Kevin Alanis |
 
 ### Umbrales de desempeño (RNF-04)
 
@@ -210,9 +210,9 @@ La ejecución de pruebas dinámicas de un área empieza cuando se cumplen todos:
 | 2026-11-26 | Requerimientos, ambiente QA local, casos y pruebas de RF-01 y RF-02, seguridad y carga | Ben Farz | Hecho |
 | 2026-11-27 | Defectos de A y plan de calidad | Ben Farz | Hecho |
 | 2026-11-27 | OWASP ZAP, Postman y E2E de autenticación | Ben Farz | Hecho |
-| 2026-11-27 a 28 | Revisión de requerimientos, inspección formal, Ruff, SonarQube, GQM y casos de RF-03 y RF-04 | Kevin Alanis | Planificado |
-| 2026-11-27 a 28 | Casos de RF-05 y RF-06, fiabilidad, Playwright y defectos de C | Josué Calderón | Planificado |
-| 2026-11-28 a 29 | UAT, prueba de usabilidad y revisión WCAG | Josué Calderón y Kevin Alanis | Planificado |
+| 2026-11-27 a 28 | Revisión de requerimientos, inspección formal, Ruff, SonarQube, GQM y casos de RF-03 y RF-04 | Josué Calderón | Planificado |
+| 2026-11-27 a 28 | Casos de RF-05 y RF-06, fiabilidad, Playwright y defectos de C | Kevin Alanis | Planificado |
+| 2026-11-28 a 29 | UAT, prueba de usabilidad y revisión WCAG | Kevin Alanis y Josué Calderón | Planificado |
 | 2026-11-29 | Matriz de trazabilidad, consolidación de defectos e informe final | Equipo | Planificado |
 | 2026-11-30 | Entrega | Equipo | Planificado |
 
@@ -221,8 +221,8 @@ La ejecución de pruebas dinámicas de un área empieza cuando se cumplen todos:
 | Persona | Nombre | Área | Requerimientos | Otros frentes |
 |---------|--------|------|----------------|---------------|
 | Persona A | Ben Farz | Auth y seguridad (`tests/auth-seguridad`) | RF-01, RF-02, RNF-01, RNF-04 | Ambiente QA local, verificaciones de seguridad, carga, plan de calidad |
-| Persona B | Kevin Alanis | Zonas y catálogos (`tests/zonas-catalogos`) | RF-03, RF-04, RNF-02 | Revisión de requerimientos, inspección formal (modera), análisis estático, deuda técnica, WCAG, GQM, edición del informe |
-| Persona C | Josué Calderón | Recomendación (`tests/recomendacion`) | RF-05, RF-06, RNF-03, RNF-05 | Playwright, UAT, usabilidad, consolidación de defectos y matriz de trazabilidad |
+| Persona B | Josué Calderón | Zonas y catálogos (`tests/zonas-catalogos`) | RF-03, RF-04, RNF-02 | Revisión de requerimientos, inspección formal (modera), análisis estático, deuda técnica, WCAG, GQM, edición del informe |
+| Persona C | Kevin Alanis | Recomendación (`tests/recomendacion`) | RF-05, RF-06, RNF-03, RNF-05 | Playwright, UAT, usabilidad, consolidación de defectos y matriz de trazabilidad |
 
 Cada persona registra sus defectos (`DEF-A`, `DEF-B`, `DEF-C`) y figura con su nombre en la columna Responsable de sus casos y de la matriz.
 

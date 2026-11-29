@@ -151,8 +151,8 @@ Las pruebas están separadas por área funcional; cada área tiene un dueño, qu
 | Área | Responsable | Requerimientos | Subcarpetas |
 |------|-------------|----------------|-------------|
 | `tests/auth-seguridad/` | Persona A: Ben Farz | RF-01, RF-02, RNF-01, RNF-04 | `unit`, `integration`, `e2e`, `api`, `security`, `performance` |
-| `tests/zonas-catalogos/` | Persona B: Kevin Alanis | RF-03, RF-04, RNF-02 | `unit`, `integration`, `e2e`, `api` |
-| `tests/recomendacion/` | Persona C: Josué Calderón | RF-05, RF-06, RNF-03, RNF-05 | `unit`, `integration`, `e2e`, `api` |
+| `tests/zonas-catalogos/` | Persona B: Josué Calderón | RF-03, RF-04, RNF-02 | `unit`, `integration`, `e2e`, `api` |
+| `tests/recomendacion/` | Persona C: Kevin Alanis | RF-05, RF-06, RNF-03, RNF-05 | `unit`, `integration`, `e2e`, `api` |
 
 Convenciones:
 
