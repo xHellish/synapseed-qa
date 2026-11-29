@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{base_url}}/zones/{{zone_id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"name":"Zona actualizada {{identification}}","soil_type":"Arcilloso","humidity":"Alta","temperature":"25°C - 30°C","water_quality":"Regular","location":"Heredia, Costa Rica"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("La zona se actualiza", function () {
+        pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 5000

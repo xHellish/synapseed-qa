@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"identification":"{{identification}}","password":"{{password}}"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("La cuenta obtiene una sesion", function () {
+        pm.response.to.have.status(200);
+      });
+      if (pm.response.code === 200) {
+        pm.collectionVariables.set("token", pm.response.json().access_token);
+      }
+    language: text/javascript
+order: 2000

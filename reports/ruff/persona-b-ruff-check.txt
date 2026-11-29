@@ -1,0 +1,1928 @@
+﻿synapseed\src\backend\app\agents\orchestrator.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Orquestador secuencial del pipeline de 4 agentes IA."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | import logging
+ 6 | | from typing import Callable, Awaitable
+ 7 | | 
+ 8 | | from app.agents.analyzer_agent import analyze_context
+ 9 | | from app.agents.legal_validator_agent import validate_legal
+10 | | from app.agents.researcher_agent import research_products
+11 | | from app.agents.state import PipelineState
+12 | | from app.agents.synthesizer_agent import synthesize_recommendations
+13 | | from app.repositories.product_repository import AbstractProductRepository as ProductRepository
+14 | | from app.repositories.regulation_repository import RegulationRepository
+15 | | from app.schemas.agent_recommendations import PipelineResult
+16 | | from app.schemas.farmer_input import FarmerContextInput
+17 | | from app.services.llm_client import LLMClient
+18 | | 
+19 | | logger = logging.getLogger(__name__)
+   | |_^ I001
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\agents\orchestrator.py:6:1: UP035 [*] Import from `collections.abc` instead: `Callable`, `Awaitable`
+  |
+5 | import logging
+6 | from typing import Callable, Awaitable
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP035
+7 | 
+8 | from app.agents.analyzer_agent import analyze_context
+  |
+  = help: Import from `collections.abc`
+
+synapseed\src\backend\app\agents\synthesizer_agent.py:74:26: RUF005 Consider iterable unpacking instead of concatenation
+   |
+72 |             recomendaciones=[],
+73 |             candidatos_validos_totales=0,
+74 |             advertencias=advertencias + ["No hay productos válidos para recomendar."],
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ RUF005
+75 |             confianza=0.0,
+76 |         )
+   |
+   = help: Replace with iterable unpacking
+
+synapseed\src\backend\app\api\v1\auth.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Endpoints de autenticación: registro y login."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | from fastapi import APIRouter, HTTPException, Response, status
+ 6 | | 
+ 7 | | from app.dependencies import DbSession
+ 8 | | from app.schemas.user import PasswordResetRequest, TokenResponse, UserLogin, UserRegister, UserResponse
+ 9 | | from app.services.auth_service import AuthError, authenticate_user, build_token_response, register_user, reset_user_password
+10 | | 
+11 | | router = APIRouter(prefix="/auth", tags=["auth"])
+   | |_^ I001
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\api\v1\health.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 | / from __future__ import annotations
+ 2 | | 
+ 3 | | from fastapi import APIRouter
+ 4 | | from sqlalchemy import text
+ 5 | | from sqlalchemy.ext.asyncio import AsyncSession
+ 6 | | from fastapi import Depends
+ 7 | | 
+ 8 | | from app import __version__
+ 9 | | from app.config import get_settings
+10 | | from app.db.session import get_db
+11 | | 
+12 | | router = APIRouter(tags=["health"])
+   | |_^ I001
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\api\v1\recommendations.py:349:6: W292 [*] No newline at end of file
+    |
+347 |         media_type="text/event-stream",
+348 |         headers=headers,
+349 |     )
+    |       W292
+    |
+    = help: Add trailing newline
+
+synapseed\src\backend\app\api\v1\users.py:66:60: W292 [*] No newline at end of file
+   |
+64 |     except AuthError as exc:
+65 |         raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
+66 |     return Response(status_code=status.HTTP_204_NO_CONTENT)
+   |                                                             W292
+   |
+   = help: Add trailing newline
+
+synapseed\src\backend\app\api\v1\zones.py:93:8: UP038 Use `X | Y` in `isinstance` call instead of `(X, Y)`
+   |
+91 |     if hum_str is None:
+92 |         return None
+93 |     if isinstance(hum_str, (int, float)):
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP038
+94 |         return float(hum_str)
+95 |     try:
+   |
+   = help: Convert to `X | Y`
+
+synapseed\src\backend\app\api\v1\zones.py:100:12: SIM910 [*] Use `HUMIDITY_STR_TO_VAL.get(cleaned)` instead of `HUMIDITY_STR_TO_VAL.get(cleaned, None)`
+    |
+ 98 |         pass
+ 99 |     cleaned = hum_str.lower().strip()
+100 |     return HUMIDITY_STR_TO_VAL.get(cleaned, None)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ SIM910
+    |
+    = help: Replace `HUMIDITY_STR_TO_VAL.get(cleaned, None)` with `HUMIDITY_STR_TO_VAL.get(cleaned)`
+
+synapseed\src\backend\app\api\v1\zones.py:123:8: UP038 Use `X | Y` in `isinstance` call instead of `(X, Y)`
+    |
+121 |     if temp_str is None:
+122 |         return None
+123 |     if isinstance(temp_str, (int, float)):
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP038
+124 |         return float(temp_str)
+125 |     try:
+    |
+    = help: Convert to `X | Y`
+
+synapseed\src\backend\app\config.py:59:50: RUF100 [*] Unused `noqa` directive (non-enabled: `S105`)
+   |
+58 |     # Seguridad: clave y parametros del JWT local, mas los origenes permitidos por CORS
+59 |     jwt_secret: str = "change-me-in-production"  # noqa: S105
+   |                                                  ^^^^^^^^^^^^ RUF100
+60 |     jwt_algorithm: str = "HS256"
+61 |     jwt_expire_hours: int = 24
+   |
+   = help: Remove unused `noqa` directive
+
+synapseed\src\backend\app\core\redis.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+  |
+1 | / from redis.asyncio import Redis, from_url
+2 | | from app.config import get_settings
+3 | | 
+4 | | # Cliente Redis unico (singleton): se crea una sola vez y se reutiliza
+  | |_^ I001
+5 |   _redis_client: Redis | None = None
+  |
+  = help: Organize imports
+
+synapseed\src\backend\app\core\security.py:42:27: UP017 [*] Use `datetime.UTC` alias
+   |
+40 |         expires_delta = timedelta(hours=settings.jwt_expire_hours)
+41 | 
+42 |     expire = datetime.now(timezone.utc) + expires_delta
+   |                           ^^^^^^^^^^^^ UP017
+43 |     payload = {"sub": subject, "exp": expire, "iat": datetime.now(timezone.utc)}
+44 |     return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
+   |
+   = help: Convert to `datetime.UTC` alias
+
+synapseed\src\backend\app\core\security.py:43:67: UP017 [*] Use `datetime.UTC` alias
+   |
+42 |     expire = datetime.now(timezone.utc) + expires_delta
+43 |     payload = {"sub": subject, "exp": expire, "iat": datetime.now(timezone.utc)}
+   |                                                                   ^^^^^^^^^^^^ UP017
+44 |     return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
+   |
+   = help: Convert to `datetime.UTC` alias
+
+synapseed\src\backend\app\core\security.py:66:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+64 |           raise HTTPException(status_code=401, detail="Autenticación requerida")
+65 |   
+66 | /     from app.db.session import get_db_session
+67 | |     from app.services.auth_service import resolve_user_from_token, AuthError
+68 | | 
+   | |_^ I001
+69 |       async with get_db_session() as db:
+70 |           try:
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\core\security.py:83:23: W292 [*] No newline at end of file
+   |
+81 |                 status_code=status.HTTP_401_UNAUTHORIZED,
+82 |                 detail="Token inválido o expirado",
+83 |             ) from exc
+   |                        W292
+   |
+   = help: Add trailing newline
+
+synapseed\src\backend\app\db\__init__.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+  |
+1 |   """Configuración de base de datos y sesión."""
+2 |   
+3 | / from app.db.session import get_db, async_engine, async_session_factory
+4 | | from app.db.base import Base
+5 | | 
+6 | | __all__ = [
+  | |_^ I001
+7 |       "get_db",
+8 |       "async_engine",
+  |
+  = help: Organize imports
+
+synapseed\src\backend\app\db\__init__.py:6:11: RUF022 [*] `__all__` is not sorted
+   |
+ 4 |   from app.db.base import Base
+ 5 |   
+ 6 |   __all__ = [
+   |  ___________^
+ 7 | |     "get_db",
+ 8 | |     "async_engine",
+ 9 | |     "async_session_factory",
+10 | |     "Base",
+11 | | ]
+   | |_^ RUF022
+   |
+   = help: Apply an isort-style sorting to `__all__`
+
+synapseed\src\backend\app\db\__init__.py:11:2: W292 [*] No newline at end of file
+   |
+ 9 |     "async_session_factory",
+10 |     "Base",
+11 | ]
+   |   W292
+   |
+   = help: Add trailing newline
+
+synapseed\src\backend\app\db\base.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Base de modelos SQLAlchemy - exporta todos los modelos registrados."""
+ 2 |   
+ 3 | / from app.models import (
+ 4 | |     User,
+ 5 | |     Zone,
+ 6 | |     Product,
+ 7 | |     Distributor,
+ 8 | |     ProductDistributor,
+ 9 | |     Recommendation,
+10 | |     RecommendationProduct,
+11 | |     Regulation,
+12 | |     AuditLog,
+13 | |     Lmr,
+14 | | )
+15 | | 
+16 | | # Importar Base desde models.base para que todos los modelos se registren
+17 | | from app.models.base import Base
+18 | | 
+19 | | __all__ = [
+   | |_^ I001
+20 |       "Base",
+21 |       "User",
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\db\base.py:19:11: RUF022 [*] `__all__` is not sorted
+   |
+17 |   from app.models.base import Base
+18 |   
+19 |   __all__ = [
+   |  ___________^
+20 | |     "Base",
+21 | |     "User",
+22 | |     "Zone",
+23 | |     "Product",
+24 | |     "Distributor",
+25 | |     "ProductDistributor",
+26 | |     "Recommendation",
+27 | |     "RecommendationProduct",
+28 | |     "Regulation",
+29 | |     "AuditLog",
+30 | |     "Lmr",
+31 | | ]
+   | |_^ RUF022
+   |
+   = help: Apply an isort-style sorting to `__all__`
+
+synapseed\src\backend\app\db\base.py:31:2: W292 [*] No newline at end of file
+   |
+29 |     "AuditLog",
+30 |     "Lmr",
+31 | ]
+   |   W292
+   |
+   = help: Add trailing newline
+
+synapseed\src\backend\app\db\seed.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Script de seed para cargar datos del SFE, distribuidores y regulaciones en la DB."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | import asyncio
+ 6 | | import csv
+ 7 | | import os
+ 8 | | from pathlib import Path
+ 9 | | from typing import Any
+10 | | 
+11 | | from langchain_google_genai import GoogleGenerativeAIEmbeddings
+12 | | from sqlalchemy import select, func, delete
+13 | | from sqlalchemy.ext.asyncio import AsyncSession
+14 | | 
+15 | | from app.config import get_settings
+16 | | from app.db.session import get_db_session
+17 | | from app.models import (
+18 | |     Distributor,
+19 | |     Product,
+20 | |     ProductCategory,
+21 | |     ProductDistributor,
+22 | |     ProductStatus,
+23 | |     Regulation,
+24 | |     RegulationType,
+25 | |     Lmr,
+26 | | )
+27 | | 
+28 | | 
+29 | | # Configuración
+   | |_^ I001
+30 |   settings = get_settings()
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\db\seed.py:7:8: F401 [*] `os` imported but unused
+  |
+5 | import asyncio
+6 | import csv
+7 | import os
+  |        ^^ F401
+8 | from pathlib import Path
+9 | from typing import Any
+  |
+  = help: Remove unused import: `os`
+
+synapseed\src\backend\app\db\seed.py:9:20: F401 [*] `typing.Any` imported but unused
+   |
+ 7 | import os
+ 8 | from pathlib import Path
+ 9 | from typing import Any
+   |                    ^^^ F401
+10 | 
+11 | from langchain_google_genai import GoogleGenerativeAIEmbeddings
+   |
+   = help: Remove unused import: `typing.Any`
+
+synapseed\src\backend\app\db\seed.py:12:32: F401 [*] `sqlalchemy.func` imported but unused
+   |
+11 | from langchain_google_genai import GoogleGenerativeAIEmbeddings
+12 | from sqlalchemy import select, func, delete
+   |                                ^^^^ F401
+13 | from sqlalchemy.ext.asyncio import AsyncSession
+   |
+   = help: Remove unused import: `sqlalchemy.func`
+
+synapseed\src\backend\app\db\seed.py:54:25: F841 [*] Local variable `e` is assigned to but never used
+   |
+52 |         embedding_client = test_client
+53 |         print("[SUCCESS] API Key de Gemini validada y lista para generar embeddings.")
+54 |     except Exception as e:
+   |                         ^ F841
+55 |         print("[WARN] No se pudo validar la API Key de Gemini o el modelo no esta disponible.")
+56 |         print("[WARN] Se saltara la generacion de embeddings para acelerar el proceso de seed.")
+   |
+   = help: Remove assignment to unused variable `e`
+
+synapseed\src\backend\app\db\seed.py:85:1: W293 [*] Blank line contains whitespace
+   |
+83 |     """Carga productos desde plaguicidas.csv y fertilizantes.csv de manera eficiente."""
+84 |     print(f"\n[INFO] Cargando productos desde {csv_path}...", flush=True)
+85 |     
+   | ^^^^ W293
+86 |     # Obtener todos los registros existentes para evitar duplicados en memoria
+87 |     result = await session.execute(select(Product.numero_registro))
+   |
+   = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:89:1: W293 [*] Blank line contains whitespace
+   |
+87 |     result = await session.execute(select(Product.numero_registro))
+88 |     existing_regs = {r[0] for r in result.fetchall() if r[0]}
+89 |     
+   | ^^^^ W293
+90 |     new_products = []
+91 |     count = 0
+   |
+   = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:92:10: UP015 [*] Unnecessary open mode parameters
+   |
+90 |     new_products = []
+91 |     count = 0
+92 |     with open(csv_path, "r", encoding="utf-8-sig") as f:
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP015
+93 |         reader = csv.DictReader(f)
+94 |         for row in reader:
+   |
+   = help: Remove open mode parameters
+
+synapseed\src\backend\app\db\seed.py:92:10: PTH123 `open()` should be replaced by `Path.open()`
+   |
+90 |     new_products = []
+91 |     count = 0
+92 |     with open(csv_path, "r", encoding="utf-8-sig") as f:
+   |          ^^^^ PTH123
+93 |         reader = csv.DictReader(f)
+94 |         for row in reader:
+   |
+
+synapseed\src\backend\app\db\seed.py:98:1: W293 [*] Blank line contains whitespace
+    |
+ 96 |             if not numero_registro:
+ 97 |                 continue
+ 98 |                 
+    | ^^^^^^^^^^^^^^^^ W293
+ 99 |             if numero_registro in existing_regs:
+100 |                 continue
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:101:1: W293 [*] Blank line contains whitespace
+    |
+ 99 |             if numero_registro in existing_regs:
+100 |                 continue
+101 |                 
+    | ^^^^^^^^^^^^^^^^ W293
+102 |             # Determinar categoría por nombre del archivo
+103 |             categoria = "plaguicida" if "plaguicidas" in str(csv_path) else "fertilizante"
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:104:1: W293 [*] Blank line contains whitespace
+    |
+102 |             # Determinar categoría por nombre del archivo
+103 |             categoria = "plaguicida" if "plaguicidas" in str(csv_path) else "fertilizante"
+104 |             
+    | ^^^^^^^^^^^^ W293
+105 |             # Estado del registro
+106 |             estado = row.get("estado", "").lower()
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:117:1: W293 [*] Blank line contains whitespace
+    |
+115 |             else:
+116 |                 estado_valor = "ACTIVO"
+117 |             
+    | ^^^^^^^^^^^^ W293
+118 |             product = Product(
+119 |                 numero_registro=numero_registro,
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:140:9: N806 Variable `BATCH_INSERT_SIZE` in function should be lowercase
+    |
+138 |     if new_products:
+139 |         print(f"  Insertando {len(new_products)} nuevos productos en base de datos...", flush=True)
+140 |         BATCH_INSERT_SIZE = 1000
+    |         ^^^^^^^^^^^^^^^^^ N806
+141 |         for i in range(0, len(new_products), BATCH_INSERT_SIZE):
+142 |             batch = new_products[i:i + BATCH_INSERT_SIZE]
+    |
+
+synapseed\src\backend\app\db\seed.py:147:1: W293 [*] Blank line contains whitespace
+    |
+145 |             porcentaje = ((i + len(batch)) / len(new_products)) * 100
+146 |             print(f"  Procesados/Insertados: {i + len(batch)} / {len(new_products)} ({porcentaje:.1f}%)", flush=True)
+147 |             
+    | ^^^^^^^^^^^^ W293
+148 |     print(f"  [SUCCESS] Total productos cargados: {count}", flush=True)
+149 |     return count
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:155:1: W293 [*] Blank line contains whitespace
+    |
+153 |     """Crea distribuidores de ejemplo basados en los registrantes del SFE."""
+154 |     print("\n[INFO] Creando distribuidores...")
+155 |     
+    | ^^^^ W293
+156 |     # Obtener registrantes únicos de productos
+157 |     result = await session.execute(
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:161:1: W293 [*] Blank line contains whitespace
+    |
+159 |     )
+160 |     registrantes = [r[0] for r in result.fetchall() if r[0]]
+161 |     
+    | ^^^^ W293
+162 |     # Distribuidores principales de Costa Rica (basados en registrantes reales)
+163 |     distributors_data = [
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:185:1: W293 [*] Blank line contains whitespace
+    |
+183 |         {"nombre": "La Casa del Agricultor S.A. (Casagri)", "correo": "casagri@casagri.co.cr", "telefono": "+506 2298-XXXX", "ubicacion": "San José", "provincia": "San José", "canton": "Coronado", "distrito": "San Isidro"},
+184 |     ]
+185 |     
+    | ^^^^ W293
+186 |     count = 0
+187 |     for d_data in distributors_data:
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:195:1: W293 [*] Blank line contains whitespace
+    |
+193 |             session.add(distributor)
+194 |             count += 1
+195 |     
+    | ^^^^ W293
+196 |     # Agregar registrantes que no estén en la lista
+197 |     existing_names = {d["nombre"] for d in distributors_data}
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:215:1: W293 [*] Blank line contains whitespace
+    |
+213 |                 session.add(distributor)
+214 |                 count += 1
+215 |     
+    | ^^^^ W293
+216 |     await session.flush()
+217 |     print(f"  [SUCCESS] Total distribuidores creados: {count}")
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:224:1: W293 [*] Blank line contains whitespace
+    |
+222 |     """Vincula productos con distribuidores basándose en el campo registrante."""
+223 |     print("\n[INFO] Vinculando productos con distribuidores...")
+224 |     
+    | ^^^^ W293
+225 |     # Obtener todos los productos con registrante
+226 |     result = await session.execute(
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:230:1: W293 [*] Blank line contains whitespace
+    |
+228 |     )
+229 |     products = result.scalars().all()
+230 |     
+    | ^^^^ W293
+231 |     # Obtener todos los distribuidores
+232 |     result = await session.execute(select(Distributor))
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:234:1: W293 [*] Blank line contains whitespace
+    |
+232 |     result = await session.execute(select(Distributor))
+233 |     distributors = {d.nombre: d for d in result.scalars().all()}
+234 |     
+    | ^^^^ W293
+235 |     # Obtener relaciones existentes de una sola vez
+236 |     result_links = await session.execute(select(ProductDistributor))
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:237:60: E741 Ambiguous variable name: `l`
+    |
+235 |     # Obtener relaciones existentes de una sola vez
+236 |     result_links = await session.execute(select(ProductDistributor))
+237 |     existing_links = {(l.product_id, l.distributor_id) for l in result_links.scalars().all()}
+    |                                                            ^ E741
+238 |     
+239 |     count = 0
+    |
+
+synapseed\src\backend\app\db\seed.py:238:1: W293 [*] Blank line contains whitespace
+    |
+236 |     result_links = await session.execute(select(ProductDistributor))
+237 |     existing_links = {(l.product_id, l.distributor_id) for l in result_links.scalars().all()}
+238 |     
+    | ^^^^ W293
+239 |     count = 0
+240 |     for product in products:
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:243:1: W293 [*] Blank line contains whitespace
+    |
+241 |         if product.registrante and product.registrante in distributors:
+242 |             distributor = distributors[product.registrante]
+243 |             
+    | ^^^^^^^^^^^^ W293
+244 |             link_key = (product.id, distributor.id)
+245 |             if link_key not in existing_links:
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:253:1: W293 [*] Blank line contains whitespace
+    |
+251 |                 existing_links.add(link_key)
+252 |                 count += 1
+253 |     
+    | ^^^^ W293
+254 |     await session.flush()
+255 |     print(f"  [SUCCESS] Total vinculos creados: {count}")
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:262:1: W293 [*] Blank line contains whitespace
+    |
+260 |     """Crea regulaciones base del MAG/SFE."""
+261 |     print("\n[INFO] Cargando regulaciones...")
+262 |     
+    | ^^^^ W293
+263 |     regulations_data = [
+264 |         {
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:320:1: W293 [*] Blank line contains whitespace
+    |
+318 |         },
+319 |     ]
+320 |     
+    | ^^^^ W293
+321 |     count = 0
+322 |     for reg_data in regulations_data:
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:330:1: W293 [*] Blank line contains whitespace
+    |
+328 |             session.add(regulation)
+329 |             count += 1
+330 |     
+    | ^^^^ W293
+331 |     await session.flush()
+332 |     print(f"  [SUCCESS] Total regulaciones creadas: {count}")
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:348:10: UP015 [*] Unnecessary open mode parameters
+    |
+346 |     count = 0
+347 |     # Abrir con utf-8-sig para leer correctamente los caracteres UTF-8
+348 |     with open(csv_path, "r", encoding="utf-8-sig") as f:
+    |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP015
+349 |         reader = csv.DictReader(f)
+350 |         if reader.fieldnames:
+    |
+    = help: Remove open mode parameters
+
+synapseed\src\backend\app\db\seed.py:348:10: PTH123 `open()` should be replaced by `Path.open()`
+    |
+346 |     count = 0
+347 |     # Abrir con utf-8-sig para leer correctamente los caracteres UTF-8
+348 |     with open(csv_path, "r", encoding="utf-8-sig") as f:
+    |          ^^^^ PTH123
+349 |         reader = csv.DictReader(f)
+350 |         if reader.fieldnames:
+    |
+
+synapseed\src\backend\app\db\seed.py:354:13: SIM108 Use ternary operator `plaguicida = plaguicida.strip() if plaguicida is not None else ""` instead of `if`-`else`-block
+    |
+352 |           for row in reader:
+353 |               plaguicida = row.get("plaguicida", "")
+354 |               if plaguicida is not None:
+    |  _____________^
+355 | |                 plaguicida = plaguicida.strip()
+356 | |             else:
+357 | |                 plaguicida = ""
+    | |_______________________________^ SIM108
+358 |                   
+359 |               cultivo = row.get("cultivo", "")
+    |
+    = help: Replace `if`-`else`-block with `plaguicida = plaguicida.strip() if plaguicida is not None else ""`
+
+synapseed\src\backend\app\db\seed.py:358:1: W293 [*] Blank line contains whitespace
+    |
+356 |             else:
+357 |                 plaguicida = ""
+358 |                 
+    | ^^^^^^^^^^^^^^^^ W293
+359 |             cultivo = row.get("cultivo", "")
+360 |             if cultivo is not None:
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:360:13: SIM108 Use ternary operator `cultivo = cultivo.strip() if cultivo is not None else ""` instead of `if`-`else`-block
+    |
+359 |               cultivo = row.get("cultivo", "")
+360 |               if cultivo is not None:
+    |  _____________^
+361 | |                 cultivo = cultivo.strip()
+362 | |             else:
+363 | |                 cultivo = ""
+    | |____________________________^ SIM108
+364 |                   
+365 |               if not plaguicida or not cultivo:
+    |
+    = help: Replace `if`-`else`-block with `cultivo = cultivo.strip() if cultivo is not None else ""`
+
+synapseed\src\backend\app\db\seed.py:364:1: W293 [*] Blank line contains whitespace
+    |
+362 |             else:
+363 |                 cultivo = ""
+364 |                 
+    | ^^^^^^^^^^^^^^^^ W293
+365 |             if not plaguicida or not cultivo:
+366 |                 continue
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:383:9: N806 Variable `BATCH_INSERT_SIZE` in function should be lowercase
+    |
+381 |     if new_lmrs:
+382 |         print(f"  Insertando {len(new_lmrs)} registros de LMR en base de datos...", flush=True)
+383 |         BATCH_INSERT_SIZE = 1000
+    |         ^^^^^^^^^^^^^^^^^ N806
+384 |         for i in range(0, len(new_lmrs), BATCH_INSERT_SIZE):
+385 |             batch = new_lmrs[i:i + BATCH_INSERT_SIZE]
+    |
+
+synapseed\src\backend\app\db\seed.py:398:1: W293 [*] Blank line contains whitespace
+    |
+396 |     """Genera embeddings vectoriales para productos y regulaciones."""
+397 |     print("\n[INFO] Generando embeddings vectoriales...")
+398 |     
+    | ^^^^ W293
+399 |     # Embeddings para productos
+400 |     result = await session.execute(
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:405:1: W293 [*] Blank line contains whitespace
+    |
+403 |     products = result.scalars().all()
+404 |     print(f"  Productos sin embedding: {len(products)}")
+405 |     
+    | ^^^^ W293
+406 |     for i, product in enumerate(products):
+407 |         text = f"{product.nombre_comercial} {product.ingrediente_activo} {product.categoria.value} para {product.cultivo_objetivo or 'uso general'}"
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:411:1: W293 [*] Blank line contains whitespace
+    |
+409 |         if embedding:
+410 |             product.embedding = embedding
+411 |         
+    | ^^^^^^^^ W293
+412 |         if i % 50 == 0:
+413 |             await session.flush()
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:415:1: W293 [*] Blank line contains whitespace
+    |
+413 |             await session.flush()
+414 |             print(f"  Procesados: {i}/{len(products)}")
+415 |     
+    | ^^^^ W293
+416 |     await session.flush()
+417 |     print(f"  [SUCCESS] Embeddings de productos generados")
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:417:11: F541 [*] f-string without any placeholders
+    |
+416 |     await session.flush()
+417 |     print(f"  [SUCCESS] Embeddings de productos generados")
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ F541
+418 |     
+419 |     # Embeddings para regulaciones
+    |
+    = help: Remove extraneous `f` prefix
+
+synapseed\src\backend\app\db\seed.py:418:1: W293 [*] Blank line contains whitespace
+    |
+416 |     await session.flush()
+417 |     print(f"  [SUCCESS] Embeddings de productos generados")
+418 |     
+    | ^^^^ W293
+419 |     # Embeddings para regulaciones
+420 |     result = await session.execute(
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:425:1: W293 [*] Blank line contains whitespace
+    |
+423 |     regulations = result.scalars().all()
+424 |     print(f"  Regulaciones sin embedding: {len(regulations)}")
+425 |     
+    | ^^^^ W293
+426 |     for i, regulation in enumerate(regulations):
+427 |         text = f"{regulation.titulo} {regulation.resumen or ''} {regulation.sustancias_afectadas or ''}"
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:431:1: W293 [*] Blank line contains whitespace
+    |
+429 |         if embedding:
+430 |             regulation.embedding = embedding
+431 |         
+    | ^^^^^^^^ W293
+432 |         if i % 10 == 0:
+433 |             await session.flush()
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:435:1: W293 [*] Blank line contains whitespace
+    |
+433 |             await session.flush()
+434 |             print(f"  Procesados: {i}/{len(regulations)}")
+435 |     
+    | ^^^^ W293
+436 |     await session.flush()
+437 |     print(f"  [SUCCESS] Embeddings de regulaciones generados")
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:437:11: F541 [*] f-string without any placeholders
+    |
+436 |     await session.flush()
+437 |     print(f"  [SUCCESS] Embeddings de regulaciones generados")
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ F541
+    |
+    = help: Remove extraneous `f` prefix
+
+synapseed\src\backend\app\db\seed.py:443:11: F541 [*] f-string without any placeholders
+    |
+441 |     """Función principal de seed."""
+442 |     print("=" * 60)
+443 |     print(f" SynapSeed - Seed de Base de Datos")
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ F541
+444 |     print(f" Directorio de salida: {OUTPUT_DIR}")
+445 |     print("=" * 60)
+    |
+    = help: Remove extraneous `f` prefix
+
+synapseed\src\backend\app\db\seed.py:446:1: W293 [*] Blank line contains whitespace
+    |
+444 |     print(f" Directorio de salida: {OUTPUT_DIR}")
+445 |     print("=" * 60)
+446 |     
+    | ^^^^ W293
+447 |     # Verificar API key
+448 |     if not settings.gemini_api_key or settings.gemini_api_key == "your-gemini-api-key-here":
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:450:1: W293 [*] Blank line contains whitespace
+    |
+448 |     if not settings.gemini_api_key or settings.gemini_api_key == "your-gemini-api-key-here":
+449 |         print("[WARN] GEMINI_API_KEY no configurada. Los embeddings no se generarán.")
+450 |     
+    | ^^^^ W293
+451 |     async with get_db_session() as session:
+452 |         # 1. Cargar productos (plaguicidas)
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:458:1: W293 [*] Blank line contains whitespace
+    |
+456 |         else:
+457 |             print(f"  [WARN] No se encontró {plaguicidas_path}")
+458 |         
+    | ^^^^^^^^ W293
+459 |         # 2. Cargar productos (fertilizantes)
+460 |         fertilizantes_path = OUTPUT_DIR / "fertilizantes.csv"
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:465:1: W293 [*] Blank line contains whitespace
+    |
+463 |         else:
+464 |             print(f"  [WARN] No se encontró {fertilizantes_path}")
+465 |         
+    | ^^^^^^^^ W293
+466 |         # 3. Crear distribuidores
+467 |         await seed_distributors(session)
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:468:1: W293 [*] Blank line contains whitespace
+    |
+466 |         # 3. Crear distribuidores
+467 |         await seed_distributors(session)
+468 |         
+    | ^^^^^^^^ W293
+469 |         # 4. Vincular productos con distribuidores
+470 |         await link_products_distributors(session)
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:471:1: W293 [*] Blank line contains whitespace
+    |
+469 |         # 4. Vincular productos con distribuidores
+470 |         await link_products_distributors(session)
+471 |         
+    | ^^^^^^^^ W293
+472 |         # 5. Cargar regulaciones
+473 |         await seed_regulations(session)
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:481:1: W293 [*] Blank line contains whitespace
+    |
+479 |         else:
+480 |             print(f"  [WARN] No se encontró {lmr_path}")
+481 |         
+    | ^^^^^^^^ W293
+482 |         # 6. Generar embeddings (si hay API key)
+483 |         if settings.gemini_api_key and settings.gemini_api_key != "your-gemini-api-key-here":
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:487:1: W293 [*] Blank line contains whitespace
+    |
+485 |         else:
+486 |             print("\n[WARN] Saltando generación de embeddings (no hay GEMINI_API_KEY)")
+487 |         
+    | ^^^^^^^^ W293
+488 |         # Commit all changes
+489 |         await session.commit()
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:490:1: W293 [*] Blank line contains whitespace
+    |
+488 |         # Commit all changes
+489 |         await session.commit()
+490 |         
+    | ^^^^^^^^ W293
+491 |         print("\n" + "=" * 60)
+492 |         print(" [SUCCESS] Seed completado exitosamente")
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\db\seed.py:497:24: W292 [*] No newline at end of file
+    |
+496 | if __name__ == "__main__":
+497 |     asyncio.run(main())
+    |                         W292
+    |
+    = help: Add trailing newline
+
+synapseed\src\backend\app\db\session.py:6:1: UP035 [*] Import from `collections.abc` instead: `AsyncGenerator`
+  |
+5 | from contextlib import asynccontextmanager
+6 | from typing import AsyncGenerator
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP035
+7 | 
+8 | from sqlalchemy.ext.asyncio import (
+  |
+  = help: Import from `collections.abc`
+
+synapseed\src\backend\app\db\session.py:87:41: W292 [*] No newline at end of file
+   |
+85 |         finally:
+86 |             await session.close()
+87 |             await local_engine.dispose()
+   |                                          W292
+   |
+   = help: Add trailing newline
+
+synapseed\src\backend\app\main.py:38:36: RUF100 [*] Unused `noqa` directive (non-enabled: `ARG001`)
+   |
+36 | # Lifespan: el codigo antes del `yield` corre al arrancar; el de despues, al apagar
+37 | @asynccontextmanager
+38 | async def lifespan(app: FastAPI):  # noqa: ARG001
+   |                                    ^^^^^^^^^^^^^^ RUF100
+39 |     """Ciclo de vida de la app: startup y shutdown."""
+40 |     settings = get_settings()
+   |
+   = help: Remove unused `noqa` directive
+
+synapseed\src\backend\app\main.py:50:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+48 |       # Precarga catálogos en memoria para respuesta inmediata
+49 |       try:
+50 | /         from app.db.session import get_db_session
+51 | |         from app.api.v1.catalogs import warm_crops_cache
+52 | |         async with get_db_session() as db:
+   | |_^ I001
+53 |               await warm_crops_cache(db)
+54 |           logger.info("✅ Cache de cultivos cargado desde Supabase")
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\main.py:167:19: W292 [*] No newline at end of file
+    |
+167 | app = create_app()
+    |                    W292
+    |
+    = help: Add trailing newline
+
+synapseed\src\backend\app\models\__init__.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Modelos SQLAlchemy para SynapSeed."""
+ 2 |   
+ 3 | / from app.models.base import Base
+ 4 | | from app.models.user import User
+ 5 | | from app.models.zone import Zone
+ 6 | | from app.models.product import Product, ProductCategory, ProductStatus, ToxicBand
+ 7 | | from app.models.distributor import Distributor, ProductDistributor
+ 8 | | from app.models.recommendation import Recommendation, RecommendationProduct, RecommendationStatus
+ 9 | | from app.models.regulation import Regulation, RegulationType
+10 | | from app.models.audit_log import AuditLog, AuditAction
+11 | | from app.models.lmr import Lmr
+12 | | 
+13 | | __all__ = [
+   | |_^ I001
+14 |       "Base",
+15 |       "User",
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\models\__init__.py:13:11: RUF022 [*] `__all__` is not sorted
+   |
+11 |   from app.models.lmr import Lmr
+12 |   
+13 |   __all__ = [
+   |  ___________^
+14 | |     "Base",
+15 | |     "User",
+16 | |     "Zone",
+17 | |     "Product",
+18 | |     "ProductCategory",
+19 | |     "ProductStatus",
+20 | |     "ToxicBand",
+21 | |     "Distributor",
+22 | |     "ProductDistributor",
+23 | |     "Recommendation",
+24 | |     "RecommendationProduct",
+25 | |     "RecommendationStatus",
+26 | |     "Regulation",
+27 | |     "RegulationType",
+28 | |     "AuditLog",
+29 | |     "AuditAction",
+30 | |     "Lmr",
+31 | | ]
+   | |_^ RUF022
+   |
+   = help: Apply an isort-style sorting to `__all__`
+
+synapseed\src\backend\app\models\audit_log.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Modelo de auditoría."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | import enum
+ 6 | | 
+ 7 | | from sqlalchemy import String, ForeignKey, Text, Index, Enum as SQLEnum
+ 8 | | from sqlalchemy.orm import Mapped, mapped_column, relationship
+ 9 | | 
+10 | | from app.models.base import Base, TimestampMixin, IDMixin, repr_columns
+11 | | from app.models.user import User
+12 | | 
+13 | | 
+14 | | class AuditAction(str, enum.Enum):
+   | |_^ I001
+15 |       """Tipo de acción auditada."""
+16 |       CREATE = "create"
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\models\audit_log.py:57:96: W292 [*] No newline at end of file
+   |
+56 | # Back-populate
+57 | User.audit_logs = relationship("AuditLog", back_populates="user", cascade="all, delete-orphan")
+   |                                                                                                 W292
+   |
+   = help: Add trailing newline
+
+synapseed\src\backend\app\models\base.py:52:17: W292 [*] No newline at end of file
+   |
+50 |             items.append(f"{c}={val!r}")
+51 |         return f"<{self.__class__.__name__}({', '.join(items)})>"
+52 |     return _repr
+   |                  W292
+   |
+   = help: Add trailing newline
+
+synapseed\src\backend\app\models\distributor.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Modelo de distribuidor."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | from sqlalchemy import String, ForeignKey, Index
+ 6 | | from sqlalchemy.orm import Mapped, mapped_column, relationship
+ 7 | | 
+ 8 | | from app.models.base import Base, TimestampMixin, IDMixin, repr_columns
+ 9 | | 
+10 | | 
+11 | | class Distributor(Base, IDMixin, TimestampMixin):
+   | |_^ I001
+12 |       """Distribuidor/proveedor de agroquímicos."""
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\models\distributor.py:36:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+35 |   # Tabla de asociación Product <-> Distributor (many-to-many)
+36 | / from app.models.product import Product  # noqa: E402
+37 | | 
+38 | | class ProductDistributor(Base):
+   | |_^ I001
+39 |       """Asociación producto-distribuidor."""
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\models\distributor.py:62:2: W292 [*] No newline at end of file
+   |
+60 | Distributor.products = relationship(
+61 |     "ProductDistributor", back_populates="distributor", cascade="all, delete-orphan"
+62 | )
+   |   W292
+   |
+   = help: Add trailing newline
+
+synapseed\src\backend\app\models\lmr.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Modelo de Límite Máximo de Residuos (LMR) nacional."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | from sqlalchemy import String
+ 6 | | from sqlalchemy.orm import Mapped, mapped_column
+ 7 | | 
+ 8 | | from app.models.base import Base, TimestampMixin, IDMixin, repr_columns
+ 9 | | 
+10 | | 
+11 | | class Lmr(Base, IDMixin, TimestampMixin):
+   | |_^ I001
+12 |       """Límite Máximo de Residuos (LMR) de plaguicidas por cultivo nacional."""
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\models\product.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Modelo de producto (agroquímico del SFE)."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | import enum
+ 6 | | 
+ 7 | | from sqlalchemy import String, Enum as SQLEnum, Index, Text
+ 8 | | from sqlalchemy.orm import Mapped, mapped_column
+ 9 | | from pgvector.sqlalchemy import Vector
+10 | | 
+11 | | from app.models.base import Base, TimestampMixin, IDMixin, repr_columns
+12 | | 
+13 | | 
+14 | | class ProductCategory(str, enum.Enum):
+   | |_^ I001
+15 |       """Categoría del producto según SFE."""
+16 |       PLAGUICIDA = "plaguicida"
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\models\product.py:85:96: W292 [*] No newline at end of file
+   |
+83 |     )
+84 | 
+85 |     __repr__ = repr_columns("id", "numero_registro", "nombre_comercial", "categoria", "estado")
+   |                                                                                                 W292
+   |
+   = help: Add trailing newline
+
+synapseed\src\backend\app\models\recommendation.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Modelos de recomendación."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | from datetime import datetime
+ 6 | | from enum import Enum as PyEnum
+ 7 | | 
+ 8 | | from sqlalchemy import String, ForeignKey, Enum as SQLEnum, Numeric, Text, Index, UniqueConstraint
+ 9 | | from sqlalchemy.orm import Mapped, mapped_column, relationship
+10 | | 
+11 | | from app.models.base import Base, TimestampMixin, IDMixin, repr_columns
+12 | | from app.models.user import User
+13 | | from app.models.zone import Zone
+14 | | from app.models.product import Product
+15 | | 
+16 | | 
+17 | | class RecommendationStatus(str, PyEnum):
+   | |_^ I001
+18 |       """Estado de la recomendación."""
+19 |       PENDING = "pending"
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\models\recommendation.py:62:27: UP037 [*] Remove quotes from type annotation
+   |
+60 |     user: Mapped[User] = relationship("User", back_populates="recommendations")
+61 |     zone: Mapped[Zone | None] = relationship("Zone", back_populates="recommendations")
+62 |     products: Mapped[list["RecommendationProduct"]] = relationship(
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^ UP037
+63 |         "RecommendationProduct",
+64 |         back_populates="recommendation",
+   |
+   = help: Remove quotes
+
+synapseed\src\backend\app\models\recommendation.py:115:107: W292 [*] No newline at end of file
+    |
+113 | # Back-populates
+114 | User.recommendations = relationship("Recommendation", back_populates="user", cascade="all, delete-orphan")
+115 | Zone.recommendations = relationship("Recommendation", back_populates="zone", cascade="all, delete-orphan")
+    |                                                                                                            W292
+    |
+    = help: Add trailing newline
+
+synapseed\src\backend\app\models\regulation.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Modelo de regulación (normativa MAG/SFE)."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | import enum
+ 6 | | 
+ 7 | | from sqlalchemy import String, Text, Index
+ 8 | | from sqlalchemy.orm import Mapped, mapped_column
+ 9 | | from pgvector.sqlalchemy import Vector
+10 | | 
+11 | | from app.models.base import Base, TimestampMixin, IDMixin, repr_columns
+12 | | 
+13 | | 
+14 | | class RegulationType(str, enum.Enum):
+   | |_^ I001
+15 |       """Tipo de regulación."""
+16 |       DECRETO = "decreto"
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\models\regulation.py:55:62: W292 [*] No newline at end of file
+   |
+53 |     )
+54 | 
+55 |     __repr__ = repr_columns("id", "numero", "titulo", "tipo")
+   |                                                               W292
+   |
+   = help: Add trailing newline
+
+synapseed\src\backend\app\models\user.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Modelo de usuario."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | from typing import TYPE_CHECKING
+ 6 | | from uuid import UUID
+ 7 | | 
+ 8 | | from sqlalchemy import String, Index, Uuid
+ 9 | | from sqlalchemy.orm import Mapped, mapped_column, relationship
+10 | | 
+11 | | from app.models.base import Base, TimestampMixin, IDMixin, repr_columns
+12 | | 
+13 | | if TYPE_CHECKING:
+   | |_^ I001
+14 |       from app.models.zone import Zone
+15 |       from app.models.recommendation import Recommendation
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\models\user.py:14:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+13 |   if TYPE_CHECKING:
+14 | /     from app.models.zone import Zone
+15 | |     from app.models.recommendation import Recommendation
+16 | |     from app.models.audit_log import AuditLog
+17 | | 
+   | |_^ I001
+18 |   
+19 |   class User(Base, IDMixin, TimestampMixin):
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\models\user.py:39:24: UP037 [*] Remove quotes from type annotation
+   |
+38 |     # Relaciones
+39 |     zones: Mapped[list["Zone"]] = relationship("Zone", back_populates="user", cascade="all, delete-orphan")
+   |                        ^^^^^^ UP037
+40 |     recommendations: Mapped[list["Recommendation"]] = relationship("Recommendation", back_populates="user", cascade="all, delete-orphan")
+41 |     audit_logs: Mapped[list["AuditLog"]] = relationship("AuditLog", back_populates="user", cascade="all, delete-orphan")
+   |
+   = help: Remove quotes
+
+synapseed\src\backend\app\models\user.py:40:34: UP037 [*] Remove quotes from type annotation
+   |
+38 |     # Relaciones
+39 |     zones: Mapped[list["Zone"]] = relationship("Zone", back_populates="user", cascade="all, delete-orphan")
+40 |     recommendations: Mapped[list["Recommendation"]] = relationship("Recommendation", back_populates="user", cascade="all, delete-orphan")
+   |                                  ^^^^^^^^^^^^^^^^ UP037
+41 |     audit_logs: Mapped[list["AuditLog"]] = relationship("AuditLog", back_populates="user", cascade="all, delete-orphan")
+   |
+   = help: Remove quotes
+
+synapseed\src\backend\app\models\user.py:41:29: UP037 [*] Remove quotes from type annotation
+   |
+39 |     zones: Mapped[list["Zone"]] = relationship("Zone", back_populates="user", cascade="all, delete-orphan")
+40 |     recommendations: Mapped[list["Recommendation"]] = relationship("Recommendation", back_populates="user", cascade="all, delete-orphan")
+41 |     audit_logs: Mapped[list["AuditLog"]] = relationship("AuditLog", back_populates="user", cascade="all, delete-orphan")
+   |                             ^^^^^^^^^^ UP037
+42 | 
+43 |     __table_args__ = (
+   |
+   = help: Remove quotes
+
+synapseed\src\backend\app\models\zone.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Modelo de zona/finca."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | from typing import TYPE_CHECKING
+ 6 | | 
+ 7 | | from sqlalchemy import String, ForeignKey, Numeric, Index
+ 8 | | from sqlalchemy.orm import Mapped, mapped_column, relationship
+ 9 | | 
+10 | | from app.models.base import Base, TimestampMixin, IDMixin, repr_columns
+11 | | 
+12 | | if TYPE_CHECKING:
+   | |_^ I001
+13 |       from app.models.user import User
+14 |       from app.models.recommendation import Recommendation
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\models\zone.py:13:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+12 |   if TYPE_CHECKING:
+13 | /     from app.models.user import User
+14 | |     from app.models.recommendation import Recommendation
+15 | | 
+   | |_^ I001
+16 |   
+17 |   class Zone(Base, IDMixin, TimestampMixin):
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\models\zone.py:31:18: UP037 [*] Remove quotes from type annotation
+   |
+29 |     longitude: Mapped[float | None] = mapped_column(Numeric(11, 8), nullable=True)
+30 | 
+31 |     user: Mapped["User"] = relationship("User", back_populates="zones")
+   |                  ^^^^^^ UP037
+32 |     recommendations: Mapped[list["Recommendation"]] = relationship("Recommendation", back_populates="zone", cascade="all, delete-orphan")
+   |
+   = help: Remove quotes
+
+synapseed\src\backend\app\models\zone.py:32:34: UP037 [*] Remove quotes from type annotation
+   |
+31 |     user: Mapped["User"] = relationship("User", back_populates="zones")
+32 |     recommendations: Mapped[list["Recommendation"]] = relationship("Recommendation", back_populates="zone", cascade="all, delete-orphan")
+   |                                  ^^^^^^^^^^^^^^^^ UP037
+33 | 
+34 |     __table_args__ = (
+   |
+   = help: Remove quotes
+
+synapseed\src\backend\app\repositories\__init__.py:12:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+10 |   #       return await repo.get_all_active()
+11 |   
+12 | / from app.repositories.audit_repository import AuditRepository
+13 | | from app.repositories.base import BaseRepository
+14 | | from app.repositories.distributor_repository import DistributorRepository
+15 | | from app.repositories.product_repository import ProductRepository
+16 | | from app.repositories.recommendation_repository import RecommendationRepository
+17 | | from app.repositories.user_repository import UserRepository
+18 | | from app.repositories.zone_repository import ZoneRepository
+19 | | from app.repositories.lmr_repository import LmrRepository
+20 | | 
+21 | | __all__ = [
+   | |_^ I001
+22 |       "BaseRepository",
+23 |       "UserRepository",
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\repositories\__init__.py:21:11: RUF022 [*] `__all__` is not sorted
+   |
+19 |   from app.repositories.lmr_repository import LmrRepository
+20 |   
+21 |   __all__ = [
+   |  ___________^
+22 | |     "BaseRepository",
+23 | |     "UserRepository",
+24 | |     "ProductRepository",
+25 | |     "ZoneRepository",
+26 | |     "RecommendationRepository",
+27 | |     "DistributorRepository",
+28 | |     "AuditRepository",
+29 | |     "LmrRepository",
+30 | | ]
+   | |_^ RUF022
+   |
+   = help: Apply an isort-style sorting to `__all__`
+
+synapseed\src\backend\app\repositories\audit_repository.py:3:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+  |
+1 | from __future__ import annotations
+2 | 
+3 | from typing import Any, Sequence
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP035
+4 | 
+5 | from sqlalchemy import select
+  |
+  = help: Import from `collections.abc`
+
+synapseed\src\backend\app\repositories\audit_repository.py:3:20: F401 [*] `typing.Any` imported but unused
+  |
+1 | from __future__ import annotations
+2 | 
+3 | from typing import Any, Sequence
+  |                    ^^^ F401
+4 | 
+5 | from sqlalchemy import select
+  |
+  = help: Remove unused import: `typing.Any`
+
+synapseed\src\backend\app\repositories\base.py:3:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+  |
+1 | from __future__ import annotations
+2 | 
+3 | from typing import Any, Generic, Sequence, Type, TypeVar
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP035
+4 | 
+5 | from sqlalchemy import func, select
+  |
+  = help: Import from `collections.abc`
+
+synapseed\src\backend\app\repositories\base.py:3:1: UP035 `typing.Type` is deprecated, use `type` instead
+  |
+1 | from __future__ import annotations
+2 | 
+3 | from typing import Any, Generic, Sequence, Type, TypeVar
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP035
+4 | 
+5 | from sqlalchemy import func, select
+  |
+
+synapseed\src\backend\app\repositories\base.py:20:49: UP006 [*] Use `type` instead of `Type` for type annotation
+   |
+18 |     #           super().__init__(db, User)
+19 | 
+20 |     def __init__(self, db: AsyncSession, model: Type[ModelT]) -> None:
+   |                                                 ^^^^ UP006
+21 |         self._db = db
+22 |         self._model = model
+   |
+   = help: Replace with `type`
+
+synapseed\src\backend\app\repositories\distributor_repository.py:3:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+  |
+1 | from __future__ import annotations
+2 | 
+3 | from typing import Any, Sequence
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP035
+4 | 
+5 | from sqlalchemy import func, select
+  |
+  = help: Import from `collections.abc`
+
+synapseed\src\backend\app\repositories\lmr_repository.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Acceso a Límites Máximos de Residuos (LMR)."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | import re
+ 6 | | import unicodedata
+ 7 | | from sqlalchemy import select
+ 8 | | from sqlalchemy.ext.asyncio import AsyncSession
+ 9 | | 
+10 | | from app.models.lmr import Lmr
+11 | | 
+12 | | 
+13 | | def remove_accents(input_str: str) -> str:
+   | |_^ I001
+14 |       """Remueve tildes y caracteres diacríticos de una cadena de texto."""
+15 |       nfkd_form = unicodedata.normalize('NFKD', input_str)
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\repositories\lmr_repository.py:31:1: W293 [*] Blank line contains whitespace
+   |
+29 |         )
+30 |         raw_crops = result.scalars().all()
+31 |         
+   | ^^^^^^^^ W293
+32 |         crops = []
+33 |         seen_names = set()
+   |
+   = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\repositories\lmr_repository.py:39:1: W293 [*] Blank line contains whitespace
+   |
+37 |             # Capitalizar pero respetando acentos (capitalize() en python a veces tiene problemas con caracteres no ascii al inicio, pero con tildes va bien)
+38 |             crop_clean = crop_clean.capitalize()
+39 |             
+   | ^^^^^^^^^^^^ W293
+40 |             # Evitar duplicados después de limpiar
+41 |             if crop_clean and crop_clean.lower() not in seen_names:
+   |
+   = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\repositories\lmr_repository.py:47:1: W293 [*] Blank line contains whitespace
+   |
+45 |                     "name": crop_clean
+46 |                 })
+47 |                 
+   | ^^^^^^^^^^^^^^^^ W293
+48 |         # Ordenar por el nombre limpio
+49 |         crops.sort(key=lambda x: remove_accents(x["name"]))
+   |
+   = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\repositories\lmr_repository.py:58:1: W293 [*] Blank line contains whitespace
+   |
+57 |         crop_clean = remove_accents(crop.lower().strip())
+58 |         
+   | ^^^^^^^^ W293
+59 |         # Obtener todos los LMRs de la DB para hacer cruces inteligentes en memoria
+60 |         # (La tabla lmrs tiene ~8500 filas, que carga muy rápido)
+   |
+   = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\repositories\lmr_repository.py:63:1: W293 [*] Blank line contains whitespace
+   |
+61 |         result = await self._session.execute(select(Lmr))
+62 |         all_lmrs = result.scalars().all()
+63 |         
+   | ^^^^^^^^ W293
+64 |         # 1. Filtrar LMRs por coincidencia de cultivo
+65 |         cultivo_lmrs = []
+   |
+   = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\repositories\lmr_repository.py:68:1: W293 [*] Blank line contains whitespace
+   |
+66 |         for lmr_record in all_lmrs:
+67 |             lmr_cultivo_clean = remove_accents(lmr_record.cultivo.lower())
+68 |             
+   | ^^^^^^^^^^^^ W293
+69 |             # Si el cultivo de la recomendación está contenido en el cultivo de la norma LMR, o viceversa
+70 |             # Ej: "brocoli" en "brocoli ( brassica oleracea... )"
+   |
+   = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\repositories\lmr_repository.py:73:1: W293 [*] Blank line contains whitespace
+   |
+71 |             if crop_clean in lmr_cultivo_clean or lmr_cultivo_clean in crop_clean:
+72 |                 cultivo_lmrs.append(lmr_record)
+73 |                 
+   | ^^^^^^^^^^^^^^^^ W293
+74 |         if not cultivo_lmrs:
+75 |             return None
+   |
+   = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\repositories\lmr_repository.py:76:1: W293 [*] Blank line contains whitespace
+   |
+74 |         if not cultivo_lmrs:
+75 |             return None
+76 |             
+   | ^^^^^^^^^^^^ W293
+77 |         # 2. Desestructurar el ingrediente activo de la recomendación
+78 |         # Ej: "Clorhidrato de Oxitetraciclina, Sulfato de Estreptomicina" -> ["oxitetraciclina", "estreptomicina"]
+   |
+   = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\repositories\lmr_repository.py:90:1: W293 [*] Blank line contains whitespace
+   |
+88 |             "cobre": "cobre",
+89 |         }
+90 |         
+   | ^^^^^^^^ W293
+91 |         expanded_ingredients = []
+92 |         for ing in ingredients:
+   |
+   = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\repositories\lmr_repository.py:98:1: W293 [*] Blank line contains whitespace
+    |
+ 96 |                 if syn_key in ing:
+ 97 |                     expanded_ingredients.append(syn_val)
+ 98 |                     
+    | ^^^^^^^^^^^^^^^^^^^^ W293
+ 99 |         # 3. Buscar coincidencia de ingrediente activo en los LMRs del cultivo
+100 |         for lmr_record in cultivo_lmrs:
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\repositories\lmr_repository.py:107:1: W293 [*] Blank line contains whitespace
+    |
+105 |                 if ing in lmr_plaguicida_clean or lmr_plaguicida_clean in ing:
+106 |                     return lmr_record.lmr_nac
+107 |                     
+    | ^^^^^^^^^^^^^^^^^^^^ W293
+108 |         return None
+    |
+    = help: Remove whitespace from blank line
+
+synapseed\src\backend\app\repositories\product_repository.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Repositorio de productos — capa de datos para API REST y pipeline de agentes."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | from abc import ABC, abstractmethod
+ 6 | | from dataclasses import dataclass
+ 7 | | from typing import Any, Sequence
+ 8 | | 
+ 9 | | from sqlalchemy import func, or_, select
+10 | | from sqlalchemy.ext.asyncio import AsyncSession
+11 | | 
+12 | | from app.models.product import Product, ProductCategory, ProductStatus, ToxicBand
+13 | | from app.repositories.base import BaseRepository
+14 | | from app.schemas.agent_context import ContextAnalysisOutput
+15 | | from app.schemas.agent_products import ProductCandidate
+16 | | 
+17 | | 
+18 | | # Repositorio de productos para la API REST
+   | |_^ I001
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\repositories\product_repository.py:7:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+  |
+5 | from abc import ABC, abstractmethod
+6 | from dataclasses import dataclass
+7 | from typing import Any, Sequence
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP035
+8 | 
+9 | from sqlalchemy import func, or_, select
+  |
+  = help: Import from `collections.abc`
+
+synapseed\src\backend\app\repositories\product_repository.py:356:37: W292 [*] No newline at end of file
+    |
+354 |             _to_candidate(p, s, r) for s, p, r in scored[:limit]
+355 |         ]
+356 |         return candidates, "filtros"
+    |                                      W292
+    |
+    = help: Add trailing newline
+
+synapseed\src\backend\app\repositories\recommendation_repository.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 | / from __future__ import annotations
+ 2 | | 
+ 3 | | from typing import Any, Sequence
+ 4 | | 
+ 5 | | from sqlalchemy import func, select
+ 6 | | from sqlalchemy.orm import selectinload
+ 7 | | from sqlalchemy.ext.asyncio import AsyncSession
+ 8 | | 
+ 9 | | from app.models.recommendation import (
+10 | |     Recommendation,
+11 | |     RecommendationProduct,
+12 | |     RecommendationStatus,
+13 | | )
+14 | | from app.repositories.base import BaseRepository
+15 | | 
+16 | | 
+17 | | class RecommendationRepository(BaseRepository[Recommendation]):
+   | |_^ I001
+18 |       # Operaciones de base de datos para Recommendation y RecommendationProduct.
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\repositories\recommendation_repository.py:3:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+  |
+1 | from __future__ import annotations
+2 | 
+3 | from typing import Any, Sequence
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP035
+4 | 
+5 | from sqlalchemy import func, select
+  |
+  = help: Import from `collections.abc`
+
+synapseed\src\backend\app\repositories\recommendation_repository.py:129:46: UP017 [*] Use `datetime.UTC` alias
+    |
+127 |                 "status": RecommendationStatus.COMPLETED,
+128 |                 "current_step": None,
+129 |                 "completed_at": datetime.now(timezone.utc).replace(tzinfo=None),
+    |                                              ^^^^^^^^^^^^ UP017
+130 |             },
+131 |         )
+    |
+    = help: Convert to `datetime.UTC` alias
+
+synapseed\src\backend\app\repositories\user_repository.py:3:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+  |
+1 | from __future__ import annotations
+2 | 
+3 | from typing import Any, Sequence
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP035
+4 | 
+5 | from sqlalchemy import func, select
+  |
+  = help: Import from `collections.abc`
+
+synapseed\src\backend\app\repositories\zone_repository.py:3:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+  |
+1 | from __future__ import annotations
+2 | 
+3 | from typing import Any, Sequence
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP035
+4 | 
+5 | from sqlalchemy import func, select
+  |
+  = help: Import from `collections.abc`
+
+synapseed\src\backend\app\schemas\__init__.py:17:11: RUF022 [*] `__all__` is not sorted
+   |
+15 |   from app.schemas.farmer_input import FarmerContextInput
+16 |   
+17 |   __all__ = [
+   |  ___________^
+18 | |     "FarmerContextInput",
+19 | |     "AgronomicConditions",
+20 | |     "ContextAnalysisOutput",
+21 | |     "ProductCandidate",
+22 | |     "ResearchOutput",
+23 | |     "ValidatedProduct",
+24 | |     "DiscardedProduct",
+25 | |     "LegalValidationOutput",
+26 | |     "ProductRecommendation",
+27 | |     "SynthesisOutput",
+28 | |     "PipelineResult",
+29 | | ]
+   | |_^ RUF022
+   |
+   = help: Apply an isort-style sorting to `__all__`
+
+synapseed\src\backend\app\schemas\__init__.py:29:2: W292 [*] No newline at end of file
+   |
+27 |     "SynthesisOutput",
+28 |     "PipelineResult",
+29 | ]
+   |   W292
+   |
+   = help: Add trailing newline
+
+synapseed\src\backend\app\schemas\agent_legal.py:26:37: RUF002 Docstring contains ambiguous `×` (MULTIPLICATION SIGN). Did you mean `x` (LATIN SMALL LETTER X)?
+   |
+25 | class LegalValidationOutput(BaseModel):
+26 |     """Resultado de cruce productos × regulaciones."""
+   |                                     ^ RUF002
+27 | 
+28 |     productos_validos: list[ValidatedProduct] = Field(default_factory=list)
+   |
+
+synapseed\src\backend\app\schemas\common.py:51:12: UP038 Use `X | Y` in `isinstance` call instead of `(X, Y)`
+   |
+49 |     @classmethod
+50 |     def coerce_humidity(cls, v: object) -> float:
+51 |         if isinstance(v, (int, float)):
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP038
+52 |             return float(v)
+53 |         if isinstance(v, str):
+   |
+   = help: Convert to `X | Y`
+
+synapseed\src\backend\app\schemas\common.py:66:12: UP038 Use `X | Y` in `isinstance` call instead of `(X, Y)`
+   |
+64 |     @classmethod
+65 |     def coerce_temperature(cls, v: object) -> float:
+66 |         if isinstance(v, (int, float)):
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP038
+67 |             return float(v)
+68 |         if isinstance(v, str):
+   |
+   = help: Convert to `X | Y`
+
+synapseed\src\backend\app\schemas\user.py:17:56: RUF002 Docstring contains ambiguous `–` (EN DASH). Did you mean `-` (HYPHEN-MINUS)?
+   |
+16 | def _validate_identification(value: str) -> str:
+17 |     """Valida formato básico de cédula costarricense (9–12 dígitos)."""
+   |                                                        ^ RUF002
+18 |     normalized = _normalize_identification(value)
+19 |     if not re.fullmatch(r"\d{9,12}", normalized):
+   |
+
+synapseed\src\backend\app\services\__init__.py:15:11: RUF022 [*] `__all__` is not sorted
+   |
+13 |   from app.services.llm_client import LLMClient, MockLLMClient, OpenRouterLLMClient
+14 |   
+15 |   __all__ = [
+   |  ___________^
+16 | |     "LLMClient",
+17 | |     "OpenRouterLLMClient",
+18 | |     "MockLLMClient",
+19 | |     "AuthError",
+20 | |     "register_user",
+21 | |     "reset_user_password",
+22 | |     "authenticate_user",
+23 | |     "build_token_response",
+24 | |     "resolve_user_from_token",
+25 | |     "update_user_profile",
+26 | |     "change_user_password",
+27 | | ]
+   | |_^ RUF022
+   |
+   = help: Apply an isort-style sorting to `__all__`
+
+synapseed\src\backend\app\services\auth_service.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Lógica de negocio de autenticación y perfil (Supabase Auth + tabla users)."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | from uuid import UUID
+ 6 | | 
+ 7 | | from sqlalchemy import or_, select
+ 8 | | from sqlalchemy.ext.asyncio import AsyncSession
+ 9 | | 
+10 | | from app.config import get_settings
+11 | | from app.core.security import create_access_token, get_password_hash, verify_password
+12 | | from app.core.supabase import (
+13 | |     SupabaseAuthError,
+14 | |     SupabaseSession,
+15 | |     SupabaseSignupResult,
+16 | |     get_user as supabase_get_user,
+17 | |     sign_in_with_password,
+18 | |     sign_up,
+19 | |     update_user as supabase_update_user,
+20 | | )
+21 | | from app.models.user import User
+22 | | from app.schemas.user import PasswordChange, PasswordResetRequest, UserLogin, UserRegister, UserUpdate
+23 | | 
+24 | | 
+25 | | class AuthError(Exception):
+   | |_^ I001
+26 |       """Error de autenticación con código HTTP asociado."""
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\workers\tasks.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Tareas en segundo plano de Celery para SynapSeed."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | import asyncio
+ 6 | | from celery.utils.log import get_task_logger
+ 7 | | 
+ 8 | | from app.workers.celery_app import celery_app
+ 9 | | from app.db.session import get_db_session
+10 | | from app.repositories import RecommendationRepository
+11 | | from app.repositories.product_repository import SqlAlchemyProductRepository
+12 | | from app.repositories.regulation_repository import SqlAlchemyRegulationRepository
+13 | | from app.agents.orchestrator import AgentOrchestrator
+14 | | from app.services.llm_client import OpenRouterLLMClient
+15 | | from app.schemas.farmer_input import FarmerContextInput
+16 | | from app.models.recommendation import RecommendationStatus
+17 | | 
+18 | | logger = get_task_logger(__name__)
+   | |_^ I001
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\workers\tasks.py:30:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+28 |       # El endpoint SSE escucha este canal y reenvia cada mensaje al navegador
+29 |       try:
+30 | /         from app.core.redis import get_redis_client
+31 | |         import json
+32 | |         redis_client = get_redis_client()
+   | |_^ I001
+33 |           payload = {
+34 |               "ticket_id": ticket_id,
+   |
+   = help: Organize imports
+
+synapseed\src\backend\app\workers\tasks.py:113:21: SIM105 Use `contextlib.suppress(ValueError, TypeError)` instead of `try`-`except`-`pass`
+    |
+111 |                   precio_estimado = None
+112 |                   if item.precio is not None and item.precio != "no_disponible":
+113 |                       try:
+    |  _____________________^
+114 | |                         precio_estimado = float(item.precio)
+115 | |                     except (ValueError, TypeError):
+116 | |                         pass
+    | |____________________________^ SIM105
+117 |   
+118 |                   intervalo_seguridad = None
+    |
+    = help: Replace with `contextlib.suppress(ValueError, TypeError)`
+
+synapseed\src\backend\app\workers\tasks.py:120:21: SIM105 Use `contextlib.suppress(ValueError, TypeError)` instead of `try`-`except`-`pass`
+    |
+118 |                   intervalo_seguridad = None
+119 |                   if item.intervalo_seguridad is not None and item.intervalo_seguridad != "no_disponible":
+120 |                       try:
+    |  _____________________^
+121 | |                         intervalo_seguridad = int(item.intervalo_seguridad)
+122 | |                     except (ValueError, TypeError):
+123 | |                         pass
+    | |____________________________^ SIM105
+124 |   
+125 |                   products_to_add.append({
+    |
+    = help: Replace with `contextlib.suppress(ValueError, TypeError)`
+
+synapseed\src\backend\app\workers\tasks.py:152:13: SIM105 Use `contextlib.suppress(Exception)` instead of `try`-`except`-`pass`
+    |
+150 |               logger.exception(f"Error procesando el ticket {ticket_id}: {exc}")
+151 |               logger.info(f"Marcando ticket {ticket_id} como FAILED")
+152 |               try:
+    |  _____________^
+153 | |                 await db.rollback()
+154 | |             except Exception:
+155 | |                 pass
+    | |____________________^ SIM105
+156 |               await recommendations.mark_failed(rec, str(exc))
+157 |               await publish_progress(ticket_id, "failed", error_message=str(exc))
+    |
+    = help: Replace with `contextlib.suppress(Exception)`
+
+Found 151 errors.
+[*] 133 fixable with the `--fix` option (10 hidden fixes can be enabled with the `--unsafe-fixes` option).
