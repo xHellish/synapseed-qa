@@ -24,9 +24,9 @@ RNF-02 se evaluó con reportes de Ruff y ejecuciones del backend en el ambiente 
 | CP-RF04-03 | Consultar opciones ambientales del asistente | RF-04 (3) | Verificación de opciones | Integración | Pasa |
 | CP-RF04-04 | Consultar catálogo de agroquímicos | RF-04 (1, 4) | Camino feliz | Integración | Falla (DEF-B01) |
 | CP-RF04-05 | Consultar catálogos sin perfil | RF-04 (4) | Partición: con/sin perfil | Integración | Pasa |
-| CP-RNF02-01 | Medir cobertura del backend | RNF-02 (1) | Umbral cuantitativo | Sistema | Fallido (52.73%; mínimo 80%) |
-| CP-RNF02-02 | Verificar reglas de Ruff | RNF-02 (2) | Análisis estático y formato | Sistema | Fallido |
-| CP-RNF02-03 | Inspeccionar separación en capas | RNF-02 (3) | Inspección estática | Sistema | Bloqueado (RR-B05) |
+| CP-RNF02-01 | Medir cobertura del backend | RNF-02 (1) | Umbral cuantitativo | Sistema | Fallido (DEF-B16) |
+| CP-RNF02-02 | Verificar reglas de Ruff | RNF-02 (2) | Análisis estático y formato | Sistema | Fallido (DEF-B17) |
+| CP-RNF02-03 | Inspeccionar separación en capas | RNF-02 (3) | Inspección estática | Sistema | Fallido (DEF-B18) |
 | CP-RNF02-04 | Ejecutar suite sin cambiar configuración | RNF-02 (4) | Ejecución de suite | Sistema | Fallido (DEF-B03) |
 
 ## CP-RF03-01
@@ -42,7 +42,7 @@ RNF-02 se evaluó con reportes de Ruff y ejecuciones del backend en el ambiente 
 | Característica 25010 que evidencia | Adecuación funcional (corrección funcional) |
 | Precondiciones | Ambiente QA local arriba; cuenta sintética nueva con sesión |
 | Datos de prueba | Cédula sintética de nueve dígitos con prefijo 2; nombre único; campos de zona tomados de las opciones documentadas en el asistente |
-| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_01_create_zone_persists` en `tests/zonas-catalogos/integration/test_zones_api.py` |
+| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_01_create_zone_persists` en `tests/zonas-catalogos/integration/test_zones_catalogs_api.py` |
 | Resultado esperado | La API acepta la creación; la zona aparece en el listado de esa cuenta y en la base con su propietaria y los datos enviados |
 | Resultado obtenido | La API creó la zona; la fila guardada tiene los datos y la propietaria esperados |
 | Estado | Pasa |
@@ -104,9 +104,9 @@ RNF-02 se evaluó con reportes de Ruff y ejecuciones del backend en el ambiente 
 | Datos de prueba | Módulos de `app/api/v1`, `app/services`, `app/repositories` y `app/models` |
 | Pasos, o nombre de la prueba automatizada | Revisar las responsabilidades e imports de `app/api/v1/auth.py`, `app/api/v1/zones.py`, `app/services/auth_service.py`, `app/repositories/zone_repository.py` y `app/models/zone.py` |
 | Resultado esperado | Se pueden distinguir las responsabilidades de HTTP, lógica de negocio, persistencia y mapeo de datos en las capas indicadas |
-| Resultado obtenido | Existen módulos para las cuatro capas y el flujo de autenticación delega al servicio; el router de zonas importa directamente repositorios y contiene conversiones de datos. La documentación no define si esa dependencia directa incumple el criterio |
-| Estado | Bloqueado (RR-B05) |
-| Evidencia | `synapseed/src/backend/app/api/v1/zones.py`; `synapseed/src/backend/app/api/v1/auth.py`; `synapseed/src/backend/app/services/auth_service.py`; `synapseed/src/backend/app/repositories/zone_repository.py`; `synapseed/src/backend/app/models/zone.py`; `docs/revision-requisitos.md` |
+| Resultado obtenido | Con el criterio de la inspección formal del 2026-11-29 (lista L1 a L5), zonas, catálogos y recomendaciones no tienen capa de servicios y sus routers contienen lógica y acceso a repositorios: 6 hallazgos, 4 Mayores |
+| Estado | Fallido (DEF-B18) |
+| Evidencia | `synapseed/src/backend/app/api/v1/zones.py`; `synapseed/src/backend/app/api/v1/auth.py`; `synapseed/src/backend/app/services/auth_service.py`; `synapseed/src/backend/app/repositories/zone_repository.py`; `synapseed/src/backend/app/models/zone.py`; `docs/revision-requisitos.md`; docs/inspeccion-formal.md |
 | Responsable | Josué Calderón |
 
 ## CP-RNF02-04
@@ -142,7 +142,7 @@ RNF-02 se evaluó con reportes de Ruff y ejecuciones del backend en el ambiente 
 | Característica 25010 que evidencia | Adecuación funcional (corrección funcional) |
 | Precondiciones | Ambiente QA local arriba; cuenta sintética con zona propia |
 | Datos de prueba | Zona propia y nombre actualizado único |
-| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_02_update_zone_persists` en `tests/zonas-catalogos/integration/test_zones_api.py` |
+| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_02_update_zone_persists` en `tests/zonas-catalogos/integration/test_zones_catalogs_api.py` |
 | Resultado esperado | La actualización se acepta y la fila persistida refleja el nombre y demás valores actualizados |
 | Resultado obtenido | La fila persistida refleja el nombre y suelo actualizados |
 | Estado | Pasa |
@@ -162,7 +162,7 @@ RNF-02 se evaluó con reportes de Ruff y ejecuciones del backend en el ambiente 
 | Característica 25010 que evidencia | Adecuación funcional (corrección funcional) |
 | Precondiciones | Ambiente QA local arriba; cuenta sintética con zona propia |
 | Datos de prueba | ID de zona creado por la cuenta de prueba |
-| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_03_delete_zone_persists` en `tests/zonas-catalogos/integration/test_zones_api.py` |
+| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_03_delete_zone_persists` en `tests/zonas-catalogos/integration/test_zones_catalogs_api.py` |
 | Resultado esperado | La API acepta la eliminación y no queda fila con ese ID ni zona en el listado |
 | Resultado obtenido | La zona se eliminó de la base |
 | Estado | Pasa |
@@ -182,7 +182,7 @@ RNF-02 se evaluó con reportes de Ruff y ejecuciones del backend en el ambiente 
 | Característica 25010 que evidencia | Seguridad (confidencialidad) |
 | Precondiciones | Ambiente QA local arriba; dos cuentas sintéticas independientes con zona propia |
 | Datos de prueba | Una zona con nombre distinto por cuenta; cédulas sintéticas con prefijo 2 |
-| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_04_list_only_own_zones` en `tests/zonas-catalogos/integration/test_zones_api.py` |
+| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_04_list_only_own_zones` en `tests/zonas-catalogos/integration/test_zones_catalogs_api.py` |
 | Resultado esperado | Cada listado contiene la zona de su cuenta y no revela la zona de la otra |
 | Resultado obtenido | Los listados contienen solo las zonas propias |
 | Estado | Pasa |
@@ -202,7 +202,7 @@ RNF-02 se evaluó con reportes de Ruff y ejecuciones del backend en el ambiente 
 | Característica 25010 que evidencia | Seguridad (confidencialidad, integridad) |
 | Precondiciones | Ambiente QA local arriba; dos cuentas sintéticas y zona propiedad de la cuenta A |
 | Datos de prueba | ID de la zona de A y token de B |
-| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_05_foreign_zone_cannot_be_read_or_changed` en `tests/zonas-catalogos/integration/test_zones_api.py` |
+| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_05_foreign_zone_cannot_be_read_or_changed` en `tests/zonas-catalogos/integration/test_zones_catalogs_api.py` |
 | Resultado esperado | B no obtiene los datos de la zona y no puede actualizarla ni eliminarla; los datos permanecen iguales y A conserva acceso |
 | Resultado obtenido | La cuenta B recibe 404 en lectura, actualización y eliminación; la zona queda intacta y accesible para A |
 | Estado | Pasa |
@@ -222,7 +222,7 @@ RNF-02 se evaluó con reportes de Ruff y ejecuciones del backend en el ambiente 
 | Característica 25010 que evidencia | Adecuación funcional (corrección funcional) |
 | Precondiciones | Ambiente QA local arriba; cuenta sintética con sesión |
 | Datos de prueba | Solicitud de creación con los campos de zona salvo `name` |
-| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_06_missing_name_is_rejected` en `tests/zonas-catalogos/integration/test_zones_api.py` |
+| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_06_missing_name_is_rejected` en `tests/zonas-catalogos/integration/test_zones_catalogs_api.py` |
 | Resultado esperado | La solicitud se rechaza y no crea una fila de zona |
 | Resultado obtenido | La API respondió 422 y no creó una fila |
 | Estado | Pasa |
@@ -242,7 +242,7 @@ RNF-02 se evaluó con reportes de Ruff y ejecuciones del backend en el ambiente 
 | Característica 25010 que evidencia | Seguridad (integridad) |
 | Precondiciones | Ambiente QA local arriba; cuenta sintética con sesión |
 | Datos de prueba | Zona válida con `extra_field` adicional |
-| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_07_extra_field_is_rejected` en `tests/zonas-catalogos/integration/test_zones_api.py` |
+| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_07_extra_field_is_rejected` en `tests/zonas-catalogos/integration/test_zones_catalogs_api.py` |
 | Resultado esperado | La API rechaza la solicitud y no crea una fila; los campos desconocidos deben rechazarse según `docs/requisitos.md` |
 | Resultado obtenido | La API aceptó la solicitud con campo extra y creó la zona |
 | Estado | Falla (XFAIL, DEF-A08; hallazgo 15) |
@@ -262,7 +262,7 @@ RNF-02 se evaluó con reportes de Ruff y ejecuciones del backend en el ambiente 
 | Característica 25010 que evidencia | Adecuación funcional (corrección funcional) |
 | Precondiciones | Ambiente QA local arriba; cuenta sintética con sesión |
 | Datos de prueba | Campo `name` numérico y demás campos válidos |
-| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_08_invalid_name_type_is_rejected` en `tests/zonas-catalogos/integration/test_zones_api.py` |
+| Pasos, o nombre de la prueba automatizada | `test_cp_rf03_08_invalid_name_type_is_rejected` en `tests/zonas-catalogos/integration/test_zones_catalogs_api.py` |
 | Resultado esperado | Rechazo de entrada y ausencia de cambios en base de datos; no se devuelve un error interno 5xx |
 | Resultado obtenido | La API produjo un error 500 en vez de rechazar el tipo como entrada inválida |
 | Estado | Falla (XFAIL, DEF-A08; hallazgo 15) |
