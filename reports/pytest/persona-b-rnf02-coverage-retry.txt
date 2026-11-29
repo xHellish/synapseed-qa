@@ -1,0 +1,681 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+testpaths: tests
+plugins: asyncio-0.25.0, httpx-0.30.0, langsmith-0.3.45, anyio-4.16.0, platformdirs-4.14.9, cov-6.0.0
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function
+collected 22 items
+
+tests/agents/test_analyzer_agent.py .                                    [  4%]
+tests/agents/test_legal_validator_agent.py ...                           [ 18%]
+tests/agents/test_llm_client.py ...                                      [ 31%]
+tests/agents/test_orchestrator.py .                                      [ 36%]
+tests/agents/test_researcher_agent.py ..                                 [ 45%]
+tests/agents/test_synthesizer_agent.py .....                             [ 68%]
+tests/api/v1/test_recommendations.py F...                                [ 86%]
+tests/test_api_endpoints.py .F.
+ERROR: Coverage failure: total of 53 is less than fail-under=80
+docker.exe : /usr/local/lib/python3.12/site-packages/pytest_cov/plugin.py:355: CovFailUnderWarning: Coverage failure:
+total of 53 is less than fail-under=80
+En línea: 2 Carácter: 80
++ ... ocker.exe"; & $docker compose -f env\docker-compose.qa.yml exec -T ba ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/usr/local/lib/...n fail-under=80:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  warnings.warn(CovFailUnderWarning(message), stacklevel=1)
+                                                                         [100%]
+
+=================================== FAILURES ===================================
+___________________ test_detail_response_includes_llm_fields ___________________
+
+>   ???
+E   assert 503 in (200, 401, 404, 422, 500)
+E    +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+MockLmr    = <MagicMock name='LmrRepository' id='132331446924976'>
+MockRepo   = <MagicMock name='RecommendationRepository' id='132331446913072'>
+client     = <starlette.testclient.TestClient object at 0x785ad0de5400>
+lmr_instance = <AsyncMock name='LmrRepository()' id='132331446953040'>
+product_mock = <MagicMock id='132331446631840'>
+rec_mock   = <MagicMock name='RecommendationRepository().get_with_products()' id='132331448081136'>
+repo_instance = <AsyncMock name='RecommendationRepository()' id='132331446945120'>
+response   = <Response [503 Service Unavailable]>
+
+<repository-root>\synapseed\src\backend\tests\api\v1\test_recommendations.py:117: AssertionError
+______________________ test_login_endpoint_returns_token _______________________
+
+>   ???
+
+
+<repository-root>\synapseed\src\backend\tests\test_api_endpoints.py:17:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+/usr/local/lib/python3.12/site-packages/starlette/testclient.py:593: in post
+    return super().post(
+        __class__  = <class 'starlette.testclient.TestClient'>
+        allow_redirects = None
+        auth       = <httpx._client.UseClientDefault object at 0x785aed217710>
+        content    = None
+        cookies    = None
+        data       = None
+        extensions = None
+        files      = None
+        follow_redirects = None
+        headers    = None
+        [REDACTED: sensitive test payload]
+        params     = None
+        redirect   = <httpx._client.UseClientDefault object at 0x785aed217710>
+        self       = <starlette.testclient.TestClient object at 0x785ad1409dc0>
+        timeout    = <httpx._client.UseClientDefault object at 0x785aed217710>
+        url        = '/api/v1/auth/login'
+/usr/local/lib/python3.12/site-packages/httpx/_client.py:1145: in post
+    return self.request(
+        auth       = <httpx._client.UseClientDefault object at 0x785aed217710>
+        content    = None
+        cookies    = None
+        data       = None
+        extensions = None
+        files      = None
+        follow_redirects = <httpx._client.UseClientDefault object at 0x785aed217710>
+        headers    = None
+        [REDACTED: sensitive test payload]
+        params     = None
+        self       = <starlette.testclient.TestClient object at 0x785ad1409dc0>
+        timeout    = <httpx._client.UseClientDefault object at 0x785aed217710>
+        url        = '/api/v1/auth/login'
+/usr/local/lib/python3.12/site-packages/starlette/testclient.py:484: in request
+    return super().request(
+        __class__  = <class 'starlette.testclient.TestClient'>
+        allow_redirects = None
+        auth       = <httpx._client.UseClientDefault object at 0x785aed217710>
+        content    = None
+        cookies    = None
+        data       = None
+        extensions = None
+        files      = None
+        follow_redirects = <httpx._client.UseClientDefault object at 0x785aed217710>
+        headers    = None
+        [REDACTED: sensitive test payload]
+        method     = 'POST'
+        params     = None
+        redirect   = <httpx._client.UseClientDefault object at 0x785aed217710>
+        self       = <starlette.testclient.TestClient object at 0x785ad1409dc0>
+        timeout    = <httpx._client.UseClientDefault object at 0x785aed217710>
+        url        = URL('http://testserver/api/v1/auth/login')
+/usr/local/lib/python3.12/site-packages/httpx/_client.py:827: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+        auth       = <httpx._client.UseClientDefault object at 0x785aed217710>
+        content    = None
+        cookies    = None
+        data       = None
+        extensions = None
+        files      = None
+        follow_redirects = <httpx._client.UseClientDefault object at 0x785aed217710>
+        headers    = None
+        [REDACTED: sensitive test payload]
+        method     = 'POST'
+        params     = None
+        request    = <Request('POST', 'http://testserver/api/v1/auth/login')>
+        self       = <starlette.testclient.TestClient object at 0x785ad1409dc0>
+        timeout    = <httpx._client.UseClientDefault object at 0x785aed217710>
+        url        = URL('http://testserver/api/v1/auth/login')
+/usr/local/lib/python3.12/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+        auth       = <httpx.Auth object at 0x785ad0e6ddc0>
+        follow_redirects = True
+        request    = <Request('POST', 'http://testserver/api/v1/auth/login')>
+        self       = <starlette.testclient.TestClient object at 0x785ad1409dc0>
+        stream     = False
+/usr/local/lib/python3.12/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+        auth       = <httpx.Auth object at 0x785ad0e6ddc0>
+        auth_flow  = <generator object Auth.sync_auth_flow at 0x785ad0e998c0>
+        follow_redirects = True
+        history    = []
+        request    = <Request('POST', 'http://testserver/api/v1/auth/login')>
+        self       = <starlette.testclient.TestClient object at 0x785ad1409dc0>
+/usr/local/lib/python3.12/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+        follow_redirects = True
+        history    = []
+        request    = <Request('POST', 'http://testserver/api/v1/auth/login')>
+        self       = <starlette.testclient.TestClient object at 0x785ad1409dc0>
+/usr/local/lib/python3.12/site-packages/httpx/_client.py:1015: in _send_single_request
+    response = transport.handle_request(request)
+        request    = <Request('POST', 'http://testserver/api/v1/auth/login')>
+        self       = <starlette.testclient.TestClient object at 0x785ad1409dc0>
+        timer      = <httpx._utils.Timer object at 0x785ad0e81070>
+        transport  = <starlette.testclient._TestClientTransport object at 0x785ad1409880>
+/usr/local/lib/python3.12/site-packages/starlette/testclient.py:377: in handle_request
+    raise exc
+        context    = None
+        default_port = 80
+        headers    = [(b'host', b'testserver'), (b'accept', b'*/*'), (b'accept-encoding', b'gzip, deflate'), (b'connection', b'keep-alive'), (b'user-agent', b'testclient'), (b'content-length', b'57'), ...]
+        host       = 'testserver'
+        netloc     = 'testserver'
+        path       = '/api/v1/auth/login'
+        port       = 80
+        portal     = <anyio.from_thread.BlockingPortal object at 0x785ad0e82810>
+        query      = ''
+        raw_kwargs = {'headers': [('content-length', '7524'), ('content-type', 'text/plain; charset=utf-8')], 'status_code': 500, 'stream': <_io.BytesIO object at 0x785ad0eb71a0>}
+        raw_path   = b'/api/v1/auth/login'
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        request    = <Request('POST', 'http://testserver/api/v1/auth/login')>
+        request_complete = True
+        response_complete = <anyio._backends._asyncio.Event object at 0x785ad04e2110>
+        response_started = True
+        scheme     = 'http'
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        self       = <starlette.testclient._TestClientTransport object at 0x785ad1409880>
+        send       = <function _TestClientTransport.handle_request.<locals>.send at 0x785ad0e768e0>
+        template   = None
+/usr/local/lib/python3.12/site-packages/starlette/testclient.py:374: in handle_request
+    portal.call(self.app, scope, receive, send)
+        context    = None
+        default_port = 80
+        headers    = [(b'host', b'testserver'), (b'accept', b'*/*'), (b'accept-encoding', b'gzip, deflate'), (b'connection', b'keep-alive'), (b'user-agent', b'testclient'), (b'content-length', b'57'), ...]
+        host       = 'testserver'
+        netloc     = 'testserver'
+        path       = '/api/v1/auth/login'
+        port       = 80
+        portal     = <anyio.from_thread.BlockingPortal object at 0x785ad0e82810>
+        query      = ''
+        raw_kwargs = {'headers': [('content-length', '7524'), ('content-type', 'text/plain; charset=utf-8')], 'status_code': 500, 'stream': <_io.BytesIO object at 0x785ad0eb71a0>}
+        raw_path   = b'/api/v1/auth/login'
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        request    = <Request('POST', 'http://testserver/api/v1/auth/login')>
+        request_complete = True
+        response_complete = <anyio._backends._asyncio.Event object at 0x785ad04e2110>
+        response_started = True
+        scheme     = 'http'
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        self       = <starlette.testclient._TestClientTransport object at 0x785ad1409880>
+        send       = <function _TestClientTransport.handle_request.<locals>.send at 0x785ad0e768e0>
+        template   = None
+/usr/local/lib/python3.12/site-packages/anyio/from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+        args       = ({'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <functi...st.<locals>.receive at 0x785ad0e76840>, <function _TestClientTransport.handle_request.<locals>.send at 0x785ad0e768e0>)
+        func       = <fastapi.applications.FastAPI object at 0x785ad17b3290>
+        self       = <anyio.from_thread.BlockingPortal object at 0x785ad0e82810>
+/usr/local/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+        self       = None
+        timeout    = None
+/usr/local/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+        self       = None
+/usr/local/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+        args       = ({'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <functi...st.<locals>.receive at 0x785ad0e76840>, <function _TestClientTransport.handle_request.<locals>.send at 0x785ad0e768e0>)
+        callback   = <function BlockingPortal._call_func.<locals>.callback at 0x785ad0e74e00>
+        event_loop_thread_id = 132331446593216
+        func       = <fastapi.applications.FastAPI object at 0x785ad17b3290>
+        future     = <Future at 0x785ad0e827e0 state=finished raised RuntimeError>
+        kwargs     = {}
+        retval_or_awaitable = <coroutine object FastAPI.__call__ at 0x785ad0fc75b0>
+        scope      = None
+        self       = <anyio.from_thread.BlockingPortal object at 0x785ad0e82810>
+/usr/local/lib/python3.12/site-packages/fastapi/applications.py:1054: in __call__
+    await super().__call__(scope, receive, send)
+        __class__  = <class 'fastapi.applications.FastAPI'>
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        self       = <fastapi.applications.FastAPI object at 0x785ad17b3290>
+        send       = <function _TestClientTransport.handle_request.<locals>.send at 0x785ad0e768e0>
+/usr/local/lib/python3.12/site-packages/starlette/applications.py:113: in __call__
+    await self.middleware_stack(scope, receive, send)
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        self       = <fastapi.applications.FastAPI object at 0x785ad17b3290>
+        send       = <function _TestClientTransport.handle_request.<locals>.send at 0x785ad0e768e0>
+/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py:187: in __call__
+    raise exc
+        _send      = <function ServerErrorMiddleware.__call__.<locals>._send at 0x785ad0ed25c0>
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        request    = <starlette.requests.Request object at 0x785ad0e6f5f0>
+        response   = <starlette.responses.PlainTextResponse object at 0x785ad0e837a0>
+        response_started = False
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        self       = <starlette.middleware.errors.ServerErrorMiddleware object at 0x785ad0e81c40>
+        send       = <function _TestClientTransport.handle_request.<locals>.send at 0x785ad0e768e0>
+/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py:165: in __call__
+    await self.app(scope, receive, _send)
+        _send      = <function ServerErrorMiddleware.__call__.<locals>._send at 0x785ad0ed25c0>
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        request    = <starlette.requests.Request object at 0x785ad0e6f5f0>
+        response   = <starlette.responses.PlainTextResponse object at 0x785ad0e837a0>
+        response_started = False
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        self       = <starlette.middleware.errors.ServerErrorMiddleware object at 0x785ad0e81c40>
+        send       = <function _TestClientTransport.handle_request.<locals>.send at 0x785ad0e768e0>
+/usr/local/lib/python3.12/site-packages/starlette/middleware/cors.py:85: in __call__
+    await self.app(scope, receive, send)
+        headers    = Headers({'host': 'testserver', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'testclient', 'content-length': '57', 'content-type': 'application/json'})
+        method     = 'POST'
+        origin     = None
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        self       = <starlette.middleware.cors.CORSMiddleware object at 0x785ad0e81ca0>
+        send       = <function ServerErrorMiddleware.__call__.<locals>._send at 0x785ad0ed25c0>
+/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py:62: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+        conn       = <starlette.requests.Request object at 0x785ad0e82930>
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        self       = <starlette.middleware.exceptions.ExceptionMiddleware object at 0x785ad0e81cd0>
+        send       = <function ServerErrorMiddleware.__call__.<locals>._send at 0x785ad0ed25c0>
+/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+        app        = <fastapi.routing.APIRouter object at 0x785ad17b3320>
+        conn       = <starlette.requests.Request object at 0x785ad0e82930>
+        exception_handlers = {<class 'starlette.exceptions.HTTPException'>: <function http_exception_handler at 0x785ad3838360>, <class 'starlette....eptions.WebSocketRequestValidationError'>: <function websocket_request_validation_exception_handler at 0x785ad38396c0>}
+        handler    = None
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        response_started = False
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        send       = <function ServerErrorMiddleware.__call__.<locals>._send at 0x785ad0ed25c0>
+        sender     = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x785ad0ed28e0>
+        status_handlers = {}
+/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+        app        = <fastapi.routing.APIRouter object at 0x785ad17b3320>
+        conn       = <starlette.requests.Request object at 0x785ad0e82930>
+        exception_handlers = {<class 'starlette.exceptions.HTTPException'>: <function http_exception_handler at 0x785ad3838360>, <class 'starlette....eptions.WebSocketRequestValidationError'>: <function websocket_request_validation_exception_handler at 0x785ad38396c0>}
+        handler    = None
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        response_started = False
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        send       = <function ServerErrorMiddleware.__call__.<locals>._send at 0x785ad0ed25c0>
+        sender     = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x785ad0ed28e0>
+        status_handlers = {}
+/usr/local/lib/python3.12/site-packages/starlette/routing.py:715: in __call__
+    await self.middleware_stack(scope, receive, send)
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        self       = <fastapi.routing.APIRouter object at 0x785ad17b3320>
+        send       = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x785ad0ed28e0>
+/usr/local/lib/python3.12/site-packages/starlette/routing.py:735: in app
+    await route.handle(scope, receive, send)
+        child_scope = {'endpoint': <function login at 0x785ad1497e20>, 'path_params': {}, 'route': APIRoute(path='/api/v1/auth/login', name='login', methods=['POST'])}
+        match      = <Match.FULL: 2>
+        partial    = None
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        route      = APIRoute(path='/api/v1/auth/login', name='login', methods=['POST'])
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        self       = <fastapi.routing.APIRouter object at 0x785ad17b3320>
+        send       = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x785ad0ed28e0>
+/usr/local/lib/python3.12/site-packages/starlette/routing.py:288: in handle
+    await self.app(scope, receive, send)
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        self       = APIRoute(path='/api/v1/auth/login', name='login', methods=['POST'])
+        send       = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x785ad0ed28e0>
+/usr/local/lib/python3.12/site-packages/starlette/routing.py:76: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+        app        = <function request_response.<locals>.app.<locals>.app at 0x785ad0ed3600>
+        f          = <function get_request_handler.<locals>.app at 0x785ad13d04a0>
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        request    = <starlette.requests.Request object at 0x785ad0e81790>
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        send       = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x785ad0ed28e0>
+/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+        app        = <function request_response.<locals>.app.<locals>.app at 0x785ad0ed3600>
+        conn       = <starlette.requests.Request object at 0x785ad0e81790>
+        exception_handlers = {<class 'starlette.exceptions.HTTPException'>: <function http_exception_handler at 0x785ad3838360>, <class 'starlette....eptions.WebSocketRequestValidationError'>: <function websocket_request_validation_exception_handler at 0x785ad38396c0>}
+        handler    = None
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        response_started = False
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        send       = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x785ad0ed28e0>
+        sender     = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x785ad0ed2ac0>
+        status_handlers = {}
+/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+        app        = <function request_response.<locals>.app.<locals>.app at 0x785ad0ed3600>
+        conn       = <starlette.requests.Request object at 0x785ad0e81790>
+        exception_handlers = {<class 'starlette.exceptions.HTTPException'>: <function http_exception_handler at 0x785ad3838360>, <class 'starlette....eptions.WebSocketRequestValidationError'>: <function websocket_request_validation_exception_handler at 0x785ad38396c0>}
+        handler    = None
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        response_started = False
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        send       = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x785ad0ed28e0>
+        sender     = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x785ad0ed2ac0>
+        status_handlers = {}
+/usr/local/lib/python3.12/site-packages/starlette/routing.py:73: in app
+    response = await f(request)
+        f          = <function get_request_handler.<locals>.app at 0x785ad13d04a0>
+        receive    = <function _TestClientTransport.handle_request.<locals>.receive at 0x785ad0e76840>
+        request    = <starlette.requests.Request object at 0x785ad0e81790>
+        scope      = {'app': <fastapi.applications.FastAPI object at 0x785ad17b3290>, 'client': ['testclient', 50000], 'endpoint': <function login at 0x785ad1497e20>, 'extensions': {'http.response.debug': {}}, ...}
+        send       = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x785ad0ed2ac0>
+/usr/local/lib/python3.12/site-packages/fastapi/routing.py:301: in app
+    raw_response = await run_endpoint_function(
+        actual_response_class = <class 'starlette.responses.JSONResponse'>
+        async_exit_stack = <contextlib.AsyncExitStack object at 0x785ad0e83770>
+        [REDACTED: sensitive test payload]
+        [REDACTED: sensitive test payload]
+        body_field = ModelField(field_info=Body(PydanticUndefined), name='data', mode='validation')
+        content_type_value = 'application/json'
+        dependant  = Dependant(path_params=[], query_params=[], header_params=[], cookie_params=[], body_params=[ModelField(field_info=Body...e, security_scopes=None, use_cache=True, path='/api/v1/auth/login', cache_key=(<function login at 0x785ad1497e20>, ()))
+        dependency_overrides_provider = <fastapi.applications.FastAPI object at 0x785ad17b3290>
+        embed_body_fields = False
+        errors     = []
+        file_stack = <contextlib.AsyncExitStack object at 0x785ad0e81910>
+        is_body_form = False
+        is_coroutine = True
+        [REDACTED: sensitive test payload]
+        message    = <email.message.Message object at 0x785ad0e81520>
+        request    = <starlette.requests.Request object at 0x785ad0e81790>
+        response   = None
+        response_field = ModelField(field_info=FieldInfo(annotation=TokenResponse, required=True), name='Response_login_api_v1_auth_login_post', mode='serialization')
+        response_model_by_alias = True
+        response_model_exclude = None
+        response_model_exclude_defaults = False
+        response_model_exclude_none = False
+        response_model_exclude_unset = False
+        response_model_include = None
+        solved_result = SolvedDependency(values={'db': <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x785ad0e833b0>, 'data': UserLog...he={(<function get_db at 0x785ad14979c0>, ()): <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x785ad0e833b0>})
+        status_code = None
+        subtype    = 'json'
+/usr/local/lib/python3.12/site-packages/fastapi/routing.py:212: in run_endpoint_function
+    return await dependant.call(**values)
+        dependant  = Dependant(path_params=[], query_params=[], header_params=[], cookie_params=[], body_params=[ModelField(field_info=Body...e, security_scopes=None, use_cache=True, path='/api/v1/auth/login', cache_key=(<function login at 0x785ad1497e20>, ()))
+        is_coroutine = True
+        [REDACTED: sensitive test payload]
+app/api/v1/auth.py:39: in login
+    user, session = await authenticate_user(db, data)
+        [REDACTED: sensitive test payload]
+        db         = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x785ad0e833b0>
+app/services/auth_service.py:159: in authenticate_user
+    user = await _get_user_by_identification(db, data.identification)
+        [REDACTED: sensitive test payload]
+        db         = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x785ad0e833b0>
+app/services/auth_service.py:69: in _get_user_by_identification
+    result = await db.execute(select(User).where(User.identification == identification))
+        db         = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x785ad0e833b0>
+        identification = '1234567890'
+/usr/local/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py:461: in execute
+    result = await greenlet_spawn(
+        bind_arguments = None
+        execution_options = immutabledict({'prebuffer_rows': True})
+        kw         = {}
+        params     = None
+        self       = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x785ad0e833b0>
+        statement  = <sqlalchemy.sql.selectable.Select object at 0x785ad0538050>
+/usr/local/lib/python3.12/site-packages/sqlalchemy/util/_concurrency_py3k.py:201: in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+        _require_await = False
+        args       = (<sqlalchemy.sql.selectable.Select object at 0x785ad0538050>,)
+        context    = <_AsyncIoGreenlet object at 0x785ad0525800 (otid=0x(nil)) (thread exited) dead>
+        fn         = <bound method Session.execute of <sqlalchemy.orm.session.Session object at 0x785ad0e83500>>
+        kwargs     = {'bind_arguments': None, 'execution_options': immutabledict({'prebuffer_rows': True}), 'params': None}
+        result     = <coroutine object Connection.close at 0x785ad04fa9b0>
+        switch_occurred = True
+/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2362: in execute
+    return self._execute_internal(
+        _add_event = None
+        _parent_execute_state = None
+        bind_arguments = None
+        execution_options = immutabledict({'prebuffer_rows': True})
+        params     = None
+        self       = <sqlalchemy.orm.session.Session object at 0x785ad0e83500>
+        statement  = <sqlalchemy.sql.selectable.Select object at 0x785ad0538050>
+/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2237: in _execute_internal
+    conn = self._connection_for_bind(bind)
+        _add_event = None
+        _parent_execute_state = None
+        _scalar_result = False
+        bind       = Engine(postgresql+asyncpg://qa:***@db:5432/synapseed_qa)
+        bind_arguments = {'clause': <sqlalchemy.sql.selectable.Select object at 0x785ad0538050>, 'mapper': <Mapper at 0x785aed0ad8b0; User>}
+        compile_state_cls = <class 'sqlalchemy.orm.context.ORMSelectCompileState'>
+        events_todo = <sqlalchemy.event.attr._EmptyListener object at 0x785ad0e96ec0>
+        execution_options = immutabledict({'prebuffer_rows': True, '_result_disable_adapt_to_context': True})
+        params     = None
+        self       = <sqlalchemy.orm.session.Session object at 0x785ad0e83500>
+        statement  = <sqlalchemy.sql.selectable.Select object at 0x785ad0538050>
+/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2106: in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+        engine     = Engine(postgresql+asyncpg://qa:***@db:5432/synapseed_qa)
+        execution_options = None
+        kw         = {}
+        self       = <sqlalchemy.orm.session.Session object at 0x785ad0e83500>
+        trans      = <sqlalchemy.orm.session.SessionTransaction object at 0x785ad0525750>
+<string>:2: in _connection_for_bind
+    ???
+        bind       = Engine(postgresql+asyncpg://qa:***@db:5432/synapseed_qa)
+        execution_options = None
+        self       = <sqlalchemy.orm.session.SessionTransaction object at 0x785ad0525750>
+/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:139: in _go
+    ret_value = fn(self, *arg, **kw)
+        arg        = (Engine(postgresql+asyncpg://qa:***@db:5432/synapseed_qa), None)
+        current_state = <SessionTransactionState.ACTIVE: 1>
+        existing_fn = None
+        expect_state = <SessionTransactionState.ACTIVE: 1>
+        expect_state_change = False
+        fn         = <function SessionTransaction._connection_for_bind at 0x785aea47cfe0>
+        has_prerequisite_states = True
+        kw         = {}
+        moves_to   = <_StateChangeStates.NO_CHANGE: 2>
+        next_state = <_StateChangeStates.ANY: 1>
+        prerequisite_state_collection = (<SessionTransactionState.ACTIVE: 1>,)
+        self       = <sqlalchemy.orm.session.SessionTransaction object at 0x785ad0525750>
+/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1189: in _connection_for_bind
+    conn = bind.connect()
+        bind       = Engine(postgresql+asyncpg://qa:***@db:5432/synapseed_qa)
+        execution_options = None
+        local_connect = False
+        self       = <sqlalchemy.orm.session.SessionTransaction object at 0x785ad0525750>
+        should_commit = True
+/usr/local/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3278: in connect
+    return self._connection_cls(self)
+        self       = Engine(postgresql+asyncpg://qa:***@db:5432/synapseed_qa)
+/usr/local/lib/python3.12/site-packages/sqlalchemy/engine/base.py:146: in __init__
+    self._dbapi_connection = engine.raw_connection()
+        _allow_autobegin = True
+        _allow_revalidate = True
+        _has_events = None
+        connection = None
+        dialect    = <sqlalchemy.dialects.postgresql.asyncpg.PGDialect_asyncpg object at 0x785ad19e9fa0>
+        engine     = Engine(postgresql+asyncpg://qa:***@db:5432/synapseed_qa)
+        self       = <sqlalchemy.engine.base.Connection object at 0x785ad0538200>
+/usr/local/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3302: in raw_connection
+    return self.pool.connect()
+        self       = Engine(postgresql+asyncpg://qa:***@db:5432/synapseed_qa)
+/usr/local/lib/python3.12/site-packages/sqlalchemy/pool/base.py:449: in connect
+    return _ConnectionFairy._checkout(self)
+        self       = <sqlalchemy.pool.impl.AsyncAdaptedQueuePool object at 0x785ad19ea4e0>
+/usr/local/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1362: in _checkout
+    with util.safe_reraise():
+        attempts   = 2
+        cls        = <class 'sqlalchemy.pool.base._ConnectionFairy'>
+        connection_is_fresh = False
+        pool       = <sqlalchemy.pool.impl.AsyncAdaptedQueuePool object at 0x785ad19ea4e0>
+        rec        = <sqlalchemy.pool.base._ConnectionRecord object at 0x785ad0ea5eb0>
+        threadconns = None
+/usr/local/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:146: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+        exc_tb     = <traceback object at 0x785ad0526800>
+        exc_type   = <class 'RuntimeError'>
+        exc_value  = RuntimeError("Task <Task pending name='anyio.from_thread.BlockingPortal._call_func' coro=<TaskHandle._run_coro() runni...s/_asyncio.py:894]> got Future <Future pending cb=[BaseProtocol._on_waiter_completed()]> attached to a different loop")
+        self       = <sqlalchemy.util.langhelpers.safe_reraise object at 0x785ad0e6f4f0>
+        traceback  = None
+        type_      = None
+        value      = None
+/usr/local/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1300: in _checkout
+    result = pool._dialect._do_ping_w_event(
+        attempts   = 2
+        cls        = <class 'sqlalchemy.pool.base._ConnectionFairy'>
+        connection_is_fresh = False
+        pool       = <sqlalchemy.pool.impl.AsyncAdaptedQueuePool object at 0x785ad19ea4e0>
+        rec        = <sqlalchemy.pool.base._ConnectionRecord object at 0x785ad0ea5eb0>
+        threadconns = None
+/usr/local/lib/python3.12/site-packages/sqlalchemy/engine/default.py:716: in _do_ping_w_event
+    return self.do_ping(dbapi_connection)
+        dbapi_connection = <AdaptedConnection <asyncpg.connection.Connection object at 0x785ad0504500>>
+        self       = <sqlalchemy.dialects.postgresql.asyncpg.PGDialect_asyncpg object at 0x785ad19e9fa0>
+/usr/local/lib/python3.12/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:1150: in do_ping
+    dbapi_connection.ping()
+        dbapi_connection = <AdaptedConnection <asyncpg.connection.Connection object at 0x785ad0504500>>
+        self       = <sqlalchemy.dialects.postgresql.asyncpg.PGDialect_asyncpg object at 0x785ad19e9fa0>
+/usr/local/lib/python3.12/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:801: in ping
+    self._handle_exception(error)
+        self       = <AdaptedConnection <asyncpg.connection.Connection object at 0x785ad0504500>>
+/usr/local/lib/python3.12/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:782: in _handle_exception
+    raise error
+        error      = RuntimeError("Task <Task pending name='anyio.from_thread.BlockingPortal._call_func' coro=<TaskHandle._run_coro() runni...s/_asyncio.py:894]> got Future <Future pending cb=[BaseProtocol._on_waiter_completed()]> attached to a different loop")
+        exception_mapping = {<class 'asyncpg.exceptions.IntegrityConstraintViolationError'>: <class 'sqlalchemy.dialects.postgresql.asyncpg.AsyncA...._base.InterfaceError'>: <class 'sqlalchemy.dialects.postgresql.asyncpg.AsyncAdapt_asyncpg_dbapi.InterfaceError'>, ...}
+        self       = <AdaptedConnection <asyncpg.connection.Connection object at 0x785ad0504500>>
+        super_     = <class 'object'>
+/usr/local/lib/python3.12/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:799: in ping
+    _ = self.await_(self._async_ping())
+        self       = <AdaptedConnection <asyncpg.connection.Connection object at 0x785ad0504500>>
+/usr/local/lib/python3.12/site-packages/sqlalchemy/util/_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+        awaitable  = <coroutine object AsyncAdapt_asyncpg_connection._async_ping at 0x785ad0509a80>
+        current    = <_AsyncIoGreenlet object at 0x785ad0525800 (otid=0x(nil)) (thread exited) dead>
+/usr/local/lib/python3.12/site-packages/sqlalchemy/util/_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+        _require_await = False
+        args       = (<sqlalchemy.sql.selectable.Select object at 0x785ad0538050>,)
+        context    = <_AsyncIoGreenlet object at 0x785ad0525800 (otid=0x(nil)) (thread exited) dead>
+        fn         = <bound method Session.execute of <sqlalchemy.orm.session.Session object at 0x785ad0e83500>>
+        kwargs     = {'bind_arguments': None, 'execution_options': immutabledict({'prebuffer_rows': True}), 'params': None}
+        result     = <coroutine object Connection.close at 0x785ad04fa9b0>
+        switch_occurred = True
+/usr/local/lib/python3.12/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py:808: in _async_ping
+    await tr.start()
+        self       = <AdaptedConnection <asyncpg.connection.Connection object at 0x785ad0504500>>
+        tr         = <asyncpg.Transaction state:failed 0x785ad053c190>
+/usr/local/lib/python3.12/site-packages/asyncpg/transaction.py:146: in start
+    await self._connection.execute(query)
+        con        = <asyncpg.connection.Connection object at 0x785ad0504500>
+        query      = 'BEGIN;'
+        self       = <asyncpg.Transaction state:failed 0x785ad053c190>
+/usr/local/lib/python3.12/site-packages/asyncpg/connection.py:349: in execute
+    result = await self._protocol.query(query, timeout)
+        args       = ()
+        query      = 'BEGIN;'
+        self       = <asyncpg.connection.Connection object at 0x785ad0504500>
+        timeout    = None
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+>   ???
+E   RuntimeError: Task <Task pending name='anyio.from_thread.BlockingPortal._call_func' coro=<TaskHandle._run_coro() running at /usr/local/lib/python3.12/site-packages/anyio/_core/_tasks.py:327> cb=[TaskGroup._spawn.<locals>.task_done() at /usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:894]> got Future <Future pending cb=[BaseProtocol._on_waiter_completed()]> attached to a different loop
+
+
+asyncpg/protocol/protocol.pyx:375: RuntimeError
+------------------------------ Captured log call -------------------------------
+ERROR    sqlalchemy.pool.impl.AsyncAdaptedQueuePool:base.py:378 Exception terminating connection <AdaptedConnection <asyncpg.connection.Connection object at 0x785ad0504500>>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 374, in _close_connection
+    self._dialect.do_terminate(connection)
+  File "/usr/local/lib/python3.12/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py", line 1117, in do_terminate
+    dbapi_connection.terminate()
+  File "/usr/local/lib/python3.12/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py", line 895, in terminate
+    self.await_(self._connection.close(timeout=2))
+  File "/usr/local/lib/python3.12/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/asyncpg/connection.py", line 1504, in close
+    await self._protocol.close(timeout)
+  File "asyncpg/protocol/protocol.pyx", line 627, in close
+  File "asyncpg/protocol/protocol.pyx", line 660, in asyncpg.protocol.protocol.BaseProtocol._request_cancel
+  File "/usr/local/lib/python3.12/site-packages/asyncpg/connection.py", line 1673, in _cancel_current_command
+    self._cancellations.add(self._loop.create_task(self._cancel(waiter)))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 455, in create_task
+    self._check_closed()
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 545, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+=============================== warnings summary ===============================
+tests/test_api_endpoints.py::test_login_endpoint_returns_token
+  /usr/local/lib/python3.12/site-packages/_pytest/stash.py:108: RuntimeWarning: coroutine 'Connection._cancel' was never awaited
+    del self._storage[key]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+---------- coverage: platform linux, python 3.12.16-final-0 ----------
+Name                                            Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------------
+app/agents/__init__.py                              2      0   100%
+app/agents/analyzer_agent.py                        8      0   100%
+app/agents/legal_validator_agent.py                84      7    92%   111, 160-169, 210-211
+app/agents/orchestrator.py                         46      4    91%   54, 62, 75, 87
+app/agents/prompts/__init__.py                      0      0   100%
+app/agents/prompts/analyzer.py                      2      0   100%
+app/agents/prompts/legal_validator.py               2      0   100%
+app/agents/prompts/synthesizer.py                   2      0   100%
+app/agents/researcher_agent.py                     12      0   100%
+app/agents/state.py                                17      0   100%
+app/agents/synthesizer_agent.py                    65      1    98%   71
+app/api/__init__.py                                 0      0   100%
+app/api/v1/__init__.py                              0      0   100%
+app/api/v1/auth.py                                 27     12    56%   24-28, 41-43, 54-58
+app/api/v1/catalogs.py                             62     21    66%   19-23, 74, 79, 84, 89, 94, 99, 114-128, 159-161, 182, 187, 192
+app/api/v1/health.py                               18      3    83%   24-27
+app/api/v1/recommendations.py                     122     97    20%   34-71, 88-95, 119-193, 217-270, 279-345
+app/api/v1/router.py                                6      0   100%
+app/api/v1/users.py                                23     11    52%   23, 38-47, 62-66
+app/api/v1/zones.py                               162    134    17%   52-69, 74-86, 91-100, 105-116, 121-136, 141-154, 159-180, 191-193, 217-222, 244-273, 283-302, 311-327
+app/config.py                                      58      6    90%   92-95, 101, 106
+app/core/__init__.py                                0      0   100%
+app/core/redis.py                                   8      8     0%   1-13
+app/core/security.py                               40     12    70%   28, 33, 38-44, 64, 72, 79-80
+app/core/supabase.py                              109     63    42%   57, 69-82, 87-97, 108-128, 147-161, 166-177, 190-203, 213-234
+app/db/__init__.py                                  3      0   100%
+app/db/base.py                                      3      0   100%
+app/db/seed.py                                    238    238     0%   3-493
+app/db/session.py                                  30      0   100%
+app/dependencies.py                                23      9    61%   23-33, 44-50
+app/main.py                                        52     21    60%   40-59, 66-96, 153
+app/models/__init__.py                             10      0   100%
+app/models/audit_log.py                            28      0   100%
+app/models/base.py                                 20      5    75%   47-51
+app/models/distributor.py                          25      0   100%
+app/models/lmr.py                                  11      0   100%
+app/models/product.py                              37      0   100%
+app/models/recommendation.py                       57      0   100%
+app/models/regulation.py                           27      0   100%
+app/models/user.py                                 21      0   100%
+app/models/zone.py                                 19      0   100%
+app/repositories/__init__.py                        9      0   100%
+app/repositories/audit_repository.py               23     11    52%   17, 35, 57-68, 78-88, 92-95
+app/repositories/base.py                           42     25    40%   21-22, 28-31, 35-38, 42-45, 49-54, 60-64, 68-73, 77-78, 84, 88
+app/repositories/distributor_repository.py         54     38    30%   16, 28-37, 45-53, 59-66, 72-80, 88-104, 108-119, 125, 131
+app/repositories/lmr_repository.py                 53     40    25%   15-16, 30-50, 54-108
+app/repositories/product_repository.py            156     78    50%   25, 31-34, 46-61, 70-80, 86-99, 103-110, 116-124, 130-138, 142-147, 153, 157, 163, 218-219, 228-229, 232-233, 257, 281, 289-333
+app/repositories/recommendation_repository.py      64     43    33%   21, 27-30, 40-51, 55-64, 70-79, 87-96, 102-103, 113-118, 122-124, 137, 155-164, 173-181, 185-192
+app/repositories/regulation_repository.py          31      4    87%   36, 51, 54-55
+app/repositories/user_repository.py                38     19    50%   16, 22-25, 29-32, 36-43, 47-50, 56-61, 65-70, 76, 80-81, 85, 89, 93
+app/repositories/zone_repository.py                28     13    54%   16, 24-31, 36-39, 43-46, 50-55, 61, 66-67, 71
+app/schemas/__init__.py                             6      0   100%
+app/schemas/agent_context.py                       19      0   100%
+app/schemas/agent_legal.py                         18      0   100%
+app/schemas/agent_products.py                      21      0   100%
+app/schemas/agent_recommendations.py               31      0   100%
+app/schemas/auth.py                                24     24     0%   1-34
+app/schemas/common.py                              50     26    48%   51-61, 66-81
+app/schemas/farmer_input.py                        14      0   100%
+app/schemas/user.py                                91     18    80%   20-21, 27-31, 46, 51, 56, 81-83, 88-90, 110, 115
+app/services/__init__.py                            3      0   100%
+app/services/auth_service.py                      158    119    25%   36-37, 42-43, 51-52, 63-65, 70, 79-84, 94-147, 160-191, 196, 219-228, 232, 243-259, 270-291, 300-316, 321-340
+app/services/llm_client.py                         82     22    73%   68, 75, 120-122, 126, 129, 139-150, 175, 178, 186-189
+app/workers/__init__.py                             0      0   100%
+app/workers/celery_app.py                           5      5     0%   9-24
+app/workers/tasks.py                               84     84     0%   3-170
+-----------------------------------------------------------------------------
+TOTAL                                            2583   1221    53%
+
+FAIL Required test coverage of 80.0% not reached. Total coverage: 52.73%
+=========================== short test summary info ============================
+FAILED tests/api/v1/test_recommendations.py::test_detail_response_includes_llm_fields
+FAILED tests/test_api_endpoints.py::test_login_endpoint_returns_token - Runti...
+=================== 2 failed, 20 passed, 1 warning in 10.74s ===================

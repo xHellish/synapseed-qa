@@ -52,6 +52,9 @@ Todos los defectos se observaron en el commit `ec14b12` de SynapSeed. Los del am
 | DEF-B10 | La configuración documenta una base local que Compose no proporciona | Media | Media | Abierto | Verificación inicial (hallazgo 10) | Josué Calderón |
 | DEF-B11 | La columna de tiempo de procesamiento de la Spec no existe en el modelo | Media | Media | Abierto | Verificación inicial (hallazgo 18) | Josué Calderón |
 | DEF-B12 | Los nombres de columnas de producto no coinciden con la Spec | Media | Media | Abierto | Verificación inicial (hallazgo 24) | Josué Calderón |
+| DEF-B13 | Los controles de selección no exponen sus etiquetas como nombres accesibles | Alta | Alta | Abierto | Revisión manual WCAG (WCAG-B01) | Josué Calderón |
+| DEF-B14 | El texto blanco de acciones principales no alcanza el contraste mínimo AA | Media | Media | Abierto | Revisión manual WCAG (WCAG-B02) | Josué Calderón |
+| DEF-B15 | El asistente no expone semánticamente el paso actual | Media | Media | Abierto | Revisión manual WCAG (WCAG-B03) | Josué Calderón |
 
 ## Defectos de Ben Farz (Persona A)
 
@@ -549,3 +552,54 @@ Todos los defectos se observaron en el commit `ec14b12` de SynapSeed. Los del am
 | Estado | Abierto |
 | Responsable | Josué Calderón |
 | Caso de prueba que lo encontró | Verificación inicial, hallazgo 24 |
+
+### DEF-B13
+
+| Campo | Valor |
+|-------|-------|
+| Título | Los controles de selección no exponen sus etiquetas como nombres accesibles |
+| Descripción | En «Añadir zona» y el paso 1 del asistente, los controles de selección muestran etiquetas visibles, pero el árbol de accesibilidad expone los combobox sin nombre accesible. Esto afecta campos como Temperatura, Humedad, Tipo de suelo, Calidad del agua, Finca y Cultivo, por lo que las personas que usan tecnologías de asistencia no pueden identificar correctamente esos controles |
+| Característica 25010 | Adecuación funcional (corrección funcional) |
+| Severidad | Alta |
+| Prioridad | Alta |
+| Pasos para reproducir | 1. Iniciar sesión con una cuenta sintética en el ambiente QA local. 2. Abrir `/zones/new` o `/cases/wizard/step-1`. 3. Inspeccionar el árbol de accesibilidad de los controles de selección |
+| Resultado esperado | Cada control de selección expone un nombre accesible que corresponde con su etiqueta visible |
+| Resultado actual | Los combobox examinados no exponen nombre accesible en el árbol de accesibilidad |
+| Evidencia | `docs/accesibilidad-wcag.md`, WCAG-B01; `reports/manual/accesibilidad-wcag-persona-b.txt`, observación 1 |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | Revisión manual WCAG, WCAG-B01 |
+
+### DEF-B14
+
+| Campo | Valor |
+|-------|-------|
+| Título | El texto blanco de acciones principales no alcanza el contraste mínimo AA |
+| Descripción | En Gestión de zonas, Añadir zona y el paso 1 del asistente, se observó texto blanco sobre el color `#16A34A`, con una relación de contraste calculada de 3.30:1. El texto observado tiene 16 px y no alcanza el mínimo de 4.5:1 requerido para texto normal |
+| Característica 25010 | Adecuación funcional (corrección funcional) |
+| Severidad | Media |
+| Prioridad | Media |
+| Pasos para reproducir | 1. Abrir `/zones`, `/zones/new` o `/cases/wizard/step-1` en el ambiente QA local. 2. Comprobar el color del texto y el fondo de los botones principales o del número del paso actual. 3. Calcular su relación de contraste |
+| Resultado esperado | El texto normal presenta una relación de contraste de al menos 4.5:1 respecto del fondo |
+| Resultado actual | El texto blanco sobre `#16A34A` presenta una relación de contraste de 3.30:1 |
+| Evidencia | `docs/accesibilidad-wcag.md`, WCAG-B02; `reports/manual/accesibilidad-wcag-persona-b.txt`, observación 2 |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | Revisión manual WCAG, WCAG-B02 |
+
+### DEF-B15
+
+| Campo | Valor |
+|-------|-------|
+| Título | El asistente no expone semánticamente el paso actual |
+| Descripción | En el paso 1 del asistente, el paso actual se distingue visualmente, pero el árbol de accesibilidad presenta los cuatro pasos como texto genérico y no expone cuál está activo. Las personas que usan tecnologías de asistencia no reciben la misma información de progreso que ofrece la presentación visual |
+| Característica 25010 | Adecuación funcional (corrección funcional) |
+| Severidad | Media |
+| Prioridad | Media |
+| Pasos para reproducir | 1. Iniciar sesión con una cuenta sintética en el ambiente QA local. 2. Abrir `/cases/wizard/step-1`. 3. Inspeccionar el árbol de accesibilidad del indicador de pasos |
+| Resultado esperado | El indicador expone semánticamente cuál de los cuatro pasos es el actual |
+| Resultado actual | Los cuatro pasos se exponen como texto genérico y no se indica semánticamente el paso actual |
+| Evidencia | `docs/accesibilidad-wcag.md`, WCAG-B03; `reports/manual/accesibilidad-wcag-persona-b.txt`, observación 3 |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | Revisión manual WCAG, WCAG-B03 |
