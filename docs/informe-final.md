@@ -45,6 +45,8 @@ La evidencia está en `reports/pytest/zonas-catalogos.txt`, `reports/e2e/zonas-c
 
 Se registraron los defectos DEF-B01 a DEF-B12 en `docs/defectos.md`. Los campos extra y el tipo inválido en zonas se reportan como DEF-A08, sin duplicar el defecto de Persona A. No se corrigió el código del submódulo auditado.
 
+La inspección formal del 2026-11-29 registró 6 hallazgos, 4 Mayores y 2 Menores (detalle en `docs/inspeccion-formal.md`), y se registraron DEF-B16 a DEF-B18.
+
 ## Métricas y su interpretación
 
 ## Evaluación de deuda técnica

@@ -55,6 +55,9 @@ Todos los defectos se observaron en el commit `ec14b12` de SynapSeed. Los del am
 | DEF-B13 | Los controles de selección no exponen sus etiquetas como nombres accesibles | Alta | Alta | Abierto | Revisión manual WCAG (WCAG-B01) | Josué Calderón |
 | DEF-B14 | El texto blanco de acciones principales no alcanza el contraste mínimo AA | Media | Media | Abierto | Revisión manual WCAG (WCAG-B02) | Josué Calderón |
 | DEF-B15 | El asistente no expone semánticamente el paso actual | Media | Media | Abierto | Revisión manual WCAG (WCAG-B03) | Josué Calderón |
+| DEF-B16 | La cobertura del backend es 52.73%, bajo el 80% que fija el proyecto | Media | Media | Abierto | CP-RNF02-01 | Josué Calderón |
+| DEF-B17 | El backend no cumple las reglas de Ruff que configura el propio proyecto | Baja | Baja | Abierto | CP-RNF02-02 | Josué Calderón |
+| DEF-B18 | Zonas, catálogos y recomendaciones no tienen capa de servicios: los routers contienen la lógica de negocio | Media | Media | Abierto | CP-RNF02-03 (inspección formal) | Josué Calderón |
 
 ## Defectos de Ben Farz (Persona A)
 
@@ -603,3 +606,54 @@ Todos los defectos se observaron en el commit `ec14b12` de SynapSeed. Los del am
 | Estado | Abierto |
 | Responsable | Josué Calderón |
 | Caso de prueba que lo encontró | Revisión manual WCAG, WCAG-B03 |
+
+### DEF-B16
+
+| Campo | Valor |
+|-------|-------|
+| Título | La cobertura del backend es 52.73%, bajo el 80% que fija el proyecto |
+| Descripción | `pyproject.toml` fija `fail_under = 80` y la suite del backend alcanza 52.73%. Los módulos con más lógica son los menos probados: `app/api/v1/zones.py` 17%, `app/api/v1/recommendations.py` 20%, `app/workers/tasks.py` 0% y `app/db/seed.py` 0%, así que un cambio en ellos puede romper funcionalidad sin que la suite lo detecte |
+| Característica 25010 | Mantenibilidad (capacidad de ser probado) |
+| Severidad | Media |
+| Prioridad | Media |
+| Pasos para reproducir | 1. Con el ambiente QA arriba, ejecutar en el contenedor backend `python -m pytest --cov=app --cov-report=term -o "filterwarnings=ignore::DeprecationWarning"`. 2. Leer el total de cobertura |
+| Resultado esperado | Cobertura total de 80% o más (RNF-02, criterio 1) |
+| Resultado actual | 52.73%; además, 2 de 22 pruebas fallan |
+| Evidencia | `reports/pytest/persona-b-rnf02-coverage-retry.txt` |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | CP-RNF02-01 |
+
+### DEF-B17
+
+| Campo | Valor |
+|-------|-------|
+| Título | El backend no cumple las reglas de Ruff que configura el propio proyecto |
+| Descripción | `ruff check` sobre `app` reporta 151 hallazgos de las reglas configuradas en `pyproject.toml` (133 corregibles automáticamente) y `ruff format --check` indica 34 archivos fuera de formato |
+| Característica 25010 | Mantenibilidad (analizabilidad, modificabilidad) |
+| Severidad | Baja |
+| Prioridad | Baja |
+| Pasos para reproducir | 1. Desde la raíz, ejecutar `synapseed\src\backend\.venv\Scripts\ruff check synapseed\src\backend\app`. 2. Ejecutar `ruff format --check` sobre la misma carpeta |
+| Resultado esperado | Sin hallazgos de lint y todos los archivos con formato (RNF-02, criterio 2) |
+| Resultado actual | 151 hallazgos de lint y 34 archivos que requieren formato |
+| Evidencia | `reports/ruff/persona-b-ruff-check.txt`; `reports/ruff/persona-b-ruff-format-check.txt` |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | CP-RNF02-02 |
+
+### DEF-B18
+
+| Campo | Valor |
+|-------|-------|
+| Título | Zonas, catálogos y recomendaciones no tienen capa de servicios: los routers contienen la lógica de negocio |
+| Descripción | `app/services` solo tiene `auth_service.py` y `llm_client.py`. Los routers de zonas, catálogos y recomendaciones instancian repositorios, convierten datos de dominio y arman respuestas complejas, con funciones de complejidad cognitiva de hasta 31. Esto dificulta probar la lógica sin HTTP y facilitó DEF-A08, porque la zona se recibe como `dict` sin esquema |
+| Característica 25010 | Mantenibilidad (modularidad, modificabilidad) |
+| Severidad | Media |
+| Prioridad | Media |
+| Pasos para reproducir | 1. Abrir `app/api/v1/zones.py` y comprobar que las líneas 191, 217, 244, 283 y 311 instancian `ZoneRepository` y que las líneas 16 a 182 contienen las conversiones. 2. Repetir en `catalogs.py` y `recommendations.py` (inspección formal, hallazgos IF-01, IF-02, IF-04 e IF-05) |
+| Resultado esperado | Routers que solo manejan HTTP y delegan en servicios, con entrada validada por esquemas (RNF-02, criterio 3) |
+| Resultado actual | Tres de los cinco routers de negocio no tienen servicio y contienen lógica y acceso a repositorios |
+| Evidencia | `docs/inspeccion-formal.md`; `reports/sonar/IssuesSonarSynapseed.png` |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | CP-RNF02-03 (inspección formal) |
