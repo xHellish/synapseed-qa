@@ -155,7 +155,7 @@ Las métricas se derivan con GQM y se especifican con la ficha de ISO/IEC 25023 
 | Característica | Indicadores |
 |----------------|-------------|
 | Adecuación funcional | Porcentaje de requerimientos con al menos un caso aprobado; casos aprobados, fallidos, bloqueados y no ejecutados por requerimiento |
-| Seguridad | Verificaciones de seguridad aprobadas sobre las 6; defectos de seguridad por severidad; porcentaje de endpoints protegidos que rechazan peticiones sin token |
+| Seguridad | Verificaciones de seguridad aprobadas sobre las 9; defectos de seguridad por severidad; porcentaje de endpoints protegidos que rechazan peticiones sin token |
 | Mantenibilidad | Cobertura de líneas del backend; hallazgos de Ruff y de SonarQube por tipo; deuda técnica estimada por SonarQube |
 | Eficiencia de desempeño | p95 de tiempo de respuesta por escenario contra su umbral; p95 del tiempo de solicitud a resultado |
 | Fiabilidad | Porcentaje de recomendaciones que terminan en un estado final; tiempo hasta `FAILED` ante un fallo inducido |
@@ -246,7 +246,7 @@ Cada persona registra sus defectos (`DEF-A`, `DEF-B`, `DEF-C`) y figura con su n
 
 | Pregunta | Respuesta |
 |----------|-----------|
-| ¿Qué se automatizó? | Lo que se repite y lo que protege caminos críticos: validaciones de entrada (unitarias), contratos de la API con efecto en la base (integración), las 6 verificaciones de seguridad, los escenarios de carga, los fallos inducidos del pipeline y los flujos principales en la interfaz (Playwright). Las pruebas que confirman un defecto quedan como `xfail` estricto para detectar cuándo se corrige |
+| ¿Qué se automatizó? | Lo que se repite y lo que protege caminos críticos: validaciones de entrada (unitarias), contratos de la API con efecto en la base (integración), las 9 verificaciones de seguridad, los escenarios de carga, los fallos inducidos del pipeline y los flujos principales en la interfaz (Playwright). Las pruebas que confirman un defecto quedan como `xfail` estricto para detectar cuándo se corrige |
 | ¿Qué quedó manual y por qué? | La revisión de requerimientos, la inspección de código, la UAT, la prueba de usabilidad, la revisión WCAG con teclado y la pertinencia agronómica de las recomendaciones del LLM real. Requieren criterio humano o se hacen una sola vez, así que automatizarlas costaría más de lo que ahorran. Lo verificado a mano se guarda como texto en `reports/manual/` |
 | ¿Cómo se ejecuta la suite? | Desde la raíz del repo, con el ambiente QA arriba: `synapseed\src\backend\.venv\Scripts\python -m pytest` para todo lo de Python, `npx playwright test` desde `tests/` para E2E y `run_k6.sh` para carga. Los comandos completos están en el README, paso 6 |
 | ¿Qué evidencia produce? | Por corrida: salida de pytest en texto y JUnit XML (`reports/pytest`), reporte de cobertura (`reports/coverage`), salida y resumen JSON de k6 (`reports/k6`), reporte HTML con traza y captura de cada fallo de Playwright (`reports/e2e`) y reportes de ZAP y SonarQube |
