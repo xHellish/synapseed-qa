@@ -1,0 +1,54 @@
+Revision manual WCAG 2.2 AA
+Fecha: 2026-11-29
+Ambiente: SynapSeed QA local, frontend en 127.0.0.1:5173
+Datos: cuenta sintetica de QA; no se usaron cuentas existentes.
+
+Alcance
+- /zones, estado vacio de gestion de zonas
+- /zones/new, formulario para anadir zona
+- /cases/wizard/step-1, paso inicial del asistente
+
+Metodo
+- Navegacion manual con Tab, Enter y Escape.
+- Inspeccion del arbol de accesibilidad del navegador.
+- Contraste calculado con los colores definidos en prototypeStyles.ts.
+- No se ejecutaron axe DevTools ni Lighthouse: no estaban disponibles en esta
+  sesion y no se instalaron herramientas nuevas.
+- No se uso lector de pantalla.
+
+Observacion 1: WCAG-B01
+En /zones/new y /cases/wizard/step-1 los combobox de seleccion aparecen sin
+nombre accesible en el arbol del navegador, aunque la etiqueta se ve en pantalla.
+En el codigo auditado, SelectField asocia la etiqueta mediante htmlFor={id},
+pero las llamadas revisadas no proporcionan id. Las opciones del combobox Finca
+se pueden abrir con Enter y cerrar con Escape.
+Criterios: 1.3.1 y 4.1.2, nivel A.
+
+Observacion 2: WCAG-B02
+Los botones principales y el numero del paso actual usan texto blanco
+(#FFFFFF) sobre verde (#16A34A). El contraste calculado es 3.30:1. El texto
+observado es 16 px y el minimo WCAG 2.2 AA para texto normal es 4.5:1.
+Criterio: 1.4.3, nivel AA.
+
+Observacion 3: WCAG-B03
+En /cases/wizard/step-1 el paso actual se distingue visualmente, pero el arbol
+de accesibilidad presenta los cuatro pasos como texto generico sin indicar cual
+esta activo.
+Criterio: 1.3.1, nivel A.
+
+Comprobaciones sin incumplimiento observado
+- /zones: Tab llega al boton Abrir menu y luego a Anadir zona; el foco de
+  teclado se ve en el boton Anadir zona. La tabla expone encabezados y estado
+  vacio con el mensaje No hay zonas registradas.
+- /zones/new: Tab recorre Abrir menu, Nombre, Ubicacion, Temperatura, Humedad,
+  Tipo de suelo, Calidad del agua, Cancelar y Guardar zona.
+- Al guardar el formulario de zona vacio, el foco se mueve a Nombre y aparecen
+  mensajes de validacion visibles junto a los controles.
+- /cases/wizard/step-1: Tab llega al combobox Finca; Enter abre la lista y
+  Escape la cierra.
+
+Limites
+Esta evidencia registra una inspeccion manual limitada a las tres rutas
+indicadas. No equivale a una auditoria automatizada ni a una certificacion
+completa WCAG 2.2 AA. Requiere complementar con axe DevTools, Lighthouse y
+lector de pantalla cuando esten disponibles.
