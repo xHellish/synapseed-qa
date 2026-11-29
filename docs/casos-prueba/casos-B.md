@@ -4,6 +4,8 @@ Cada caso usa los 15 campos acordados. Los resultados esperados se basan en `doc
 
 Ejecución del 2026-11-28: `synapseed\src\backend\.venv\Scripts\python -m pytest tests\zonas-catalogos -v -rxX` obtuvo 13 aprobadas y 5 XFAIL. La prueba E2E CP-RF03-09 pasó con Playwright. Evidencia: `reports/pytest/zonas-catalogos.txt` y `reports/e2e/zonas-catalogos.txt`. Los XFAIL son defectos confirmados DEF-A08, DEF-B01 y DEF-B02.
 
+RNF-02 se evaluó con reportes de Ruff y ejecuciones del backend en el ambiente QA local. Ruff reportó 151 hallazgos de lint y 34 archivos que requieren formato. La corrida de cobertura con el filtro de advertencias indicado por el proyecto ejecutó 22 pruebas: 20 pasaron, 2 fallaron y la cobertura fue 52.73%, inferior al 80% requerido. Sin ese filtro, pytest interrumpe la recolección por dos errores de `DeprecationWarning` (DEF-B03). La evaluación de separación en capas queda bloqueada porque el requisito no define un criterio observable para dependencias directas entre capas (RR-B05).
+
 ## Resumen
 
 | ID | Nombre | Requerimiento | Técnica | Nivel | Estado |
@@ -22,6 +24,10 @@ Ejecución del 2026-11-28: `synapseed\src\backend\.venv\Scripts\python -m pytest
 | CP-RF04-03 | Consultar opciones ambientales del asistente | RF-04 (3) | Verificación de opciones | Integración | Pasa |
 | CP-RF04-04 | Consultar catálogo de agroquímicos | RF-04 (1, 4) | Camino feliz | Integración | Falla (DEF-B01) |
 | CP-RF04-05 | Consultar catálogos sin perfil | RF-04 (4) | Partición: con/sin perfil | Integración | Pasa |
+| CP-RNF02-01 | Medir cobertura del backend | RNF-02 (1) | Umbral cuantitativo | Sistema | Fallido (52.73%; mínimo 80%) |
+| CP-RNF02-02 | Verificar reglas de Ruff | RNF-02 (2) | Análisis estático y formato | Sistema | Fallido |
+| CP-RNF02-03 | Inspeccionar separación en capas | RNF-02 (3) | Inspección estática | Sistema | Bloqueado (RR-B05) |
+| CP-RNF02-04 | Ejecutar suite sin cambiar configuración | RNF-02 (4) | Ejecución de suite | Sistema | Fallido (DEF-B03) |
 
 ## CP-RF03-01
 
@@ -41,6 +47,86 @@ Ejecución del 2026-11-28: `synapseed\src\backend\.venv\Scripts\python -m pytest
 | Resultado obtenido | La API creó la zona; la fila guardada tiene los datos y la propietaria esperados |
 | Estado | Pasa |
 | Evidencia | `reports/pytest/zonas-catalogos.txt` |
+| Responsable | Josué Calderón |
+
+## CP-RNF02-01
+
+| Campo | Valor |
+|-------|-------|
+| ID | CP-RNF02-01 |
+| Nombre | Medir cobertura del backend |
+| Objetivo | Determinar si la cobertura del backend alcanza el mínimo establecido |
+| Requerimiento asociado | RNF-02, criterio 1 |
+| Tipo y nivel de prueba | No funcional, sistema (medición de cobertura) |
+| Prioridad | Alta |
+| Característica 25010 que evidencia | Mantenibilidad (capacidad de ser probado) |
+| Precondiciones | Entorno Python de desarrollo instalado; configuración existente del backend sin cambios |
+| Datos de prueba | Suite de pruebas del backend y código incluido en el alcance `app` de Coverage |
+| Pasos, o nombre de la prueba automatizada | Con las pruebas copiadas al contenedor backend QA, ejecutar desde la raíz `docker compose -f env\docker-compose.qa.yml exec -T backend python -m pytest --cov=app --cov-report=term -o "filterwarnings=ignore::DeprecationWarning"` |
+| Resultado esperado | Coverage informa el porcentaje total del backend y este es mayor o igual a 80%, según el umbral configurado en `pyproject.toml` |
+| Resultado obtenido | La corrida ejecutó 22 pruebas: 20 pasaron, 2 fallaron y la cobertura fue 52.73%, por debajo del umbral de 80% |
+| Estado | Fallido |
+| Evidencia | `reports/pytest/persona-b-rnf02-coverage-retry.txt` |
+| Responsable | Josué Calderón |
+
+## CP-RNF02-02
+
+| Campo | Valor |
+|-------|-------|
+| ID | CP-RNF02-02 |
+| Nombre | Verificar reglas de Ruff |
+| Objetivo | Comprobar que el backend cumple las reglas de lint y formato configuradas por el proyecto |
+| Requerimiento asociado | RNF-02, criterio 2 |
+| Tipo y nivel de prueba | No funcional, sistema (análisis estático y formato) |
+| Prioridad | Alta |
+| Característica 25010 que evidencia | Mantenibilidad (analizabilidad y modificabilidad) |
+| Precondiciones | Entorno Python de desarrollo instalado; código del backend sin modificar |
+| Datos de prueba | Archivos Python de `synapseed\src\backend\app` |
+| Pasos, o nombre de la prueba automatizada | Desde la raíz, ejecutar `synapseed\src\backend\.venv\Scripts\ruff check synapseed\src\backend\app` y `synapseed\src\backend\.venv\Scripts\ruff format --check synapseed\src\backend\app` |
+| Resultado esperado | `ruff check` no informa hallazgos y `ruff format --check` indica que todos los archivos cumplen el formato |
+| Resultado obtenido | Ruff reportó 151 hallazgos de lint; el verificador de formato indicó que 34 archivos requieren formato y 33 ya cumplen |
+| Estado | Fallido |
+| Evidencia | `reports/ruff/persona-b-ruff-check.txt`; `reports/ruff/persona-b-ruff-format-check.txt` |
+| Responsable | Josué Calderón |
+
+## CP-RNF02-03
+
+| Campo | Valor |
+|-------|-------|
+| ID | CP-RNF02-03 |
+| Nombre | Inspeccionar separación en capas |
+| Objetivo | Verificar que routers, servicios, repositorios y modelos tengan responsabilidades distinguibles |
+| Requerimiento asociado | RNF-02, criterio 3 |
+| Tipo y nivel de prueba | No funcional, sistema (inspección estática) |
+| Prioridad | Media |
+| Característica 25010 que evidencia | Mantenibilidad (analizabilidad y modificabilidad) |
+| Precondiciones | Código fuente del backend disponible para inspección |
+| Datos de prueba | Módulos de `app/api/v1`, `app/services`, `app/repositories` y `app/models` |
+| Pasos, o nombre de la prueba automatizada | Revisar las responsabilidades e imports de `app/api/v1/auth.py`, `app/api/v1/zones.py`, `app/services/auth_service.py`, `app/repositories/zone_repository.py` y `app/models/zone.py` |
+| Resultado esperado | Se pueden distinguir las responsabilidades de HTTP, lógica de negocio, persistencia y mapeo de datos en las capas indicadas |
+| Resultado obtenido | Existen módulos para las cuatro capas y el flujo de autenticación delega al servicio; el router de zonas importa directamente repositorios y contiene conversiones de datos. La documentación no define si esa dependencia directa incumple el criterio |
+| Estado | Bloqueado (RR-B05) |
+| Evidencia | `synapseed/src/backend/app/api/v1/zones.py`; `synapseed/src/backend/app/api/v1/auth.py`; `synapseed/src/backend/app/services/auth_service.py`; `synapseed/src/backend/app/repositories/zone_repository.py`; `synapseed/src/backend/app/models/zone.py`; `docs/revision-requisitos.md` |
+| Responsable | Josué Calderón |
+
+## CP-RNF02-04
+
+| Campo | Valor |
+|-------|-------|
+| ID | CP-RNF02-04 |
+| Nombre | Ejecutar suite sin cambiar configuración |
+| Objetivo | Comprobar que la suite del backend se recolecta y ejecuta con la configuración del proyecto sin modificaciones |
+| Requerimiento asociado | RNF-02, criterio 4 |
+| Tipo y nivel de prueba | No funcional, sistema (ejecución de suite) |
+| Prioridad | Alta |
+| Característica 25010 que evidencia | Mantenibilidad (capacidad de ser probado) |
+| Precondiciones | Entorno Python de desarrollo instalado; `pyproject.toml` y configuración compartida sin cambios |
+| Datos de prueba | Suite existente del backend |
+| Pasos, o nombre de la prueba automatizada | Con las pruebas copiadas al contenedor backend QA, ejecutar desde la raíz `docker compose -f env\docker-compose.qa.yml exec -T backend python -m pytest` sin opciones para sobrescribir filtros de advertencias |
+| Resultado esperado | La suite se recolecta y ejecuta con la configuración existente, sin errores de colección |
+| Resultado obtenido | Sin sobrescribir filtros, la recolección se interrumpe en dos archivos por `DeprecationWarning` de AnyIO. Con el filtro documentado, la suite llega a ejecutar 22 pruebas, pero 2 fallan |
+| Estado | Fallido (DEF-B03) |
+| Evidencia | `reports/pytest/persona-b-rnf02-suite-retry.txt`; `reports/pytest/persona-b-rnf02-coverage-retry.txt` |
 | Responsable | Josué Calderón |
 
 ## CP-RF03-02
