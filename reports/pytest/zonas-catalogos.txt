@@ -1,0 +1,36 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.4, pluggy-1.7.0 -- Python 3.12 virtual environment
+cachedir: .pytest_cache
+rootdir: <repository-root>
+configfile: pytest.ini
+plugins: anyio-4.16.0, langsmith-0.3.45, platformdirs-4.14.9, asyncio-0.25.0, cov-6.0.0, httpx-0.30.0
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function
+collecting ... collected 18 items
+
+tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf03_01_create_zone_persists PASSED [  5%]
+tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf03_02_update_zone_persists PASSED [ 11%]
+tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf03_03_delete_zone_persists PASSED [ 16%]
+tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf03_04_list_only_own_zones PASSED [ 22%]
+tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf03_05_foreign_zone_cannot_be_read_or_changed PASSED [ 27%]
+tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf03_06_missing_name_is_rejected PASSED [ 33%]
+tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf03_07_extra_field_is_rejected XFAIL [ 38%]
+tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf03_08_invalid_name_type_is_rejected XFAIL [ 44%]
+tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf04_01_documented_catalogs_available PASSED [ 50%]
+tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf04_02_problems_have_categories XFAIL [ 55%]
+tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf04_03_environmental_options_available PASSED [ 61%]
+tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf04_04_agrochemicals_catalog_documented XFAIL [ 66%]
+tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf04_05_catalogs_do_not_depend_on_user_profile PASSED [ 72%]
+tests/zonas-catalogos/unit/test_zone_catalogs.py::test_cp_rf03_01_create_zone_uses_authenticated_owner PASSED [ 77%]
+tests/zonas-catalogos/unit/test_zone_catalogs.py::test_cp_rf03_05_foreign_zone_is_rejected_by_owner_filter PASSED [ 83%]
+tests/zonas-catalogos/unit/test_zone_catalogs.py::test_cp_rf03_01_humidity_mapping_accepts_documented_values PASSED [ 88%]
+tests/zonas-catalogos/unit/test_zone_catalogs.py::test_cp_rf04_01_crops_use_repository_double PASSED [ 94%]
+tests/zonas-catalogos/unit/test_zone_catalogs.py::test_cp_rf04_02_problem_catalog_has_categories XFAIL [100%]
+
+=========================== short test summary info ===========================
+XFAIL tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf03_07_extra_field_is_rejected - DEF-A08, hallazgo 15: zonas acepta campos extra en el payload
+XFAIL tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf03_08_invalid_name_type_is_rejected - DEF-A08, hallazgo 15: zonas no valida el tipo del nombre
+XFAIL tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf04_02_problems_have_categories - DEF-B02, RF-04 criterio 2: problemas sin atributo de categoria
+XFAIL tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf04_04_agrochemicals_catalog_documented - DEF-B01, Spec seccion 4: no esta disponible /catalogs/agrochemicals
+XFAIL tests/zonas-catalogos/unit/test_zone_catalogs.py::test_cp_rf04_02_problem_catalog_has_categories - DEF-B02, RF-04 criterio 2: los problemas deben venir categorizados
+======================= 13 passed, 5 xfailed in 15.24s ========================
+

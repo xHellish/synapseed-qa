@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/zones"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("El listado contiene la zona propia", function () {
+        pm.response.to.have.status(200);
+        const ids = pm.response.json().map(function (zone) { return String(zone.id); });
+        pm.expect(ids).to.include(String(pm.collectionVariables.get("zone_id")));
+      });
+    language: text/javascript
+order: 4000

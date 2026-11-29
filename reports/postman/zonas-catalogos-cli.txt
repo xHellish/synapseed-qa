@@ -1,0 +1,90 @@
+Ejecucion de coleccion con Postman CLI 1.95.0
+Ambiente: QA local (http://127.0.0.1:8000/api/v1)
+Fecha: 2026-11-28
+Iteraciones: 1
+Duracion: 2.7 s
+
+Running your collection...
+postman
+
+SynapSeed QA - Zonas y catalogos
+
+Root Preparar cuenta sintetica
+
+  POST http://127.0.0.1:8000/api/v1/auth/register [201 Created, 384 B, 513 ms]
+  Pass  La cuenta sintetica se crea
+
+Root Iniciar sesion sintetica
+
+  POST http://127.0.0.1:8000/api/v1/auth/login [200 OK, 609 B, 368 ms]
+  Pass  La cuenta obtiene una sesion
+
+Root CP-RF03-01 Crear y persistir zona propia
+
+  POST http://127.0.0.1:8000/api/v1/zones [201 Created, 195 B, 137 ms]
+  Pass  La zona se crea
+
+Root CP-RF03-04 Listar solo zonas propias
+
+  GET http://127.0.0.1:8000/api/v1/zones [200 OK, 427 B, 129 ms]
+  Pass  El listado contiene la zona propia
+
+Root CP-RF03-02 Actualizar zona propia
+
+  PUT http://127.0.0.1:8000/api/v1/zones/{zone_id} [200 OK, 199 B, 155 ms]
+  Pass  La zona se actualiza
+
+Root CP-RF03-03 Eliminar zona propia
+
+  DELETE http://127.0.0.1:8000/api/v1/zones/{zone_id} [200 OK, 166 B, 215 ms]
+  Pass  La zona se elimina
+
+Root CP-RF04-01 Consultar catalogos principales
+
+  GET http://127.0.0.1:8000/api/v1/catalogs/crops [200 OK, 375 B, 25 ms]
+  Pass  El catalogo de cultivos no esta vacio
+
+Root CP-RF04-02 Problemas categorizados
+
+  GET http://127.0.0.1:8000/api/v1/catalogs/problems [200 OK, 331 B, 6 ms]
+  1. DEF-B02: los problemas deben incluir una categoria
+
+Root CP-RF04-04 Catalogo de agroquimicos
+
+  GET http://127.0.0.1:8000/api/v1/catalogs/agrochemicals [404 Not Found, 154 B, 5 ms]
+  2. DEF-B01: el catalogo de agroquimicos debe estar disponible
+
+------------------------------------------------------------------------
+|                         |             executed |              failed |
+--------------------------+----------------------+----------------------
+|              iterations |                    1 |                   0 |
+--------------------------+----------------------+----------------------
+|                requests |                    9 |                   0 |
+--------------------------+----------------------+----------------------
+|            test-scripts |                    9 |                   0 |
+--------------------------+----------------------+----------------------
+|      prerequest-scripts |                    1 |                   0 |
+--------------------------+----------------------+----------------------
+|              assertions |                    9 |                   2 |
+------------------------------------------------------------------------
+| total run duration: 2.7 s                                            |
+------------------------------------------------------------------------
+| total data received: 1.65 KB (approx)                                |
+------------------------------------------------------------------------
+| average response time: 172 ms [min: 5 ms, max: 513 ms, s.d.: 162 ms] |
+------------------------------------------------------------------------
+
+  #  failure         detail
+
+ 1.  AssertionError  DEF-B02: los problemas deben incluir una categoria
+                     expected { id: 'fungus', name: 'Hongos' } to have property 'category'
+                     at assertion:0 in test-script
+                     inside "CP-RF04-02 Problemas categorizados"
+
+ 2.  AssertionError  DEF-B01: el catalogo de agroquimicos debe estar disponible
+                     expected response to have status code 200 but got 404
+                     at assertion:0 in test-script
+                     inside "CP-RF04-04 Catalogo de agroquimicos"
+
+Postman CLI exit code: 1 (2 aserciones fallidas por defectos conocidos)
+Datos de ejecucion no enviados a Postman Cloud.

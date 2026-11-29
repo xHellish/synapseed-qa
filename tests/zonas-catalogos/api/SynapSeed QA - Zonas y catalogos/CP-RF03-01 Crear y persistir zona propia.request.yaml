@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{base_url}}/zones"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"name":"Zona Postman {{identification}}","soil_type":"Franco","humidity":"Media","temperature":"20°C - 25°C","water_quality":"Buena","location":"Cartago, Costa Rica"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("La zona se crea", function () {
+        pm.response.to.have.status(201);
+      });
+      if (pm.response.code === 201) {
+        pm.collectionVariables.set("zone_id", pm.response.json().id);
+      }
+    language: text/javascript
+order: 3000

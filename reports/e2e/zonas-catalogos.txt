@@ -1,0 +1,6 @@
+﻿
+Running 1 test using 1 worker
+
+  ok 1 [chromium] › zonas-catalogos\e2e\zones.spec.js:16:1 › CP-RF03-09 crear zona propia desde la interfaz (10.5s)
+
+  1 passed (13.2s)

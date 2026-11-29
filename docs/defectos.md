@@ -40,6 +40,18 @@ Todos los defectos se observaron en el commit `ec14b12` de SynapSeed. Los del am
 | DEF-A11 | Un token inválido responde 503 con detalles de configuración | Baja | Baja | Abierto | CP-RNF01-02 (SEC-02) | Ben Farz |
 | DEF-A16 | La documentación de la API queda expuesta en producción y carga scripts de un CDN sin SRI | Baja | Baja | Abierto | CP-RNF01-08 (SEC-08) | Ben Farz |
 | DEF-A12 | El registro está definido en dos esquemas con reglas distintas | Baja | Baja | Abierto | CP-RF01-07 | Ben Farz |
+| DEF-B01 | Falta el catálogo de agroquímicos documentado | Alta | Alta | Abierto | CP-RF04-04 | Josué Calderón |
+| DEF-B02 | El catálogo de problemas no devuelve categorías | Media | Media | Abierto | CP-RF04-02 | Josué Calderón |
+| DEF-B03 | Dos archivos de prueba backend no se recolectan con la configuración del proyecto | Media | Media | Abierto | Verificación inicial (hallazgo 1) | Josué Calderón |
+| DEF-B04 | Una prueba del mapper espera un valor incompatible con su contrato | Baja | Baja | Abierto | Verificación inicial (hallazgo 2) | Josué Calderón |
+| DEF-B05 | El frontend no fija dependencias para instalaciones reproducibles | Media | Media | Abierto | Verificación inicial (hallazgo 5) | Josué Calderón |
+| DEF-B06 | La dependencia transitiva de Celery impide iniciar el worker | Alta | Alta | Abierto | Verificación inicial (hallazgo 6) | Josué Calderón |
+| DEF-B07 | El modelo de embeddings configurado no está disponible | Alta | Alta | Abierto | Verificación inicial (hallazgo 7) | Josué Calderón |
+| DEF-B08 | El comentario de embeddings contradice el modelo configurado | Baja | Baja | Abierto | Verificación inicial (hallazgo 8) | Josué Calderón |
+| DEF-B09 | Embeddings de dimensión incorrecta se truncan o rellenan en silencio | Alta | Media | Abierto | Verificación inicial (hallazgo 9) | Josué Calderón |
+| DEF-B10 | La configuración documenta una base local que Compose no proporciona | Media | Media | Abierto | Verificación inicial (hallazgo 10) | Josué Calderón |
+| DEF-B11 | La columna de tiempo de procesamiento de la Spec no existe en el modelo | Media | Media | Abierto | Verificación inicial (hallazgo 18) | Josué Calderón |
+| DEF-B12 | Los nombres de columnas de producto no coinciden con la Spec | Media | Media | Abierto | Verificación inicial (hallazgo 24) | Josué Calderón |
 
 ## Defectos de Ben Farz (Persona A)
 
@@ -331,3 +343,209 @@ Todos los defectos se observaron en el commit `ec14b12` de SynapSeed. Los del am
 | Estado | Abierto |
 | Responsable | Ben Farz |
 | Caso de prueba que lo encontró | CP-RNF01-09 (SEC-09), a partir de la corrida de Postman. Hallazgo 37 |
+
+## Defectos de Josué Calderón (Persona B)
+
+### DEF-B01
+
+| Campo | Valor |
+|-------|-------|
+| Título | Falta el catálogo de agroquímicos documentado |
+| Descripción | La sección 4 de la Spec validada define `GET /api/v1/catalogs/agrochemicals` para el campo de último agroquímico usado. La ruta no está implementada en `app/api/v1/catalogs.py`, por lo que la API no ofrece el catálogo que requiere RF-04 |
+| Característica 25010 | Adecuación funcional (completitud funcional) |
+| Severidad | Alta |
+| Prioridad | Alta |
+| Pasos para reproducir | 1. Levantar el ambiente QA local. 2. Enviar `GET http://127.0.0.1:8000/api/v1/catalogs/agrochemicals` sin datos de perfil. |
+| Resultado esperado | La ruta responde una lista de agroquímicos conocidos para el dropdown del asistente, como define RF-04 |
+| Resultado actual | La API responde 404 porque no existe la ruta |
+| Evidencia | `tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf04_04_agrochemicals_catalog_documented`; `reports/pytest/zonas-catalogos.txt` |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | CP-RF04-04 |
+
+### DEF-B02
+
+| Campo | Valor |
+|-------|-------|
+| Título | El catálogo de problemas no devuelve categorías |
+| Descripción | La Spec validada, sección 4, exige que los problemas del catálogo estén categorizados. `GET /api/v1/catalogs/problems` devuelve objetos con `id` y `name`, sin un campo de categoría que permita agrupar las opciones |
+| Característica 25010 | Adecuación funcional (completitud funcional) |
+| Severidad | Media |
+| Prioridad | Media |
+| Pasos para reproducir | 1. Levantar el ambiente QA local. 2. Enviar `GET http://127.0.0.1:8000/api/v1/catalogs/problems`. 3. Revisar los campos de cada elemento |
+| Resultado esperado | Cada problema identifica su categoría, de acuerdo con RF-04 |
+| Resultado actual | La respuesta contiene problemas sin campo de categoría |
+| Evidencia | `tests/zonas-catalogos/integration/test_zones_catalogs_api.py::test_cp_rf04_02_problems_have_categories`; `reports/pytest/zonas-catalogos.txt` |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | CP-RF04-02 |
+
+### DEF-B03
+
+| Campo | Valor |
+|-------|-------|
+| Título | Dos archivos de prueba backend no se recolectan con la configuración del proyecto |
+| Descripción | `pyproject.toml` convierte advertencias en errores y no fija la versión de AnyIO. AnyIO 4.16.0 emite una advertencia de deprecación al importar `fastapi.testclient`, lo que interrumpe la recolección de `tests/api/v1/test_recommendations.py` y `tests/test_api_endpoints.py` |
+| Característica 25010 | Mantenibilidad (capacidad de ser probado) |
+| Severidad | Media |
+| Prioridad | Media |
+| Pasos para reproducir | Desde `synapseed/src/backend`, ejecutar `.venv\Scripts\python -m pytest --collect-only -q` sin opciones para cambiar el filtro de advertencias |
+| Resultado esperado | Pytest recolecta la suite con la configuración declarada por el proyecto |
+| Resultado actual | La recolección termina con dos errores por `DeprecationWarning` de `anyio.abc.BlockingPortal` |
+| Evidencia | `reports/pytest/persona-b-rnf02-backend-collection.txt`; `pyproject.toml` |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | Verificación inicial, hallazgo 1 |
+
+### DEF-B04
+
+| Campo | Valor |
+|-------|-------|
+| Título | Una prueba del mapper espera un valor incompatible con su contrato |
+| Descripción | `recommendationMapper.test.ts` espera `compatibility: "Excelente"`, pero el mapper produce `"Sí"` cuando el cultivo objetivo coincide. El mapper expresa esa propiedad como compatibilidad sí/no y la Spec no define la etiqueta "Excelente"; la discrepancia está en la aserción de la prueba, no hay evidencia de un defecto en el comportamiento del sistema |
+| Característica 25010 | Mantenibilidad (capacidad de ser probado) |
+| Severidad | Baja |
+| Prioridad | Baja |
+| Pasos para reproducir | Ejecutar `npm test` en el frontend, o la suite con `docker compose -f env/docker-compose.qa.yml exec -T frontend npm test` |
+| Resultado esperado | La prueba verifica el comportamiento definido por el mapper y por la Spec, sin imponer una etiqueta no especificada |
+| Resultado actual | Vitest reporta 1 prueba fallida de 4: esperaba "Excelente" y recibió "Sí" |
+| Evidencia | `reports/pytest/persona-b-rnf02-frontend-tests.txt`; `src/features/wizard/recommendationMapper.test.ts`; `src/features/wizard/recommendationMapper.ts` |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | Verificación inicial, hallazgo 2 |
+
+### DEF-B05
+
+| Campo | Valor |
+|-------|-------|
+| Título | El frontend no fija dependencias para instalaciones reproducibles |
+| Descripción | `src/frontend/package.json` declara rangos de versión, pero no se versiona `package-lock.json`. Una instalación nueva puede resolver versiones transitivas distintas y producir resultados diferentes entre máquinas |
+| Característica 25010 | Mantenibilidad (modificabilidad, capacidad de ser probado) |
+| Severidad | Media |
+| Prioridad | Media |
+| Pasos para reproducir | Revisar los archivos versionados de `synapseed/src/frontend`; comparar las dependencias declaradas con la ausencia de `package-lock.json` |
+| Resultado esperado | El repositorio conserva un lockfile compatible con el gestor y su instalación reproducible |
+| Resultado actual | No hay lockfile versionado; las versiones transitivas no quedan fijadas |
+| Evidencia | `synapseed/src/frontend/package.json`; verificación inicial, hallazgo 5 |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | Verificación inicial, hallazgo 5 |
+
+### DEF-B06
+
+| Campo | Valor |
+|-------|-------|
+| Título | La dependencia transitiva de Celery impide iniciar el worker |
+| Descripción | El backend fija `redis==5.2.1`, pero deja `kombu` sin versión directa. La resolución observada instaló Kombu 5.7.0, incompatible con esa versión de Redis; el worker entra en reinicios y no procesa recomendaciones. El compose QA necesita fijar temporalmente Kombu para aislar el resto de la auditoría |
+| Característica 25010 | Fiabilidad (disponibilidad, tolerancia a fallos) |
+| Severidad | Alta |
+| Prioridad | Alta |
+| Pasos para reproducir | El hallazgo se observó en la verificación inicial de la configuración original. No se repitió contra servicios de terceros; el ambiente QA evita esos servicios y contiene un ajuste de dependencias para mantenerlo operativo |
+| Resultado esperado | Las dependencias instaladas permiten iniciar Celery y procesar las tareas en la configuración documentada |
+| Resultado actual | Kombu 5.7.0 rechaza Redis 5.2.1 con `VersionMismatch`; el worker no inicia |
+| Evidencia | `docs/verificacion-inicial.md`, hallazgo 6; `synapseed/src/backend/pyproject.toml`; `synapseed/src/backend/Dockerfile.worker`; `env/docker-compose.qa.yml` |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | Verificación inicial, hallazgo 6 |
+
+### DEF-B07
+
+| Campo | Valor |
+|-------|-------|
+| Título | El modelo de embeddings configurado no está disponible |
+| Descripción | La configuración establece `models/text-embedding-004`; la verificación inicial encontró que el modelo ya no estaba disponible en la API de Gemini consultada. El seed omite los embeddings si la validación del cliente falla, dejando productos sin vectores para la búsqueda semántica. Este hallazgo se basa en la verificación inicial; no se repitió ninguna llamada a servicios externos |
+| Característica 25010 | Adecuación funcional (corrección funcional) |
+| Severidad | Alta |
+| Prioridad | Alta |
+| Pasos para reproducir | Revisar `app/config.py` y la evidencia del seed descrita en la verificación inicial; no ejecutar llamadas a Gemini |
+| Resultado esperado | El modelo configurado permite generar embeddings de productos para la búsqueda semántica |
+| Resultado actual | La configuración apunta a un modelo reportado como retirado; el seed carga productos sin embeddings |
+| Evidencia | `synapseed/src/backend/app/config.py`; `synapseed/src/backend/app/db/seed.py`; `docs/verificacion-inicial.md`, hallazgo 7 |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | Verificación inicial, hallazgo 7 |
+
+### DEF-B08
+
+| Campo | Valor |
+|-------|-------|
+| Título | El comentario de embeddings contradice el modelo configurado |
+| Descripción | El comentario de `get_embedding()` indica `gemini-embedding-001, 768 dims`, mientras `app/config.py` configura `models/text-embedding-004`. La documentación cercana al código puede inducir a revisar o configurar el modelo equivocado |
+| Característica 25010 | Mantenibilidad (analizabilidad) |
+| Severidad | Baja |
+| Prioridad | Baja |
+| Pasos para reproducir | Comparar el docstring de `get_embedding()` en `app/db/seed.py` con `google_embedding_model` en `app/config.py` |
+| Resultado esperado | El comentario describe fielmente la configuración efectiva |
+| Resultado actual | El nombre del modelo difiere entre comentario y configuración |
+| Evidencia | `synapseed/src/backend/app/db/seed.py`; `synapseed/src/backend/app/config.py`; verificación inicial, hallazgo 8 |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | Verificación inicial, hallazgo 8 |
+
+### DEF-B09
+
+| Campo | Valor |
+|-------|-------|
+| Título | Embeddings de dimensión incorrecta se truncan o rellenan en silencio |
+| Descripción | `get_embedding()` recorta vectores mayores que 768 y rellena con ceros los menores, sin registrar una advertencia o rechazar el vector. El resultado tiene la longitud requerida por la base, pero puede dejar de representar correctamente el texto |
+| Característica 25010 | Adecuación funcional (corrección funcional) |
+| Severidad | Alta |
+| Prioridad | Media |
+| Pasos para reproducir | Revisar las ramas de dimensión de `get_embedding()`; la función modifica cualquier vector que no mida 768 |
+| Resultado esperado | Una dimensión inesperada se informa y se maneja explícitamente; no se transforma en un vector aparentemente válido sin evidencia |
+| Resultado actual | La función trunca o agrega ceros y devuelve el resultado sin advertir |
+| Evidencia | `synapseed/src/backend/app/db/seed.py`; verificación inicial, hallazgo 9 |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | Verificación inicial, hallazgo 9 |
+
+### DEF-B10
+
+| Campo | Valor |
+|-------|-------|
+| Título | La configuración documenta una base local que Compose no proporciona |
+| Descripción | `synapseed/.env.example` incluye una URL comentada de PostgreSQL local en `localhost:5432`, pero `synapseed/docker-compose.yml` define Redis, backend, worker y frontend, sin servicio PostgreSQL. Quien use esa alternativa no obtiene la base descrita al levantar el compose |
+| Característica 25010 | Mantenibilidad (modificabilidad) |
+| Severidad | Media |
+| Prioridad | Media |
+| Pasos para reproducir | Revisar la URL local comentada en `.env.example` y los servicios declarados en `docker-compose.yml` |
+| Resultado esperado | La alternativa local documentada corresponde a un servicio de base de datos que se puede levantar con la configuración descrita |
+| Resultado actual | No se declara servicio PostgreSQL en el compose original |
+| Evidencia | `synapseed/.env.example`; `synapseed/docker-compose.yml`; verificación inicial, hallazgo 10 |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | Verificación inicial, hallazgo 10 |
+
+### DEF-B11
+
+| Campo | Valor |
+|-------|-------|
+| Título | La columna de tiempo de procesamiento de la Spec no existe en el modelo |
+| Descripción | La tabla `recommendations` de `Docs/database/schema.dbml` y la Spec describen `processing_time_ms`; el modelo SQLAlchemy `Recommendation` no declara ese campo. La estructura implementada no permite persistir o exponer el dato de tiempo como está documentado |
+| Característica 25010 | Adecuación funcional (completitud funcional) |
+| Severidad | Media |
+| Prioridad | Media |
+| Pasos para reproducir | Comparar el campo `processing_time_ms` del DBML con las columnas de `app/models/recommendation.py` |
+| Resultado esperado | El modelo persistente implementa los campos declarados en el modelo de datos validado |
+| Resultado actual | No existe `processing_time_ms` en el modelo ni en la tabla generada por las migraciones |
+| Evidencia | `synapseed/Docs/Spec_validada.md`; `synapseed/Docs/database/schema.dbml`; `synapseed/src/backend/app/models/recommendation.py`; verificación inicial, hallazgo 18 |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | Verificación inicial, hallazgo 18 |
+
+### DEF-B12
+
+| Campo | Valor |
+|-------|-------|
+| Título | Los nombres de columnas de producto no coinciden con la Spec |
+| Descripción | La Spec y el DBML documentan nombres como `name`, `active_ingredient` y `toxicity_band`; el modelo implementado usa `nombre_comercial`, `ingrediente_activo` y `banda_toxicologica`. Esta divergencia entre contrato de datos y persistencia dificulta el análisis y puede romper consumidores que usen los nombres documentados |
+| Característica 25010 | Mantenibilidad (analizabilidad) |
+| Severidad | Media |
+| Prioridad | Media |
+| Pasos para reproducir | Comparar las columnas `Product` de `Docs/Spec_validada.md` y `Docs/database/schema.dbml` con `app/models/product.py` |
+| Resultado esperado | Los nombres del modelo y del contrato documentado coinciden o existe un mapeo explícito |
+| Resultado actual | Los nombres documentados e implementados difieren y no se describe un mapeo en la Spec |
+| Evidencia | `synapseed/Docs/Spec_validada.md`; `synapseed/Docs/database/schema.dbml`; `synapseed/src/backend/app/models/product.py`; verificación inicial, hallazgo 24 |
+| Estado | Abierto |
+| Responsable | Josué Calderón |
+| Caso de prueba que lo encontró | Verificación inicial, hallazgo 24 |
