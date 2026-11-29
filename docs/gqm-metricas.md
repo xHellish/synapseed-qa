@@ -6,29 +6,33 @@ Plantilla de objetivo (Basili): Analizar `<objeto>` con el propósito de `<prop�
 
 ## Adecuación funcional
 
-**Objetivo:**
+Responsable: Josué Calderón (Persona B), con datos de las tres áreas.
+
+**Objetivo:** Analizar los requerimientos auditados de SynapSeed con el propósito de evaluar su cumplimiento con respecto a la completitud y corrección funcional desde el punto de vista de la persona agricultora en el contexto del ambiente QA local con datos sintéticos.
 
 **Preguntas:**
 
-1.
-2.
+1. ¿Qué proporción de los requerimientos auditados tiene al menos un caso de prueba aprobado?
+2. ¿Qué requerimientos no tienen ningún caso aprobado y qué defectos lo explican?
 
 **Ficha M-AF-01**
 
 | Campo | Valor |
 |-------|-------|
-| Característica de ISO/IEC 25010:2023 que mide | Adecuación funcional |
-| Objetivo de la métrica (pregunta GQM que responde) | |
-| Fórmula | |
-| Unidad de medida y escala | |
-| Herramienta de medición | |
-| Método de recolección | |
-| Frecuencia de medición | |
-| Justificación de por qué esta métrica y no otra | |
-| Umbral de aceptación total | |
-| Umbral de aceptación parcial | |
-| Umbral de rechazo | |
-| Decisión que cambia según el resultado | |
+| Característica de ISO/IEC 25010:2023 que mide | Adecuación funcional (completitud y corrección funcional) |
+| Objetivo de la métrica (pregunta GQM que responde) | Preguntas 1 y 2 |
+| Fórmula | X = A / B, donde A = requerimientos con al menos un caso aprobado y B = requerimientos auditados con casos ejecutados |
+| Unidad de medida y escala | Proporción de 0 a 1 (o porcentaje), escala de razón |
+| Herramienta de medición | Matriz de trazabilidad (`docs/matriz-trazabilidad.md`) |
+| Método de recolección | Por cada requerimiento se revisa la columna Resultado de sus filas en la matriz; cuenta si al menos una fila está Aprobada |
+| Frecuencia de medición | Al cierre de cada ciclo de pruebas y antes de la decisión de liberación |
+| Justificación de por qué esta métrica y no otra | Es la métrica que sugiere el enunciado para Adecuación funcional y sale directamente de la matriz, así que es verificable. Se complementa con los defectos por requerimiento, porque un caso aprobado no excluye defectos en el mismo requerimiento |
+| Umbral de aceptación total | X = 1: todos los requerimientos tienen al menos un caso aprobado |
+| Umbral de aceptación parcial | X de 0.8 o más, y ningún requerimiento funcional sin caso aprobado |
+| Umbral de rechazo | X menor que 0.8, o algún requerimiento funcional sin caso aprobado (coincide con el criterio de No liberar del plan) |
+| Decisión que cambia según el resultado | Total: Adecuación funcional no impide liberar. Parcial: liberar con condiciones, con los requerimientos sin caso aprobado documentados en defectos con plan de corrección. Rechazo: no liberar |
+
+**Resultado medido (2026-11-29), parcial:** 6 de 7 requerimientos de Ben Farz y Josué Calderón tienen al menos un caso aprobado (RF-01, RF-02, RF-03, RF-04, RNF-01 y RNF-04); RNF-02 no tiene ninguno (DEF-B03, B16, B17 y B18). X = 0.86, **parcial**, porque los 4 requerimientos funcionales evaluados tienen caso aprobado. Falta sumar RF-05, RF-06, RNF-03 y RNF-05 (Kevin Alanis). Los umbrales se fijaron el 2026-11-29 al completar la ficha; el de rechazo coincide con el criterio de No liberar declarado antes en el plan.
 
 ## Mantenibilidad
 
