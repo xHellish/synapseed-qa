@@ -57,5 +57,3 @@ Las nueve tareas se iniciaron. No hay «no iniciada». No hay fallos de la perso
 | UAT-02 | 3 | 3 | 0 | 0 | 0 | 0 | 3/3 | 3/3 | 3/3 |
 | UAT-03 | 3 | 0 | 0 | 0 | 0 | 3 | 0/3 | 0/3 | 0/3 |
 | Total | 9 | 4 | 2 | 0 | 0 | 3 | 6/9 | 6/9 | 4/9 |
-
-Control de transcripción frente a la copia revisada: UAT-01 sigue en 3 de 3 tareas completadas, UAT-02 en 3 de 3 «cumple» y UAT-03 en 0 de 3 accesos al historial.

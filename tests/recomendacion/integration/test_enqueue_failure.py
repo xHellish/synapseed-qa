@@ -1,9 +1,12 @@
 # Fallo de encolado, corrido aparte para no dejar Redis pausado durante el resto.
+# Por defecto no se ejecuta: pausa Redis del ambiente compartido.
 
+import os
 import subprocess
 import time
 from pathlib import Path
 
+import pytest
 import urllib.error
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -17,6 +20,14 @@ def compose(*args):
         capture_output=True,
         text=True,
         timeout=60,
+    )
+
+
+# Se omite salvo que QA local permita pausar Redis.
+if os.environ.get("QA_ALLOW_REDIS_PAUSE") != "1":
+    pytest.skip(
+        "CP-RNF03-02 pauses Redis and runs only when QA_ALLOW_REDIS_PAUSE=1",
+        allow_module_level=True,
     )
 
 
@@ -49,7 +60,10 @@ def test_cp_rnf03_02_fallo_al_encolar_deja_estado_terminal(api_client, make_sess
         except (TimeoutError, urllib.error.URLError):
             timed_out = True
     finally:
-        compose("unpause", "redis")
+        restored = compose("unpause", "redis")
+        if restored.returncode != 0:
+            detail = restored.stderr or restored.stdout
+            raise AssertionError("No se pudo reanudar Redis: " + detail)
 
     with qa_db.cursor() as cursor:
         cursor.execute(
