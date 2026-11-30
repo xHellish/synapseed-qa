@@ -105,6 +105,12 @@ Auditoría de calidad de SynapSeed para el curso IC-6831 Aseguramiento de la Cal
 
    Las pruebas de integración necesitan el ambiente QA local del paso 5; si no está arriba, se saltan. Las que confirman un defecto conocido aparecen como `XFAIL`, no como fallo (ver Documentation).
 
+   `CP-RNF03-02` pausa Redis y no entra en la corrida normal. Con el ambiente QA arriba, desde WSL y la raíz del repo:
+
+   ```bash
+   QA_ALLOW_REDIS_PAUSE=1 synapseed/src/backend/.venv/bin/python -m pytest tests/recomendacion/integration/test_enqueue_failure.py::test_cp_rnf03_02_fallo_al_encolar_deja_estado_terminal
+   ```
+
    Las E2E (Playwright) se corren desde `tests/`; la primera vez hay que instalar el navegador:
 
    ```bash

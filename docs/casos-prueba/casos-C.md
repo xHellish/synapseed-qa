@@ -225,7 +225,7 @@ Evidencia: `reports/pytest/recomendacion.txt`, `reports/pytest/recomendacion-uni
 | Resultado esperado | Existe un enlace de historial, recomendaciones anteriores o mis casos |
 | Resultado obtenido | Después de iniciar sesión, el menú no tiene un enlace de historial, recomendaciones anteriores o mis casos. En las sesiones, P1, P2 y P3 tampoco abrieron una recomendación anterior desde el menú |
 | Estado | Fallido (DEF-C03) |
-| Evidencia | `reports/e2e/recomendacion.txt` y `docs/registro-sesion-c.md` (UAT-03) |
+| Evidencia | `reports/e2e/recomendacion.txt`, [recomendacion-cp-rf06-04-fallo.png](../../reports/e2e/recomendacion-cp-rf06-04-fallo.png) y `docs/registro-sesion-c.md` (UAT-03) |
 | Responsable | Kevin Alanis |
 
 ## CP-RNF03-01
