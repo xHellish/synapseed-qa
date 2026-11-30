@@ -214,7 +214,7 @@ La ejecución de pruebas dinámicas de un área empieza cuando se cumplen todos:
 | 2026-11-27 a 29 | Casos de RF-05 y RF-06, fiabilidad, E2E y defectos de C | Kevin Alanis | Hecho. Quedan DEF-C01, DEF-C02 y DEF-C03 |
 | 2026-11-27 a 29 | UAT y usabilidad el 27; Postman y cobertura de las unitarias de C el 29. La revisión WCAG ya la cerró Josué Calderón | Kevin Alanis | Hecho |
 | 2026-11-29 | Matriz de trazabilidad, consolidación de defectos y aporte de Persona C al informe | Kevin Alanis | Hecho |
-| 2026-11-30 | Generación del PDF del informe | Josué Calderón | Planificado |
+| 2026-11-30 | Generación del PDF del informe | Ben Farz | Planificado |
 | 2026-11-30 | Entrega | Equipo | Planificado |
 
 ## Roles y responsabilidades
