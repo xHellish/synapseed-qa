@@ -6,27 +6,27 @@ Evidencia: `reports/pytest/recomendacion.txt`, `reports/pytest/recomendacion-uni
 
 ## Resumen
 
-| ID | Nombre | Requerimiento | Estado |
-|----|--------|---------------|--------|
-| CP-RF05-01 | Solicitud con ticket y tres productos | RF-05 (1, 3, 4) | Aprobado |
-| CP-RF05-02 | Cuatro etapas del pipeline | RF-05 (2) | Aprobado |
-| CP-RF05-03 | Cultivo demasiado corto | RF-05 (5) | Aprobado |
-| CP-RF05-04 | Humedad no reconocida | RF-05 (5) | Fallido (DEF-C02) |
-| CP-RF05-05 | Aislamiento entre cuentas | RF-05 (6) | Aprobado |
-| CP-RF05-06 | Recomendación por la interfaz | RF-05 (3, 4) | Aprobado |
-| CP-RF06-01 | Contacto de proveedores | RF-06 (1) | Aprobado |
-| CP-RF06-02 | Historial propio y detalle por API | RF-06 (3, 4) | Aprobado |
-| CP-RF06-03 | Enlace mailto sin enviar correo | RF-06 (2) | Aprobado |
-| CP-RF06-04 | Reabrir el detalle desde la interfaz | RF-06 (4) | Fallido (DEF-C03) |
-| CP-RNF03-01 | Una solicitud válida termina | RNF-03 (1, 4) | Aprobado |
-| CP-RNF03-02 | Corte del encolado | RNF-03 (1) | Aprobado, con límite de observación |
-| CP-RNF03-03 | Error inducido del LLM | RNF-03 (2) | Aprobado |
-| CP-RNF03-04 | JSON inválido inducido | RNF-03 (2) | Aprobado |
-| CP-RNF03-05 | Recuperación con una solicitud nueva | RNF-03 (1) | Aprobado |
-| CP-RNF03-06 | No reprocesar un ticket completado | RNF-03 (3) | Fallido (DEF-C01) |
-| CP-RNF05-01 | Regla de sustancia prohibida | RNF-05 (2) | Aprobado |
-| CP-RNF05-02 | Exclusión y datos de seguridad persistidos | RNF-05 (1, 2) | Aprobado |
-| CP-RNF05-03 | Pertinencia de los fixtures sintéticos | RNF-05 (3) | Aprobado para fixtures; productos reales sin evaluar |
+| ID | Nombre | Requerimiento | Técnica de diseño | Nivel | Estado |
+|----|--------|---------------|-------------------|-------|--------|
+| CP-RF05-01 | Solicitud con ticket y tres productos | RF-05 (1, 3, 4) | Partición de equivalencia, clase válida | Integración | Aprobado |
+| CP-RF05-02 | Cuatro etapas del pipeline | RF-05 (2) | Transición de estados del pipeline | Unitaria e integración | Aprobado |
+| CP-RF05-03 | Cultivo demasiado corto | RF-05 (5) | Valores límite: cultivo de un carácter | Integración | Aprobado |
+| CP-RF05-04 | Humedad no reconocida | RF-05 (5) | Partición de equivalencia, clase inválida | Unitaria e integración | Fallido (DEF-C02) |
+| CP-RF05-05 | Aislamiento entre cuentas | RF-05 (6) | Partición por propietario | Integración | Aprobado |
+| CP-RF05-06 | Recomendación por la interfaz | RF-05 (3, 4) | Caso de uso de punta a punta | E2E | Aprobado |
+| CP-RF06-01 | Contacto de proveedores | RF-06 (1) | Verificación de efecto en base de datos | Integración | Aprobado |
+| CP-RF06-02 | Historial propio y detalle por API | RF-06 (3, 4) | Partición por propietario | Integración | Aprobado |
+| CP-RF06-03 | Enlace mailto sin enviar correo | RF-06 (2) | Caso de uso de punta a punta | E2E | Aprobado |
+| CP-RF06-04 | Reabrir el detalle desde la interfaz | RF-06 (4) | Caso de uso de punta a punta | E2E | Fallido (DEF-C03) |
+| CP-RNF03-01 | Una solicitud válida termina | RNF-03 (1, 4) | Transición de estados hasta un estado final | Integración | Aprobado |
+| CP-RNF03-02 | Corte del encolado | RNF-03 (1) | Inyección de fallos: broker pausado | Integración | Aprobado, con límite de observación |
+| CP-RNF03-03 | Error inducido del LLM | RNF-03 (2) | Inyección de fallos: error del LLM | Integración | Aprobado |
+| CP-RNF03-04 | JSON inválido inducido | RNF-03 (2) | Inyección de fallos: JSON inválido | Integración | Aprobado |
+| CP-RNF03-05 | Recuperación con una solicitud nueva | RNF-03 (1) | Recuperación después de un fallo inducido | Integración | Aprobado |
+| CP-RNF03-06 | No reprocesar un ticket completado | RNF-03 (3) | Transición de estados: reenvío de un ticket terminado | Integración | Fallido (DEF-C01) |
+| CP-RNF05-01 | Regla de sustancia prohibida | RNF-05 (2) | Partición: ingrediente prohibido y permitido | Unitaria | Aprobado |
+| CP-RNF05-02 | Exclusión y datos de seguridad persistidos | RNF-05 (1, 2) | Partición: producto prohibido, cancelado y permitido | Integración | Aprobado |
+| CP-RNF05-03 | Pertinencia de los fixtures sintéticos | RNF-05 (3) | Partición por coincidencia de cultivo y problema | Unitaria | Aprobado para fixtures; productos reales sin evaluar |
 
 ## CP-RF05-01
 

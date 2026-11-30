@@ -85,6 +85,12 @@ Así se prueba todo el código del pipeline (búsqueda, reglas regulatorias, per
 
 ## Decision Log
 
+### [2026-11-29] Un solo vocabulario de estados para casos y verificaciones
+
+**Contexto:** Cada área escribió el estado de sus casos con palabras distintas: "Pasa" y "Falla" en Persona A, una mezcla de "Pasa", "Falla" y "Fallido" en Persona B, y "Aprobado" y "Fallido" en Persona C y en la matriz. El resumen de casos del informe mostraba los tres vocabularios en una misma tabla, y el de Persona C no tenía técnica de diseño ni nivel.
+**Decisión:** Los casos, las verificaciones de seguridad y la matriz usan los resultados del enunciado: Aprobado, Fallido, Bloqueado o No ejecutado, con "con defecto" o "en parte" cuando hace falta matizar. El resumen de `casos-C.md` suma las columnas Técnica de diseño y Nivel, como los de A y B.
+**Consecuencias:** El resumen de casos, la matriz y los anexos se leen con las mismas palabras. Cambió la redacción de los estados, no ningún resultado.
+
 ### [2026-11-29] La prueba que pausa Redis queda fuera de la corrida normal
 
 **Contexto:** CP-RNF03-02 pausa Redis 15 s para observar qué pasa con una solicitud que no se puede encolar. Dentro de la corrida con el comando único fallaba si `docker` no estaba en el PATH, por ejemplo en Windows sin Docker Desktop, y si estaba, dejaba sin cola a las demás pruebas mientras duraba el corte. El enunciado pide que la suite corra con un solo comando.

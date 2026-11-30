@@ -34,7 +34,7 @@ En línea: 1 Carácter: 1
           |                                                                                                     ^
       153 | });
       154 |
-        at C:\Users\kevin\OneDrive - Estudiantes ITCR\Documentos\Cursor\synapseed-qa\tests\recomendacion\e2e\recommendation.spec.js:152:101
+        at <repo>\tests\recomendacion\e2e\recommendation.spec.js:152:101
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     ..\reports\e2e\test-results\recomendacion-e2e-recommen-f73ed-recomendacion-del-historial-chromium\test-failed-1.png

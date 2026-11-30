@@ -1,7 +1,7 @@
 ============================= test session starts =============================
-platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\kevin\OneDrive - Estudiantes ITCR\Documentos\Cursor\synapseed-qa\.venv\Scripts\python.exe
+platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- <repo>\.venv\Scripts\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\kevin\OneDrive - Estudiantes ITCR\Documentos\Cursor\synapseed-qa
+rootdir: <repo>
 configfile: pytest.ini
 collecting ... collected 13 items
 
@@ -21,17 +21,17 @@ tests/recomendacion/integration/test_enqueue_failure.py::test_cp_rnf03_02_fallo_
 
 ============================== warnings summary ===============================
 .venv\Lib\site-packages\_pytest\config\__init__.py:1636
-  C:\Users\kevin\OneDrive - Estudiantes ITCR\Documentos\Cursor\synapseed-qa\.venv\Lib\site-packages\_pytest\config\__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_default_fixture_loop_scope
+  <repo>\.venv\Lib\site-packages\_pytest\config\__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_default_fixture_loop_scope
 
     self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
 
 .venv\Lib\site-packages\_pytest\config\__init__.py:1636
-  C:\Users\kevin\OneDrive - Estudiantes ITCR\Documentos\Cursor\synapseed-qa\.venv\Lib\site-packages\_pytest\config\__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+  <repo>\.venv\Lib\site-packages\_pytest\config\__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
 
     self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-- generated xml file: C:\Users\kevin\OneDrive - Estudiantes ITCR\Documentos\Cursor\synapseed-qa\reports\pytest\recomendacion.xml -
+- generated xml file: <repo>\reports\pytest\recomendacion.xml -
 =========================== short test summary info ===========================
 XFAIL tests/recomendacion/integration/test_recommendations_api.py::test_cp_rf05_04_humedad_desconocida_se_rechaza_sin_crear_fila - DEF-C02: una humedad no reconocida crea la fila con 60 en vez de responder 422
 XFAIL tests/recomendacion/integration/test_recommendations_api.py::test_cp_rnf03_06_un_ticket_completado_no_cambia_al_reenviarlo - DEF-C01: reenviar un ticket completado lo vuelve a procesar

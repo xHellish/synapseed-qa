@@ -1,14 +1,14 @@
 # Prueba de usabilidad
 
-Responsable: Kevin Alanis (Persona C). Una sesión con las mismas tres personas de UAT. Códigos de usabilidad: U1 = P1, U2 = P2, U3 = P3. Las tareas son las de `docs/uat.md`. La hoja de nueve filas está en `docs/registro-sesion-c.md`, con fecha registrada 27 de noviembre de 2026.
+Responsable: Kevin Alanis (Persona C). Una sesión con las mismas tres personas de UAT, con los mismos códigos P1, P2 y P3. Las tareas son las de `docs/uat.md`. La hoja de nueve filas está en `docs/registro-sesion-c.md`, con fecha registrada 27 de noviembre de 2026.
 
 ## Participantes
 
-| Código | Perfil | Corresponde a |
-|--------|--------|----------------|
-| U1 | Persona de 27 años, estudiante universitaria de Administración de Empresas | P1 |
-| U2 | Persona de 18 años, estudiante de colegio | P2 |
-| U3 | Persona de 56 años, padre de familia | P3 |
+| Código | Perfil |
+|--------|--------|
+| P1 | Persona de 27 años, estudiante universitaria de Administración de Empresas |
+| P2 | Persona de 18 años, estudiante de colegio |
+| P3 | Persona de 56 años, padre de familia |
 
 ## Tareas
 
@@ -39,15 +39,15 @@ El denominador es la cantidad de personas que pudieron empezar esa tarea. Una ta
 
 | Tarea | Participante | Éxito | Tiempo | Errores | Observaciones |
 |-------|--------------|-------|--------|---------|---------------|
-| UAT-01 | U1 | éxito con ayuda | 3 min 30 s | Duda de finca y de campos obligatorios | El observador respondió si hacía falta una finca o llenar todos los campos |
-| UAT-01 | U2 | éxito sin ayuda | 3 min | Ninguna anotada | Probó el formulario y siguió, asumiendo que no había fallo |
-| UAT-01 | U3 | éxito con ayuda | 6 min | Duda de campos y de la finca | No sabía si dejar campos en blanco y quería agregar la finca primero |
-| UAT-02 | U1 | éxito sin ayuda | 30 s | Ninguna anotada | La captura muestra la vista de proveedores, no el cliente de correo |
-| UAT-02 | U2 | éxito sin ayuda | 30 s | Ninguna anotada | Llegó al botón «Ver proveedores»; la captura no muestra el contacto |
-| UAT-02 | U3 | éxito sin ayuda | 3 min | Ninguna anotada | Llegó a proveedores después de leer la recomendación; no hay evidencia de activar el enlace |
-| UAT-03 | U1 | bloqueo por el sistema | 4 min | Sin camino al historial | Pasó por el asistente, las zonas y Mi cuenta. DEF-C03 |
-| UAT-03 | U2 | bloqueo por el sistema | 2 min | Sin camino al historial | Recorrió vistas y a los 2 min no había abierto el historial. DEF-C03 |
-| UAT-03 | U3 | bloqueo por el sistema | 2 min | Sin camino al historial | Terminó en Mi cuenta. DEF-C03 |
+| UAT-01 | P1 | éxito con ayuda | 3 min 30 s | Duda de finca y de campos obligatorios | El observador respondió si hacía falta una finca o llenar todos los campos |
+| UAT-01 | P2 | éxito sin ayuda | 3 min | Ninguna anotada | Probó el formulario y siguió, asumiendo que no había fallo |
+| UAT-01 | P3 | éxito con ayuda | 6 min | Duda de campos y de la finca | No sabía si dejar campos en blanco y quería agregar la finca primero |
+| UAT-02 | P1 | éxito sin ayuda | 30 s | Ninguna anotada | La captura muestra la vista de proveedores, no el cliente de correo |
+| UAT-02 | P2 | éxito sin ayuda | 30 s | Ninguna anotada | Llegó al botón «Ver proveedores»; la captura no muestra el contacto |
+| UAT-02 | P3 | éxito sin ayuda | 3 min | Ninguna anotada | Llegó a proveedores después de leer la recomendación; no hay evidencia de activar el enlace |
+| UAT-03 | P1 | bloqueo por el sistema | 4 min | Sin camino al historial | Pasó por el asistente, las zonas y Mi cuenta. DEF-C03 |
+| UAT-03 | P2 | bloqueo por el sistema | 2 min | Sin camino al historial | Recorrió vistas y a los 2 min no había abierto el historial. DEF-C03 |
+| UAT-03 | P3 | bloqueo por el sistema | 2 min | Sin camino al historial | Terminó en Mi cuenta. DEF-C03 |
 
 Las nueve tareas se iniciaron. No hay «no iniciada». No hay fallos de la persona: UAT-03 es bloqueo por el sistema.
 

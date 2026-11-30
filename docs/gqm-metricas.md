@@ -32,11 +32,13 @@ Responsable: Josué Calderón (Persona B), con datos de las tres áreas.
 | Umbral de rechazo | X menor que 0.8, o algún requerimiento funcional sin caso aprobado (coincide con el criterio de No liberar del plan) |
 | Decisión que cambia según el resultado | Total: Adecuación funcional no impide liberar. Parcial: liberar con condiciones, con los requerimientos sin caso aprobado documentados en defectos con plan de corrección. Rechazo: no liberar |
 
-**Resultado medido (2026-11-29), parcial, solo A y B:** 6 de 7 requerimientos de Ben Farz y Josué Calderón tienen al menos un caso aprobado (RF-01, RF-02, RF-03, RF-04, RNF-01 y RNF-04); RNF-02 no tiene ninguno (DEF-B03, B16, B17 y B18). X = 0.86. Ese cálculo se conserva.
+**Resultado medido (2026-11-29):** A = 10 y B = 11, así que X = 10 / 11 = 0.91, **parcial**. Tienen al menos un caso aprobado RF-01 a RF-06, RNF-01, RNF-03, RNF-04 y RNF-05. RNF-02 no tiene ninguno (DEF-B03, B16, B17 y B18), así que no es aceptación total.
 
-**Aporte de Kevin Alanis, misma fórmula, 2026-11-29:** RF-05, RF-06, RNF-03 y RNF-05 tienen al menos un caso aprobado. Sumados a los anteriores, A = 10 y B = 11. X = 10 / 11 = 0.91, **parcial**: sigue sin caso aprobado RNF-02, así que no es aceptación total. Los cuatro requerimientos de C sí tienen caso aprobado. DEF-C01, DEF-C02 y DEF-C03 no sacan a su requerimiento del numerador, porque cada uno conserva otro caso aprobado. UAT-03 queda en Fallido sobre el mismo DEF-C03 y no cambia A ni B. X no es la proporción de funcionalidad correcta: es la proporción de requerimientos con al menos un caso aprobado.
+DEF-C01, DEF-C02 y DEF-C03 no sacan a su requerimiento del numerador, porque cada uno conserva otro caso aprobado. UAT-03 queda en Fallido sobre el mismo DEF-C03 y no cambia A ni B. X no es la proporción de funcionalidad correcta: es la proporción de requerimientos con al menos un caso aprobado.
 
 ## Mantenibilidad
+
+Responsable: Josué Calderón (Persona B).
 
 **Objetivo:** Analizar el código de SynapSeed con el propósito de evaluar y priorizar la deuda técnica estimada con respecto a la mantenibilidad, desde el punto de vista del equipo de QA y de mantenimiento, en el contexto de esta auditoría y usando la versión fijada del submódulo.
 

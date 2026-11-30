@@ -62,7 +62,7 @@ Kevin Alanis. Ambiente QA local en `127.0.0.1`, LLM falso y datos sintéticos. C
 
 #### Resultados de prueba
 
-Las unitarias y la integración no se suman: son archivos distintos. El encolado es la misma prueba `test_cp_rnf03_02` descrita en `reports/pytest/recomendacion-encolado.txt` y contada una vez dentro de las 11 aprobadas. No se vuelve a contar la primera corrida de integración, anterior al xfail.
+Las unitarias y las de integración se cuentan por separado, porque están en archivos distintos. La prueba del encolado (`test_cp_rnf03_02`, CP-RNF03-02) está contada una sola vez dentro de las 11 aprobadas de integración, y su corrida aparte está en `reports/pytest/recomendacion-encolado.txt`.
 
 | Frente | Aprobadas | Fallidas | XFAIL | Omitidas | Bloqueadas | Evidencia |
 |--------|-----------|----------|-------|----------|------------|-----------|
