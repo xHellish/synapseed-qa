@@ -21,6 +21,7 @@ El repo separa el sistema auditado del trabajo del auditor. SynapSeed entra como
 - **pytest** corre desde la raíz con el Python del submódulo. `pytest.ini` usa `--import-mode=importlib`, que permite archivos con el mismo nombre en áreas distintas. `tests/conftest.py` agrega `synapseed/src/backend` al path para importar `app.*` y marca cada prueba según la subcarpeta de tipo, así `-m unit` junta las unitarias de las tres áreas.
 - **Fixtures por área**: cada área puede tener su propio `conftest.py` con sus fixtures. El de `auth-seguridad` trae un cliente HTTP con `urllib` (`api`), que salta las pruebas si el ambiente QA no responde, usuarios sintéticos con cédulas que empiezan en 8 para no chocar con el seed, y una conexión de lectura a la base local (`qa_db`, configurable con `QA_DB_URL`).
 - **Defectos conocidos**: una prueba que confirma un defecto lleva `@pytest.mark.xfail(strict=True, reason="DEF-A01, hallazgo N: ...")`. Aparece como `XFAIL`, la suite sigue en verde y, si el defecto se corrige, pasa a `XPASS` y la suite falla para que se quite la marca.
+- **Pruebas que alteran el ambiente**: CP-RNF03-02 (`tests/recomendacion/integration/test_enqueue_failure.py`) pausa el contenedor de Redis con `docker compose`. Se salta salvo que `QA_ALLOW_REDIS_PAUSE=1`, y se corre aparte con el comando del README; su evidencia queda en `reports/pytest/recomendacion-encolado.txt`.
 - **URLs por defecto**: se usa `127.0.0.1` y no `localhost`, porque en Windows `localhost` intenta primero IPv6 y agrega unos 2 s a cada petición (11 pruebas de integración pasaron de 49 s a 5 s).
 - **Playwright** usa una sola configuración en `tests/` que busca `**/e2e/**/*.spec.js`. Guarda traza y captura de cada fallo y un reporte HTML por corrida en `reports/e2e/`. El reporte HTML (`reports/e2e/html/`) y las trazas no se versionan; la evidencia es la salida de consola en `reports/e2e/<área>.txt`. Cada prueba crea su propia cuenta sintética (en auth, cédulas que empiezan en 4). Los avisos de Radix Toast se repiten en una región `aria-live` para lectores de pantalla, así que se buscan con `{ exact: true }`; los avisos que preceden a una navegación duran unos 300 ms, así que las pruebas esperan la respuesta del backend con `waitForResponse` y la URL de destino en lugar del aviso.
 - **Postman CLI** corre las colecciones v2.1 de cada área (`tests/<área>/api/`) sin iniciar sesión; `--output` sí exige cuenta, así que la evidencia se guarda redirigiendo la salida de consola a `reports/postman/`. Cada colección genera sus propios datos sintéticos en un script previo (la de auth usa cédulas que empiezan en 6) y nombra cada request con el ID de su caso.
@@ -83,6 +84,12 @@ Cómo responde el LLM falso:
 Así se prueba todo el código del pipeline (búsqueda, reglas regulatorias, persistencia, estados) sin depender del contenido variable de un LLM real. La calidad del texto y la pertinencia agronómica de las recomendaciones no se evalúan en este ambiente: eso queda para la configuración original y la validación con personas.
 
 ## Decision Log
+
+### [2026-11-29] La prueba que pausa Redis queda fuera de la corrida normal
+
+**Contexto:** CP-RNF03-02 pausa Redis 15 s para observar qué pasa con una solicitud que no se puede encolar. Dentro de la corrida con el comando único fallaba si `docker` no estaba en el PATH, por ejemplo en Windows sin Docker Desktop, y si estaba, dejaba sin cola a las demás pruebas mientras duraba el corte. El enunciado pide que la suite corra con un solo comando.
+**Decisión:** La prueba se salta a nivel de módulo salvo que `QA_ALLOW_REDIS_PAUSE=1`. Se corre aparte, desde WSL y con el ambiente QA arriba, con el comando documentado en el README. Si no logra reanudar Redis, falla con un mensaje explícito.
+**Consecuencias:** La corrida normal no depende de Docker en el PATH ni altera el ambiente compartido, y la prueba aparece como `SKIPPED` con su motivo. El resultado de CP-RNF03-02 sale de su corrida aparte (`reports/pytest/recomendacion-encolado.txt`), no del reporte general.
 
 ### [2026-11-28] Josué Calderón pasa a Persona B y Kevin Alanis a Persona C
 
