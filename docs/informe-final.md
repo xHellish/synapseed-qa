@@ -112,7 +112,7 @@ Recomendaciones, solo con esta evidencia:
 
 Postman quedó en 6/6 aserciones y la cobertura de estas unitarias en 458/574. El 41% del árbol completo `/app/app` de esa misma corrida no es esta cifra: incluye módulos que las seis pruebas solo importan. Tampoco sustituye el 52.73% de backend de RNF-02.
 
-Pendiente real de las capturas: los once PNG de `reports/manual/persona-c/` conservan el tamaño con el que se extrajeron, así que la barra de marcadores del navegador sigue visible. Hay que recortarla antes de compartir el commit. DEF-C01, DEF-C02 y DEF-C03 siguen abiertos. El PDF lo regenera Josué desde el repo.
+Las capturas de reports/manual/persona-c/ se recortaron para quitar la barra de marcadores del navegador. DEF-C01, DEF-C02 y DEF-C03 siguen abiertos.
 
 ## Métricas y su interpretación
 

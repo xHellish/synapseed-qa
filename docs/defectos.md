@@ -709,7 +709,7 @@ Todos los defectos se observaron en el commit `ec14b12` de SynapSeed. Los del am
 | Pasos para reproducir | 1. Entrar a http://127.0.0.1:5173/login con una cuenta sintética. 2. Revisar el menú lateral. 3. Buscar un enlace de historial, recomendaciones anteriores o mis casos |
 | Resultado esperado | Desde el menú se puede abrir el detalle de una recomendación anterior (RF-06, criterio 4) |
 | Resultado actual | Ese enlace no existe. La prueba E2E no lo encuentra |
-| Evidencia | `reports/e2e/recomendacion.txt` (CP-RF06-04). Sesiones: `docs/registro-sesion-c.md`, filas UAT-03, y `reports/manual/persona-c/p1-uat-03.png`, `p1-uat-03-2.png`, `p1-uat-03-3.png`, `p2-uat-03.png`, `p3-uat-03.png` |
+| Evidencia | `reports/e2e/recomendacion.txt` y [recomendacion-cp-rf06-04-fallo.png](../reports/e2e/recomendacion-cp-rf06-04-fallo.png). Sesiones: `docs/registro-sesion-c.md`, filas UAT-03, y `reports/manual/persona-c/p1-uat-03.png`, `p1-uat-03-2.png`, `p1-uat-03-3.png`, `p2-uat-03.png`, `p3-uat-03.png` |
 | Estado | Abierto |
 | Responsable | Kevin Alanis |
 | Caso de prueba que lo encontró | CP-RF06-04 |
